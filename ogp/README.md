@@ -34,6 +34,7 @@ node scripts/ogp.mjs --check              # 点検だけ
 | 分割 | `ogp-split` | 左に色の面と題、右に図（多対一 `.fan`・積み上げ `.stack`）。面は `.panel`（サイトの色）か `.panel.is-navy` | `lightfile-proxy-multisite`・`lightfile-proxy-pricing` |
 | 3案 | `ogp-steps` | 選択肢を並べて1つを推す。推すものに `.is-main` と `.badge` | `lightfile-proxy-conversion-timing` |
 | 写真 | `ogp-compare` | 写真2枚の見比べ（画質・前後） | `lightfile-proxy-image-quality` |
+| 写真 全面 | `ogp-photo` | 記事に実物の写真がある（電子工作・現場）。写真を全面に敷き、左を暗くして題を載せる | `esp32-updown-desk` |
 | 文字 | `ogp-word` | 1つの語・ファイル名・コードが問いそのもの | `lightfile-proxy-extension-vs-content-type` |
 
 地の色は `.ogp` に重ねる: なし（明るい灰）・`is-paper`（方眼）・`is-dark`（濃紺）・`is-accent`（サイトの色）。`ogp-split` は地の代わりに面の色を選ぶ。

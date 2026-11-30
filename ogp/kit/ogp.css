@@ -456,3 +456,18 @@ body {
 .ogp.is-dark .link { background: #6b7385; }
 .ogp.is-dark .link::after { border-left-color: #6b7385; }
 .ogp.is-dark .tag { background: #1e2433; }
+
+/* ---------- 型: photo（記事の写真を全面に敷き、暗いグラデーションの上に題） ---------- */
+.ogp-photo { background: #1e2433; color: #fff; }
+.ogp-photo .bg { position: absolute; inset: 0; }
+.ogp-photo .bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ogp-photo .bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 24, 36, 0.94) 0%, rgba(20, 24, 36, 0.82) 42%, rgba(20, 24, 36, 0.1) 75%);
+}
+.ogp-photo .ogp-head { position: relative; width: 600px; margin-top: 30px; z-index: 1; }
+.ogp-photo .ogp-kicker { color: #ff9b8f; }
+.ogp-photo .ogp-title { font-size: 54px; }
+.ogp-photo .hero-chip { z-index: 1; }

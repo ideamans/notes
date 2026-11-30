@@ -301,7 +301,7 @@ import { data as posts } from './posts.data.js'
 ### OGP画像の生成
 
 **2026-11-30 から、OGP は HTML の版下を書いて画像にする**（`ogp/<年>/<slug>.html` → `yarn ogp` → `public/ogp/<年>/<slug>.jpg`）。
-ideamans-instructions の図解と同じ作り方（2D フラット・Streamline のアイコン・同じ配色）で、右下にサイトのマーク、型は9つ（図・数字・画面・対比・ヒーロー・分割・3案・写真・文字）と地の色4つで、記事ごとに変えて並びが似ないようにする。
+ideamans-instructions の図解と同じ作り方（2D フラット・Streamline のアイコン・同じ配色）で、右下にサイトのマーク、型は10（図・数字・画面・対比・ヒーロー・分割・3案・写真・写真全面・文字）と地の色4つで、記事ごとに変えて並びが似ないようにする。
 数字は記事にある実測だけ。決まりと型は `ogp/README.md`。書き出した JPEG もコミットし、frontmatter の `ogp:` でそのパスを指定する。
 メディア全体で同じ形にする試作なので、notes で固まったら共通の道具へ切り出す。
 
