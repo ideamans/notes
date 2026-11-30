@@ -8,6 +8,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **サイトURL:** https://notes.ideamans.com
 
+## デザインは共通テーマ（@ideamans/blog-theme）
+
+**ヘッダー・フッター・記事の部品は npm の `@ideamans/blog-theme`**（リポジトリ `ideamans/ideamans-blog-theme`、2026-11-30〜）。
+blog・vigilante・assist-words・notes で同じものを使う。ヘッダー・フッターは製品ページ（`@ideamans/products-branding-2026`）と同じ。
+
+- **見た目を変えるときはテーマのリポジトリを直して出し直す**（このサイトの Vue に Tailwind の塊を書き足さない。ほかのブログに届かない）
+- このサイトにあるのは `.vitepress/theme/site.ts`（サイト名・マーク・ナビ・カテゴリ・フッターの段＝`BlogSite`）と、ページを部品で組む `.vue` だけ
+- **サイトの色は `style.css` の daisyUI のテーマ**（primary・secondary）。罫と面は idmpb の色で、全ブログで同じ
+- `style.css` の `@import '@ideamans/blog-theme'` は `tailwindcss` の直後に置く。`config` の `head` の `...blogThemeHead()` はヘッダーの出し入れの素のスクリプト（MPA で動く）
+- 部品の一覧と使い方は `node_modules/@ideamans/blog-theme/README.md`（エージェント向けは `llms.txt`）
+- 会社のフッター（製品・メディアの一覧）の中身は products-branding の `vue/footer-links.js`。新しいメディアを作ったらそちらに足す
+- **2026-11 までの「方眼ノート風」のデザイン（`fn-`・`nb-`・`art-` のクラス、手書きの書体 Caveat・Klee One）は捨てた。** 記事の本文に旧デザインのクラスは使われていなかった
+
 ## 開発コマンド
 
 ```bash
@@ -249,7 +262,8 @@ ogp: /ogp/2025/slug.jpg
 ├── genLLMs.ts         # LLM向けテキスト生成（buildEnd時実行）
 └── theme/
     ├── index.ts       # テーマエントリポイント
-    ├── Layout.vue     # マスターレイアウト（ルーティング制御）
+    ├── site.ts        # 共通テーマ（@ideamans/blog-theme）に渡すサイトの設定
+    ├── Layout.vue     # マスターレイアウト（ルーティング制御。枠は共通テーマの BlogLayout）
     ├── Home.vue       # ホームページ
     ├── Article.vue    # 記事詳細ページ
     ├── Category.vue   # カテゴリアーカイブページ

@@ -1,159 +1,80 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, useRoute } from 'vitepress'
-import Dayjs from 'dayjs'
+import {
+  ArticleBody,
+  ArticleHeader,
+  BlogColumns,
+  PrevNext,
+  RelatedArticles,
+  ShareButtons,
+} from '@ideamans/blog-theme'
 import { jstWall } from '../jst-date'
+import { getCategoryLabel } from '../../categories.js'
+import BlogSidebar from './BlogSidebar.vue'
+import { blogArticles } from './site'
 import { data as posts } from './posts.data.js'
-import { categories, getCategoryLabel, slugifyTag } from '../../categories.js'
-import BudouX from './BudouX.vue'
 
 const { frontmatter } = useData()
 const route = useRoute()
 
-const currentIndex = computed(() => posts.findIndex((p) => p.url === route.path))
-const current = computed(() => posts[currentIndex.value])
-
+const index = computed(() => blogArticles.findIndex((a) => a.url === route.path))
 // 配列は新しい順なので、index-1 が新しい記事、index+1 が古い記事
-const newerPost = computed(() =>
-  currentIndex.value > 0 ? posts[currentIndex.value - 1] : null
-)
-const olderPost = computed(() =>
-  currentIndex.value >= 0 && currentIndex.value < posts.length - 1
-    ? posts[currentIndex.value + 1]
-    : null
+const newer = computed(() => (index.value > 0 ? blogArticles[index.value - 1] : null))
+const older = computed(() =>
+  index.value >= 0 && index.value < blogArticles.length - 1 ? blogArticles[index.value + 1] : null,
 )
 
-const date = computed(() => jstWall(current.value?.date ?? frontmatter.value.date))
-const dateFormatted = computed(() =>
-  date.value ? Dayjs(date.value).format('YYYY.MM.DD') : ''
-)
-const dateCrumb = computed(() =>
-  date.value ? Dayjs(date.value).format('YYYY.MM.DD (ddd)') : ''
-)
+// frontmatter の date は日本時間の壁時計。YAML が UTC の Date にするので jstWall で戻す
+const date = computed(() => jstWall(frontmatter.value.date).slice(0, 10))
 
-const primaryCategory = computed(() => {
+const primaryCategory = computed<string>(() => {
   const cats = frontmatter.value.categories
-  if (Array.isArray(cats) && cats.length > 0) return cats[0]
-  return ''
+  return Array.isArray(cats) && cats.length > 0 ? cats[0] : ''
 })
-
-const primaryCategoryLabel = computed(() =>
-  primaryCategory.value ? getCategoryLabel(primaryCategory.value) : ''
-)
-
-const allTags = computed(() => {
-  const t = frontmatter.value.tags
-  return Array.isArray(t) ? t : []
-})
-
-const allCategories = computed(() => {
-  const c = frontmatter.value.categories
-  return Array.isArray(c) ? c : []
-})
+const tags = computed(() => (Array.isArray(frontmatter.value.tags) ? frontmatter.value.tags : []))
 
 // 関連記事（同じプライマリカテゴリの新しい順、最新3件）
-const relatedPosts = computed(() => {
+const related = computed(() => {
   const cat = primaryCategory.value
   if (!cat) return []
-  return posts
-    .filter((p) => p.url !== route.path && p.categories?.includes(cat))
-    .slice(0, 3)
+  const urls = new Set(posts.filter((p) => p.url !== route.path && p.categories?.includes(cat)).map((p) => p.url))
+  return blogArticles.filter((a) => urls.has(a.url)).slice(0, 3)
 })
 
-const pageNumber = computed(() => {
-  const idx = currentIndex.value
-  if (idx < 0) return '00'
-  const n = posts.length - idx
-  return String(n).padStart(2, '0')
-})
+const author = {
+  name: '宮永邦彦',
+  role: '代表取締役',
+  avatar: 'https://www.gravatar.com/avatar/53ea23014763c68cf72d3d3e65dc0dd6?s=72',
+}
 
-const readMinutes = computed(() => {
-  const ex = current.value?.excerpt ?? ''
-  const len = ex.length
-  if (!len) return null
-  return Math.max(3, Math.round(len / 30))
-})
+const breadcrumbs = computed(() =>
+  primaryCategory.value
+    ? [{ text: getCategoryLabel(primaryCategory.value), href: `/categories/${primaryCategory.value}.html` }, { text: frontmatter.value.title }]
+    : [{ text: frontmatter.value.title }],
+)
+// 記事（posts/ の下）だけに著者・シェア・前後の記事を出す。目次や 404 のような固定ページには出さない
+const isPost = computed(() => index.value >= 0)
 </script>
 
 <template>
-  <div class="nb-inner">
-    <header class="art-head">
-      <div class="crumb">
-        <a href="/">ideaman's Notes</a>
-        <span class="sl">/</span>
-        <template v-if="primaryCategory">
-          <a :href="`/categories/${primaryCategory}.html`">{{
-            primaryCategoryLabel
-          }}</a>
-          <span class="sl">/</span>
-        </template>
-        <span>{{ dateFormatted }}</span>
-      </div>
-      <h1 class="art-title"><BudouX :text="frontmatter.title" /></h1>
-      <p v-if="frontmatter.description" class="art-deck">
-        {{ frontmatter.description }}
-      </p>
-    </header>
-
-    <div class="art-meta">
-      <span><span class="lab">writer </span><b>K. Miyanaga</b></span>
-      <span v-if="dateCrumb"><span class="lab">date </span><b>{{ dateCrumb }}</b></span>
-      <span v-if="readMinutes !== null">
-        <span class="lab">read </span><b>{{ readMinutes }}分</b>
-      </span>
-      <span v-if="allCategories.length > 0">
-        <span class="lab">cat </span>
-        <a
-          v-for="(c, i) in allCategories"
-          :key="c"
-          :href="`/categories/${c}.html`"
-          ><b>{{ getCategoryLabel(c) }}</b><span v-if="i < allCategories.length - 1">, </span></a
-        >
-      </span>
-      <span v-if="allTags.length > 0">
-        <span class="lab">tags </span>
-        <a
-          v-for="(t, i) in allTags"
-          :key="t"
-          :href="`/tags/${slugifyTag(t)}.html`"
-          ><b>#{{ t }}</b><span v-if="i < allTags.length - 1">&nbsp;</span></a
-        >
-      </span>
-    </div>
-
-    <article class="art-body">
-      <Content />
+  <BlogColumns :breadcrumbs="breadcrumbs">
+    <article>
+      <ArticleHeader
+        :title="frontmatter.title"
+        :lead="frontmatter.description"
+        :category="primaryCategory || undefined"
+        :date="isPost ? date : undefined"
+        :author="isPost ? author : undefined"
+        :tags="tags"
+      />
+      <ArticleBody />
+      <template v-if="isPost">
+        <ShareButtons :title="frontmatter.title" />
+        <PrevNext :older="older" :newer="newer" />
+      </template>
     </article>
-
-    <!-- 関連記事 -->
-    <section v-if="relatedPosts.length > 0" class="related">
-      <div class="lbl">— see also</div>
-      <div class="grid">
-        <a
-          v-for="rp in relatedPosts"
-          :key="rp.url"
-          :href="rp.url"
-          class="it"
-        >
-          <div class="d">{{ Dayjs(rp.date).format('YYYY.MM.DD') }}</div>
-          <div class="t">{{ rp.title }}</div>
-        </a>
-      </div>
-    </section>
-
-    <!-- 前後ナビ -->
-    <nav v-if="olderPost || newerPost" class="prev-next">
-      <a v-if="olderPost" :href="olderPost.url">
-        <span class="lab">← older</span>
-        <span>{{ olderPost.title }}</span>
-      </a>
-      <span v-else></span>
-      <a v-if="newerPost" :href="newerPost.url" class="next">
-        <span class="lab">newer →</span>
-        <span>{{ newerPost.title }}</span>
-      </a>
-      <span v-else></span>
-    </nav>
-
-  </div>
+    <template #sidebar><BlogSidebar /></template>
+  </BlogColumns>
+  <RelatedArticles :articles="related" />
 </template>

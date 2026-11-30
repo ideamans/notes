@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { data as allPosts } from './posts.data.js'
 import Date from './Date.vue'
-import CategoryTags from './CategoryTags.vue'
 
 const posts = allPosts.filter((post) => !!post.ogp)
 </script>
 
 <template>
-  <div class="divide-y divide-gray-200 dark:divide-slate-200/5">
+  <div class="idmpb-container divide-y divide-gray-200 pb-12">
     <div class="pt-6 pb-8 space-y-2 md:space-y-5">
       <h1
         class="text-2xl leading-9 font-extrabold text-gray-900 dark:text-white tracking-tight sm:text-3xl sm:leading-10 md:text-5xl md:leading-14"
@@ -38,8 +37,7 @@ const posts = allPosts.filter((post) => !!post.ogp)
               </h2>
               <div class="flex items-center gap-3">
                 <Date :date="post.date" />
-                <CategoryTags :categories="post.categories || []" />
-              </div>
+                              </div>
             </div>
           </a>
         </li>

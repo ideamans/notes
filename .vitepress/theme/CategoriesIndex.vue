@@ -3,6 +3,8 @@ import { computed } from 'vue'
 import Dayjs from 'dayjs'
 import { data as posts } from './posts.data.js'
 import { categories } from '../../categories.js'
+import { BlogColumns, SectionTitle } from '@ideamans/blog-theme'
+import BlogSidebar from './BlogSidebar.vue'
 
 const visibleCategories = computed(() =>
   categories
@@ -38,55 +40,32 @@ const tagCount = computed(() => {
 </script>
 
 <template>
-  <div class="nb-inner">
-    <h1 class="idx-title">
-      目次・索引<span class="en">— Index</span>
-    </h1>
-    <p class="idx-sub">
-      これまで書きためた研究メモを、カテゴリーと月別に整理しました。
-    </p>
+  <BlogColumns :breadcrumbs="[{ text: '目次・索引' }]">
+    <SectionTitle as="h1">目次・索引</SectionTitle>
+    <p class="idmb-lead">これまで書きためた研究メモ（{{ posts.length }}本）を、カテゴリと月別に整理しました。</p>
 
-    <div class="idx-stats">
-      <div class="s r"><span class="v">{{ posts.length }}</span>本のメモ</div>
-      <div class="s"><span class="v">{{ visibleCategories.length }}</span>カテゴリ</div>
-    </div>
-
-    <section class="chap">
-      <div class="chap-h">
-        <span class="no">ch.</span>
-        <h2>カテゴリーで探す</h2>
-        <span class="cnt">— by category</span>
-      </div>
-      <div class="cat-grid">
+    <h2 class="idmb-section-title mt-8">カテゴリで探す</h2>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <li v-for="cat in visibleCategories" :key="cat.basename">
         <a
-          v-for="cat in visibleCategories"
-          :key="cat.basename"
           :href="`/categories/${cat.basename}.html`"
+          class="flex items-center justify-between gap-3 p-4 rounded-lg bg-idmpb-surface-cool hover:bg-base-300 transition-colors"
         >
-          <span class="name">{{ cat.name }}</span>
-          <span class="cnt">{{ cat.count }} entries</span>
+          <span class="font-bold">{{ cat.name }}</span>
+          <span class="badge badge-ghost shrink-0">{{ cat.count }}</span>
         </a>
-      </div>
-    </section>
+      </li>
+    </ul>
 
-    <section class="chap" v-if="monthlyArchive.length > 0">
-      <div class="chap-h">
-        <span class="no">log</span>
-        <h2>月別に振り返る</h2>
-        <span class="cnt">— by month</span>
-      </div>
-      <ul class="chap-list">
+    <template v-if="monthlyArchive.length > 0">
+      <h2 class="idmb-section-title mt-12">月別に振り返る</h2>
+      <ul class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2 text-sm">
         <li v-for="m in monthlyArchive" :key="`${m.year}-${m.month}`">
-          <span class="b">—</span>
-          <span class="t">
-            <a :href="`/monthly/${m.year}-${m.month}.html`">
-              {{ m.year }}年{{ Number(m.month) }}月のメモ
-            </a>
-          </span>
-          <span class="d">{{ m.count }}本</span>
+          <a :href="`/monthly/${m.year}-${m.month}.html`" class="link link-hover">{{ m.year }}年{{ Number(m.month) }}月</a>
+          <span class="text-xs opacity-50 ml-1">{{ m.count }}本</span>
         </li>
       </ul>
-    </section>
-
-  </div>
+    </template>
+    <template #sidebar><BlogSidebar hide-featured-mobile hide-latest /></template>
+  </BlogColumns>
 </template>

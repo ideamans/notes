@@ -40,6 +40,7 @@
     "vue": "^3.5.45"
   },
   "dependencies": {
+    "@ideamans/blog-theme": "^0.1.1",
     "budoux": "^0.7.0"
   }
 }
