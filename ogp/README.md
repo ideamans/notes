@@ -22,14 +22,23 @@ node scripts/ogp.mjs --check              # 点検だけ
 
 ## 型（`kit/ogp.css`）
 
-| 型 | class | 使う記事 | 例 |
-|---|---|---|---|
-| 図 | `ogp ogp-diagram` | 仕組み・構成・経路。記事の図をアイコンで描き直す | `2026/lightfile-proxy-failover.html` |
-| 数字 | `ogp ogp-number` | 実測の数字が主役。大きな数字＋縦棒（`.chart`）か横棒（`.hbars`） | `2026/lightfile-proxy-measure-before.html`・`clone-my-voice-qwen3-tts.html` |
-| 画面 | `ogp ogp-shot` | 画面・ツールの紹介。記事のスクリーンショットを窓に入れて右へはみ出させる | `2026/lightfile-proxy-cache.html` |
-| 対比 | `ogp ogp-versus` | 2つを比べる記事 | `2026/lightfile-proxy-vs-dit.html` |
+**型と地の色を記事ごとに変える。** 一覧やSNSで同じ見た目が並ばないよう、新しく作るときは直近の数本と型・地が続かないものを選ぶ。
 
-型が合わなければ増やしてよい（`kit/ogp.css` に足し、この表にも書く）。
+| 型 | class | 向く記事 | 例 |
+|---|---|---|---|
+| 図 | `ogp-diagram` | 仕組み・経路。記事の図をアイコンで描き直す | `lightfile-proxy-failover` |
+| 数字 | `ogp-number` | 実測の数字が主役。大きな数字＋縦棒（`.chart`）か横棒（`.hbars`） | `lightfile-proxy-measure-before`・`wacoal-third-party`・`third-party-tags-truth` |
+| 画面 | `ogp-shot` | 画面・ツールの紹介。スクリーンショットを窓に入れて右へはみ出させる | `lightfile-proxy-cache` |
+| 対比 | `ogp-versus` | 2つの製品・方式を比べる | `lightfile-proxy-vs-dit` |
+| ヒーロー | `ogp-hero` | 1つのものが主役（製品・道具）。大きなアイコン1つと札（`.hero-chip`）2つまで | `lightfile-proxy-overview`・`clone-my-voice-qwen3-tts` |
+| 分割 | `ogp-split` | 左に色の面と題、右に図（多対一 `.fan`・積み上げ `.stack`）。面は `.panel`（サイトの色）か `.panel.is-navy` | `lightfile-proxy-multisite`・`lightfile-proxy-pricing` |
+| 3案 | `ogp-steps` | 選択肢を並べて1つを推す。推すものに `.is-main` と `.badge` | `lightfile-proxy-conversion-timing` |
+| 写真 | `ogp-compare` | 写真2枚の見比べ（画質・前後） | `lightfile-proxy-image-quality` |
+| 文字 | `ogp-word` | 1つの語・ファイル名・コードが問いそのもの | `lightfile-proxy-extension-vs-content-type` |
+
+地の色は `.ogp` に重ねる: なし（明るい灰）・`is-paper`（方眼）・`is-dark`（濃紺）・`is-accent`（サイトの色）。`ogp-split` は地の代わりに面の色を選ぶ。
+
+型が合わなければ増やしてよい（`kit/ogp.css` に足し、この表にも書く）。並びは `/ogps.html`（OGP の一覧）で確かめる。
 
 ## アイコンとロゴ
 

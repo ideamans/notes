@@ -6,6 +6,7 @@ date: 2026-09-27 08:00:00
 categories:
   - image-fitness
   - sitespeed
+ogp: /ogp/2026/lightfile-proxy-conversion-timing.jpg
 ---
 
 JPEG/PNG/GIFの画像をWebPなどの次世代画像フォーマットに変換して配信するとき、変換をいつ実行するかで設計が分かれる。大きくは、配信を始める前にまとめて変換する**事前変換**と、リクエストを受けてから変換する**都度変換**の2つだ。

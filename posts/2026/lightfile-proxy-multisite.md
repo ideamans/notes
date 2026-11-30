@@ -6,6 +6,7 @@ date: 2026-10-02 08:00:00
 categories:
   - image-fitness
   - infrastructure
+ogp: /ogp/2026/lightfile-proxy-multisite.jpg
 ---
 
 この連載ではここまで、LightFile Proxyの主要な機能を説明してきた。この記事ではそれ以外の細かな特徴として、ひとつのLightFile Proxyクラスタで複数のサイトをカバーする仕組み、プライベートなS3バケットをオリジンにする場合の認証、レポート機能をまとめて解説する。
