@@ -27,6 +27,7 @@ const headerCategories = [...visibleCategories].sort((a, b) => b.count - a.count
 
 export const site: BlogSite = {
   title: "ideaman's Notes",
+  reading: 'アイデアマンズノート',
   logo: '/notes.svg',
   origin: 'https://notes.ideamans.com',
   utmSource: 'notes.ideamans.com',

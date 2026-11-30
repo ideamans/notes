@@ -130,7 +130,7 @@ ogp: /ogp/2025/slug.jpg
 
 - `date`は`date`コマンドで現在日時を確認して設定する
 - 日付はJST（日本標準時）として解釈される
-- `ogp`はOGP画像のパス（`/ogp/{year}/{slug}.jpg`形式）。`/ogp-image`スキルで生成
+- `ogp`はOGP画像のパス（`/ogp/{year}/{slug}.jpg`形式）。`ogp/` の版下から `yarn ogp` で書き出す（`ogp/README.md`）
 
 ### 下書きと予約公開
 
@@ -300,7 +300,12 @@ import { data as posts } from './posts.data.js'
 
 ### OGP画像の生成
 
-OGP画像は `/ogp-image` スキル（Gemini APIによるマルチモーダル生成）で作成する。記事本文と記事内の代表画像を入力に `public/ogp/{year}/{slug}.jpg` を生成し、frontmatterの `ogp:` でそのパスを指定する。
+**2026-11-30 から、OGP は HTML の版下を書いて画像にする**（`ogp/<年>/<slug>.html` → `yarn ogp` → `public/ogp/<年>/<slug>.jpg`）。
+ideamans-instructions の図解と同じ作り方（2D フラット・Streamline のアイコン・同じ配色）で、右下にサイトのマーク、型は図・数字・画面・対比の4つ。
+数字は記事にある実測だけ。決まりと型は `ogp/README.md`。書き出した JPEG もコミットし、frontmatter の `ogp:` でそのパスを指定する。
+メディア全体で同じ形にする試作なので、notes で固まったら共通の道具へ切り出す。
+
+それより前の記事の OGP は `/ogp-image` スキル（Gemini API によるマルチモーダル生成）で作ったもの。
 
 ## 機能拡張方法
 

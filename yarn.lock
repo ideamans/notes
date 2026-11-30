@@ -263,6 +263,13 @@
   dependencies:
     "@iconify/types" "*"
 
+"@iconify-json/streamline-ultimate-color@^1.2.2":
+  version "1.2.2"
+  resolved "https://registry.yarnpkg.com/@iconify-json/streamline-ultimate-color/-/streamline-ultimate-color-1.2.2.tgz#6c44e1d572a6701f0dc25c691187226f50103a58"
+  integrity sha512-NAbD3xLtg3069865B5CLUulp/eowPNCiDfJBxVAmA+LKLPpxU7EIEJ2+mSfWriPd+ahORWyqjRnoPVkTJopEgg==
+  dependencies:
+    "@iconify/types" "*"
+
 "@iconify/types@*", "@iconify/types@^2.0.0":
   version "2.0.0"
   resolved "https://registry.yarnpkg.com/@iconify/types/-/types-2.0.0.tgz#ab0e9ea681d6c8a1214f30cd741fe3a20cc57f57"
@@ -277,10 +284,10 @@
     "@iconify/types" "^2.0.0"
     import-meta-resolve "^4.2.0"
 
-"@ideamans/blog-theme@^0.1.2":
-  version "0.1.2"
-  resolved "https://registry.yarnpkg.com/@ideamans/blog-theme/-/blog-theme-0.1.2.tgz#446c05a8efe1121d2a82d8e2b5248955f5b60cd1"
-  integrity sha512-aatdxSwC5MBSSxxNJ8BtMyOk3xeoHRv9slQPtMXGkXr8z/iLlfVacMJcZJZM8qz94Tq5E9g4EUDzzplh4jUagw==
+"@ideamans/blog-theme@^0.1.3":
+  version "0.1.3"
+  resolved "https://registry.yarnpkg.com/@ideamans/blog-theme/-/blog-theme-0.1.3.tgz#3f7418ab931c5652caf1fabf8ad56dc5896ba70f"
+  integrity sha512-hLEk1TS3ARz6SX0FFYb+y65xahWnUFJR1q4l+0QtYWx2rOn8r8ePkQ2v/CC2lvE6m+wnuEvfqRtxsiZOp6X9SA==
   dependencies:
     "@ideamans/products-branding-2026" "^0.4.0"
 
