@@ -1,0 +1,8 @@
+{
+  "name": "ideaman's Notes",
+  "mark": "public/notes.svg",
+  "accent": "#c5392c",
+  "accentOnDark": "#ff9b8f",
+  "src": "ogp",
+  "out": "public/ogp"
+}

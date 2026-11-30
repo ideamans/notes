@@ -12,9 +12,11 @@
     "lint:text:fix": "textlint --fix 'posts/**/*.md' index.md",
     "prepare": "lefthook install || true",
     "images": "node ../../services/knowledge/packages/image-indexer/collect.mjs --dist .vitepress/dist --origin https://notes.ideamans.com --cache knowledge/images.cache.jsonl --out knowledge/images.json",
-    "publish-scheduled": "node scripts/publish-scheduled.mjs"
+    "publish-scheduled": "node scripts/publish-scheduled.mjs",
+    "ogp": "blog-theme-ogp"
   },
   "devDependencies": {
+    "@iconify-json/streamline-ultimate-color": "^1.2.2",
     "@tailwindcss/postcss": "^4.3.4",
     "@tailwindcss/typography": "^0.5.20",
     "@types/markdown-it": "^14.2.0",
@@ -40,6 +42,7 @@
     "vue": "^3.5.45"
   },
   "dependencies": {
+    "@ideamans/blog-theme": "^0.2.0",
     "budoux": "^0.7.0"
   }
 }

@@ -2,6 +2,7 @@ import Dayjs from 'dayjs'
 import { jstIso, jstWall } from './jst-date'
 import markdownItCjkFriendly from 'markdown-it-cjk-friendly'
 // import { defineConfig } from 'vitepress'
+import { blogThemeHead } from '@ideamans/blog-theme/config'
 import { withMachineReadability } from 'vitepress-machine-readability'
 import { mermaidStaticPlugin } from './mermaid-static.js'
 // sitemap は許可リスト方式なので not-found は自動的に外れる
@@ -174,25 +175,12 @@ export default defineConfig(
     define: { __SERIES_NOW__: Date.now() }
   },
   head: [
+    // 共通テーマのヘッダーの動き（下へスクロールで隠れる・メニューを外側のクリックで閉じる）
+    ...blogThemeHead(),
     ['meta', { name: 'twitter:site', content: '@ideamans' }],
     // OGP画像を持っているので大きい方。summary だと小さいサムネイルになる
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    [
-      'link',
-      {
-        rel: 'preconnect',
-        href: 'https://fonts.gstatic.com',
-        crossorigin: ''
-      }
-    ],
-    [
-      'link',
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap'
-      }
-    ],
+    // 方眼ノート風のデザインで読んでいた手書きの書体（Caveat・Klee One）は、共通テーマへ移したので読まない
     // [
     //   'meta',
     //   {

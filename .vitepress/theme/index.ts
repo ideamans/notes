@@ -1,3 +1,6 @@
+import type { Theme } from 'vitepress'
+import { provideBlogSite } from '@ideamans/blog-theme'
+import { site } from './site'
 import './style.css'
 import './math.css'
 // mermaid の図のスタイル（scripts/render-mermaid.mjs が生成）
@@ -12,10 +15,11 @@ import LinkCard from './LinkCard.vue'
 export default {
   Layout,
   enhanceApp({ app }) {
+    provideBlogSite(app, site)
     app.component('ServiceAd', ServiceAd)
     app.component('ZoomableImage', ZoomableImage)
     app.component('SeriesNav', SeriesNav)
     app.component('SeriesRef', SeriesRef)
     app.component('LinkCard', LinkCard)
   },
-}
+} satisfies Theme

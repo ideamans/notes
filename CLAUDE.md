@@ -8,6 +8,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **サイトURL:** https://notes.ideamans.com
 
+## デザインは共通テーマ（@ideamans/blog-theme）
+
+**ヘッダー・フッター・記事の部品は npm の `@ideamans/blog-theme`**（リポジトリ `ideamans/ideamans-blog-theme`、2026-11-30〜）。
+blog・vigilante・assist-words・notes で同じものを使う。ヘッダー・フッターは製品ページ（`@ideamans/products-branding-2026`）と同じ。
+
+- **見た目を変えるときはテーマのリポジトリを直して出し直す**（このサイトの Vue に Tailwind の塊を書き足さない。ほかのブログに届かない）
+- このサイトにあるのは `.vitepress/theme/site.ts`（サイト名・マーク・ナビ・カテゴリ・フッターの段＝`BlogSite`）と、ページを部品で組む `.vue` だけ
+- **サイトの色は `style.css` の daisyUI のテーマ**（primary・secondary）。罫と面は idmpb の色で、全ブログで同じ
+- `style.css` の `@import '@ideamans/blog-theme'` は `tailwindcss` の直後に置く。`config` の `head` の `...blogThemeHead()` はヘッダーの出し入れの素のスクリプト（MPA で動く）
+- 部品の一覧と使い方は `node_modules/@ideamans/blog-theme/README.md`（エージェント向けは `llms.txt`）
+- 会社のフッター（製品・メディアの一覧）の中身は products-branding の `vue/footer-links.js`。新しいメディアを作ったらそちらに足す
+- **2026-11 までの「方眼ノート風」のデザイン（`fn-`・`nb-`・`art-` のクラス、手書きの書体 Caveat・Klee One）は捨てた。** 記事の本文に旧デザインのクラスは使われていなかった
+
 ## 開発コマンド
 
 ```bash
@@ -117,7 +130,7 @@ ogp: /ogp/2025/slug.jpg
 
 - `date`は`date`コマンドで現在日時を確認して設定する
 - 日付はJST（日本標準時）として解釈される
-- `ogp`はOGP画像のパス（`/ogp/{year}/{slug}.jpg`形式）。`/ogp-image`スキルで生成
+- `ogp`はOGP画像のパス（`/ogp/{year}/{slug}.jpg`形式）。`ogp/` の版下から `yarn ogp` で書き出す（スキル `blog-ogp`）
 
 ### 下書きと予約公開
 
@@ -249,7 +262,8 @@ ogp: /ogp/2025/slug.jpg
 ├── genLLMs.ts         # LLM向けテキスト生成（buildEnd時実行）
 └── theme/
     ├── index.ts       # テーマエントリポイント
-    ├── Layout.vue     # マスターレイアウト（ルーティング制御）
+    ├── site.ts        # 共通テーマ（@ideamans/blog-theme）に渡すサイトの設定
+    ├── Layout.vue     # マスターレイアウト（ルーティング制御。枠は共通テーマの BlogLayout）
     ├── Home.vue       # ホームページ
     ├── Article.vue    # 記事詳細ページ
     ├── Category.vue   # カテゴリアーカイブページ
@@ -286,7 +300,12 @@ import { data as posts } from './posts.data.js'
 
 ### OGP画像の生成
 
-OGP画像は `/ogp-image` スキル（Gemini APIによるマルチモーダル生成）で作成する。記事本文と記事内の代表画像を入力に `public/ogp/{year}/{slug}.jpg` を生成し、frontmatterの `ogp:` でそのパスを指定する。
+**2026-11-30 から、OGP は HTML の版下を書いて画像にする**（`ogp/<年>/<slug>.html` → `yarn ogp` → `public/ogp/<年>/<slug>.jpg`）。
+仕組み（型10・地4・CSS・書き出しの `blog-theme-ogp`）は `@ideamans/blog-theme` の `ogp/` にあり、notes は色とマークだけを `ogp.config.json` で決める。
+手順は private マーケットプレイスのスキル **`blog-ogp`**（`/plugin install blog-ogp@ideamans-private`）、型と決まりはテーマの README の「OGP」。
+数字は記事にある実測だけ。型と地は直近の記事と続けない。書き出した JPEG もコミットし、frontmatter の `ogp:` でそのパスを指定する。
+
+それより前の記事の OGP は `/ogp-image` スキル（Gemini API によるマルチモーダル生成）で作ったもの。
 
 ## 機能拡張方法
 

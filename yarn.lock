@@ -263,6 +263,13 @@
   dependencies:
     "@iconify/types" "*"
 
+"@iconify-json/streamline-ultimate-color@^1.2.2":
+  version "1.2.2"
+  resolved "https://registry.yarnpkg.com/@iconify-json/streamline-ultimate-color/-/streamline-ultimate-color-1.2.2.tgz#6c44e1d572a6701f0dc25c691187226f50103a58"
+  integrity sha512-NAbD3xLtg3069865B5CLUulp/eowPNCiDfJBxVAmA+LKLPpxU7EIEJ2+mSfWriPd+ahORWyqjRnoPVkTJopEgg==
+  dependencies:
+    "@iconify/types" "*"
+
 "@iconify/types@*", "@iconify/types@^2.0.0":
   version "2.0.0"
   resolved "https://registry.yarnpkg.com/@iconify/types/-/types-2.0.0.tgz#ab0e9ea681d6c8a1214f30cd741fe3a20cc57f57"
@@ -276,6 +283,18 @@
     "@antfu/install-pkg" "^2.0.1"
     "@iconify/types" "^2.0.0"
     import-meta-resolve "^4.2.0"
+
+"@ideamans/blog-theme@^0.2.0":
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/@ideamans/blog-theme/-/blog-theme-0.2.0.tgz#1d7e06e5d14080a78a659561d96cef8a77c2801d"
+  integrity sha512-jqbZn7ic2fIcrcL9e9EODifb5LGj+6wiI3SPunh8HLz6vl4CPj8gyV7r++N8YtbY49N4DNDPYJNBDWRN/BoLJA==
+  dependencies:
+    "@ideamans/products-branding-2026" "^0.4.0"
+
+"@ideamans/products-branding-2026@^0.4.0":
+  version "0.4.0"
+  resolved "https://registry.yarnpkg.com/@ideamans/products-branding-2026/-/products-branding-2026-0.4.0.tgz#d1046c3e4bf1956f3fc503867a88954e5c469dd0"
+  integrity sha512-mkygXNhx4t7Eoi3Uc8ctHsbS5sgE2I0jNFjds1aTAqnrky7Ywcle8DIqL5kptOnXcRbUSualqD2lQaxKmU+iOw==
 
 "@jridgewell/gen-mapping@^0.3.5":
   version "0.3.13"

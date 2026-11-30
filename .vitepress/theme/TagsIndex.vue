@@ -2,6 +2,8 @@
 import { computed } from 'vue'
 import { data as posts } from './posts.data.js'
 import { slugifyTag } from '../../categories.js'
+import { BlogColumns, SectionTitle } from '@ideamans/blog-theme'
+import BlogSidebar from './BlogSidebar.vue'
 
 const tagsByCount = computed(() => {
   const map = new Map<string, number>()
@@ -21,35 +23,21 @@ function tagSize(count: number): string {
 </script>
 
 <template>
-  <div class="nb-inner">
-    <h1 class="idx-title">
-      タグ一覧<span class="en">— Tags</span>
-    </h1>
-    <p class="idx-sub">
-      よく使われているタグを大きく表示しています。
-    </p>
-
-    <div class="idx-stats">
-      <div class="s r"><span class="v">{{ tagsByCount.length }}</span>個のタグ</div>
-      <div class="s"><span class="v">{{ posts.length }}</span>本のメモ</div>
-    </div>
-
-    <div class="tag-cloud">
+  <BlogColumns :breadcrumbs="[{ text: 'タグ一覧' }]">
+    <SectionTitle as="h1">タグ一覧</SectionTitle>
+    <p class="idmb-lead">よく使われているタグを大きく表示しています（{{ tagsByCount.length }}個）。</p>
+    <div class="flex flex-wrap gap-2 items-baseline">
       <a
         v-for="t in tagsByCount"
         :key="t.tag"
         :href="`/tags/${slugifyTag(t.tag)}.html`"
+        class="badge badge-outline idmb-tag h-auto py-1"
         :style="{ fontSize: tagSize(t.count) }"
       >
-        {{ t.tag }}<span class="cnt">({{ t.count }})</span>
+        #{{ t.tag }}<span class="opacity-50 ml-1 text-xs">({{ t.count }})</span>
       </a>
-      <p
-        v-if="tagsByCount.length === 0"
-        style="color: var(--ink-mute); padding: 24px 0; font-family: var(--sans)"
-      >
-        まだタグはありません。
-      </p>
     </div>
-
-  </div>
+    <p v-if="tagsByCount.length === 0" class="idmb-empty">まだタグはありません。</p>
+    <template #sidebar><BlogSidebar hide-featured-mobile hide-latest /></template>
+  </BlogColumns>
 </template>

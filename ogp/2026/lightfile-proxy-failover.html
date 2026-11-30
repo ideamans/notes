@@ -1,0 +1,19 @@
+<!-- 型: diagram。記事の図（failover.png）をアイコンで描き直した。503 のときだけオリジンへ直接 -->
+<div class="ogp ogp-diagram is-dark">
+  <p class="ogp-kicker">詳説 LightFile Proxy (6)</p>
+  <h1 class="ogp-title">画像のリンク切れを起こさない<br>二重の障害対応</h1>
+  <div class="ogp-figure">
+    <div class="node"><i data-icon="browser"></i>エンドユーザー</div>
+    <div class="link"></div>
+    <div class="node"><i data-icon="cdn"></i>CloudFront</div>
+    <div class="link"></div>
+    <div class="node is-main"><i data-logo="lightfile-proxy"></i>LightFile Proxy</div>
+    <div class="link"></div>
+    <div class="node"><i data-icon="server"></i>オリジン</div>
+    <svg class="overlay" viewBox="0 0 1072 200" preserveAspectRatio="none">
+      <path d="M375 18 C 520 -70, 820 -70, 960 18" fill="none" stroke="#e5484d" stroke-width="7" stroke-dasharray="16 12" stroke-linecap="round"/>
+      <path d="M944 2 L 972 26 L 938 32 z" fill="#e5484d"/>
+    </svg>
+    <span class="tag red" style="left:500px;top:-62px">503 ならオリジンへ</span>
+  </div>
+</div>

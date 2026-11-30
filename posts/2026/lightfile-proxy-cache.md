@@ -6,6 +6,7 @@ date: 2026-10-01 08:00:00
 categories:
   - image-fitness
   - infrastructure
+ogp: /ogp/2026/lightfile-proxy-cache.jpg
 ---
 
 WebPへの変換は1ファイルずつ見れば高速に終わる。それでも画像のフォーマット変換は軽い処理ではないし、何万・何十万ファイルとなれば相応の負荷になる。エンドユーザーには一瞬でも早く軽量化された画像を届けたい。
