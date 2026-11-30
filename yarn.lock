@@ -284,10 +284,10 @@
     "@iconify/types" "^2.0.0"
     import-meta-resolve "^4.2.0"
 
-"@ideamans/blog-theme@^0.4.0":
-  version "0.4.0"
-  resolved "https://registry.yarnpkg.com/@ideamans/blog-theme/-/blog-theme-0.4.0.tgz#9772c9241986c4bce35890a2101f399235edb241"
-  integrity sha512-FTZzn1mzEFjWjNJ8wWSge2uAhbmQM4r89g/4Usw96x/knGDEa4SP5NX7BREDts+QTE0td9NTE9ZkMDUssbPV4g==
+"@ideamans/blog-theme@^0.5.1":
+  version "0.5.1"
+  resolved "https://registry.yarnpkg.com/@ideamans/blog-theme/-/blog-theme-0.5.1.tgz#50fcf47afb65fc7dcd73aba1d21aa617ca066b9b"
+  integrity sha512-ySI9bqKqIGydqZhorr4wtSbKoiKIJPj5OsYjRHmpB7mMjkoT/CEsi+cvkc/goHC+NdduPpAEbLd13klHSDs9Tg==
   dependencies:
     "@ideamans/products-branding-2026" "^0.4.0"
 

@@ -5,20 +5,14 @@ import { blogArticles } from './site'
 </script>
 
 <template>
-  <!-- 素材は ideamans-media の materials（AI の自画像は CC0・DevTools の画面は自社製。題材は dummy-ec-site） -->
+  <!-- 背景は ideamans-media の materials（AI の自画像・CC0） -->
   <BlogHero
-    layout="split"
-    tone="dark"
-    kicker="ideaman's Notes ／ 研究メモ"
-    logo="/notes.svg"
+    layout="fade"
     :title="'数字で確かめる\n表示速度と AI'"
-    subtitle="「速いほど売れる」は本当か。AI にどこまで任せられるのか。アイデアマンズが実測と試作で確かめた研究メモです。"
-    :tags="['サイトスピード', '画像軽量化', 'AI エージェント', 'OSS']"
+    em="表示速度と AI"
+    subtitle="「速いほど売れる」は本当か。AI にどこまで任せられるのか。実測と試作で確かめた研究メモです。"
     image="/hero/ai-embedding.webp"
-    :shots="[
-      { src: '/hero/devtools-waterfall.webp', width: 1000, height: 625 },
-      { src: '/hero/devtools-performance.webp', width: 800, height: 500 },
-    ]"
+    image-blend="mono"
   />
   <BlogColumns>
     <SectionTitle>最近書いたメモ</SectionTitle>
