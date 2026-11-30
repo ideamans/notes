@@ -1,6 +1,6 @@
 ---
 id: miyanaga
-title: Core Web Vitalsの実践的な改善術 - INP編
+title: INP改善の難しさと対策 - Core Web Vitalsの実践的な改善術
 description: 'INP（Interaction to Next Paint）はシミュレーションできず改善が難しいCore Web Vitals指標だ。'
 date: 2024-11-21 09:42:00
 categories:
