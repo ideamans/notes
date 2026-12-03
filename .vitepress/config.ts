@@ -177,6 +177,8 @@ export default defineConfig(
   head: [
     // 共通テーマのヘッダーの動き（下へスクロールで隠れる・メニューを外側のクリックで閉じる）
     ...blogThemeHead(),
+    // フィードの自動検出（RSS リーダー・検索エンジンが /feed.xml を見つけられるように）
+    ['link', { rel: 'alternate', type: 'application/atom+xml', title: "ideaman's Notes", href: 'https://notes.ideamans.com/feed.xml' }],
     ['meta', { name: 'twitter:site', content: '@ideamans' }],
     // OGP画像を持っているので大きい方。summary だと小さいサムネイルになる
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
