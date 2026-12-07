@@ -20,6 +20,10 @@ PageSpeed InsightsはWebページのスピードを評価する際に便利な�
 
 断っておくがツールを非難したいのではない。スコアと指摘事項に振り回されては、サイトを高速化したいという本来の目的は一向に果たせないことをお伝えしたい。
 
+### PageSpeed Insightsとは
+
+PageSpeed Insights（Page Insights）は、Googleが提供するWebページの速度を評価する無料ツールである。実際のユーザー環境を示す「CrUX Web Vitals」と、その場で計測する「Lighthouseの指標」という2種類のデータを1つのレポートにまとめて確認できる。
+
 [[toc]]
 
 ---
