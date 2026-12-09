@@ -1,0 +1,13 @@
+<!-- 型: number（横棒）。値は記事の実測（mtb sites entries list 4 --limit 5 --status Publish の応答 19,763 バイト、--fields id,title,date を付けると 660 バイト。2026-12-02 に mtb 0.3.1 で測定。19,763 ÷ 660 ＝ 約 30 分の 1） -->
+<div class="ogp ogp-number">
+  <p class="ogp-kicker">mtb 1.0 の設計判断</p>
+  <h1 class="ogp-title">AIに使わせるCLIを<br>1.0にするまでに決めたこと</h1>
+  <div class="ogp-body">
+    <div class="big" style="padding-bottom:20px"><b style="font-size:124px">1/30</b><p>--fields で応答の大きさ<br>（記事5件の一覧）</p></div>
+    <div class="hbars" style="padding-bottom:20px">
+      <p style="font-size:26px;font-weight:700;color:var(--muted)">応答のバイト数</p>
+      <div class="hbar is-dim"><span>既定</span><span class="track"><span class="fill" style="display:block;width:100%;background:var(--red)"></span></span><b>19,763</b></div>
+      <div class="hbar"><span>--fields 指定</span><span class="track"><span class="fill" style="display:block;width:3.3%"></span></span><b>660</b></div>
+    </div>
+  </div>
+</div>
