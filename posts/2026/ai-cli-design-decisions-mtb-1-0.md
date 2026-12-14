@@ -1,5 +1,5 @@
 ---
-title: AIに使わせるCLIを1.0にするまでに決めたこと
+title: 詳説 mtb (5) AIに使わせるCLIを1.0にするまでに決めたこと
 description: Movable Type を AI エージェントに操作させる CLI「mtb」を 1.0 にした。総当たりテストでサイトを消してしまったので、中身ごと消える操作には対象の名前を打たせることにし、終了コードは AI が次に何をすればよいかで分けた。消すかどうかを決めるのは人で、AI はそれを守ってコマンドを打つ、という分担を仕組みにしたのだ。
 id: miyanaga
 date: 2026-12-24 08:00:00
@@ -18,6 +18,8 @@ ogp: /ogp/2026/ai-cli-design-decisions-mtb-1-0.jpg
 mtb は 12 月 15 日に 1.0.0 を公開した。この記事は、1.0 にするまでに決めたことのうち、安全弁と終了コードについて、なぜそうしたかと試して分かったことのメモである。出力を絞ってコンテキストを節約する話は「[AIエージェントにMovable Typeを操作させるなら、Data APIを使う](/posts/2026/mtb-data-api-for-ai-agents.html)」と「[AIエージェントのコンテキストを節約するCLIの作り方](/posts/2026/mtb-cli-context-saving.html)」に書いた。
 
 <LinkCard href="https://www.mtbcli.com/" title="mtb（Movable Type Builder CLI）" description="Movable Type のサイト構築を AI エージェントに任せるための CLI。MIT ライセンスのオープンソース" />
+
+<SeriesNav id="mtb" />
 
 [[toc]]
 

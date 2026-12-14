@@ -24,6 +24,18 @@ export interface Series {
 
 export const series: Series[] = [
   {
+    id: 'mtb',
+    title: '連載「詳説 mtb」',
+    description: 'Movable TypeをAIエージェントに操作させるCLI「mtb」を、作った側から解説する連載。なぜData APIか、コンテキストをどう節約するか、1.0で何を約束するか。実際に動かしてみる話は、ideaman\'s Blogの連載「mtbを試す」で書いている。',
+    posts: [
+      { url: '/posts/2026/mtb-data-api-for-ai-agents.html', title: 'AIエージェントにMovable Typeを操作させるなら、Data APIを使う', date: '2026-12-17 08:00' },
+      { url: '/posts/2026/data-api-response-context-size.html', title: 'Data APIの応答は、そのままではAIエージェントのコンテキストを使い切る', date: '2026-12-19 08:00' },
+      { url: '/posts/2026/mtb-cli-context-saving.html', title: 'AIエージェントのコンテキストを節約するCLIの作り方', date: '2026-12-21 08:00' },
+      { url: '/posts/2026/mt-templates-pull-push-git.html', title: 'MTのテンプレートをpullとpushで扱い、Gitで管理する', date: '2026-12-23 08:00' },
+      { url: '/posts/2026/ai-cli-design-decisions-mtb-1-0.html', title: 'AIに使わせるCLIを1.0にするまでに決めたこと', date: '2026-12-24 08:00' }
+    ]
+  },
+  {
     id: 'lightfile-proxy',
     title: '連載「詳説 LightFile Proxy」',
     description: 'AWS CloudFrontの後ろに置いて、既存のサイトを変えずに画像をWebPで配信する仕組みを説明する連載。',

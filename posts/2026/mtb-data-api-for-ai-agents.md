@@ -1,6 +1,6 @@
 ---
 id: miyanaga
-title: AIエージェントにMovable Typeを操作させるなら、Data APIを使う
+title: 詳説 mtb (1) AIエージェントにMovable Typeを操作させるなら、Data APIを使う
 description: Movable Type を AI エージェントに操作させる CLI「mtb」では、AI に MT のどこを触らせるかを決める必要があった。管理画面のブラウザ操作、データベースの直接の書き換え、Data API の3つを比べて Data API を選び、構築に必要な操作の92%が Data API でできることをソースから数えた。コマンドは公式の OpenAPI 定義から生成している。
 date: 2026-12-17 08:00:00
 categories:
@@ -8,11 +8,14 @@ categories:
   - development
   - content-management
 draft: true
+ogp: /ogp/2026/mtb-data-api-for-ai-agents.jpg
 ---
 
 Movable Type（以下 MT）のサイト構築を AI エージェントに任せるための CLI「mtb」を作った。AI に MT のどこを触らせるかは mtb の土台になる判断で、手はいくつか考えられるのだが、 MT 公式の Data API を使うことにした。この記事はその理由と、Data API だけで本当に足りるのかを数えた記録である。
 
 <LinkCard href="https://www.mtbcli.com/" title="mtb（Movable Type Builder CLI）" description="Movable Type のサイト構築と更新を AI エージェントに任せるための CLI。オープンソース（MIT ライセンス）" />
+
+<SeriesNav id="mtb" />
 
 [[toc]]
 

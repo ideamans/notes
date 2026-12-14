@@ -1,6 +1,6 @@
 ---
 id: miyanaga
-title: AIエージェントのコンテキストを節約するCLIの作り方 Movable Type用のmtbでやっていること
+title: 詳説 mtb (3) AIエージェントのコンテキストを節約するCLIの作り方
 description: Movable Type の Data API の応答をそのまま AI エージェントに読ませると、一覧を数回読むだけでコンテキストを大きく使う。CLI「mtb」の側で、日本語のエスケープを戻し、項目を絞り、ページ送りを引き受け、エラーに次の手を書き、AI 向けのリファレンスを章ごとに読めるようにした。同じ記事5件の一覧は 26,339 バイトから 485 バイト、トークンでは 17,849 から 240 になった。
 date: 2026-12-21 08:00:00
 categories:
@@ -8,6 +8,7 @@ categories:
   - development
   - content-management
 draft: true
+ogp: /ogp/2026/mtb-cli-context-saving.jpg
 ---
 
 [前の記事](/posts/2026/data-api-response-context-size.html)で、Movable Type（以下 MT）の Data API の応答をそのまま AI エージェントに読ませると、コンテキストをすぐに使い切ってしまうことを測った。この記事は、その続きとして、MT を操作する CLI「mtb」の側で何をしているかをまとめたものだ。
@@ -15,6 +16,8 @@ draft: true
 mtb は AI エージェントに使わせる前提で作っているので、人の読みやすさより、AI の読む量を減らすほうを優先している場面が多い。
 
 <LinkCard href="https://www.mtbcli.com/" title="mtb（Movable Type Builder CLI）" description="Movable Type のサイト構築と更新を AI エージェントに任せるための CLI。オープンソース（MIT ライセンス）" />
+
+<SeriesNav id="mtb" />
 
 [[toc]]
 

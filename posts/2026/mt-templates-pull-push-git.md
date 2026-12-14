@@ -1,5 +1,5 @@
 ---
-title: MTのテンプレートをpullとpushで扱い、Gitで管理する
+title: 詳説 mtb (4) MTのテンプレートをpullとpushで扱い、Gitで管理する
 description: Movable Type のテンプレートを mtb の pull で手元のフォルダに書き出し、Git で差分と履歴を持ち、push で変わったものだけを MT に戻せるようにした。直すのは AI エージェントに任せ、人は差分を読んでから反映を決める。管理画面のテキストエリアを1つずつ開いて見比べるより、ずっと楽なのだ。
 id: miyanaga
 date: 2026-12-23 08:00:00
@@ -16,6 +16,8 @@ ogp: /ogp/2026/mt-templates-pull-push-git.jpg
 ということで、mtb にはテンプレートを手元のフォルダと往復させる `pull` と `push` を入れた。この記事は、架空のサイト Five United の「FIVE マガジン」で試した記録と、AI エージェントに直させるときの流れのメモである。
 
 <LinkCard href="https://www.mtbcli.com/guide/templates" title="テンプレートを Git で持つ（mtb のドキュメント）" description="pull と push の約束・アーカイブマッピングの往復・外部ファイルとのリンクとの使い分け" />
+
+<SeriesNav id="mtb" />
 
 [[toc]]
 
