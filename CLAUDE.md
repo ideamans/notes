@@ -98,6 +98,32 @@ yarn mermaid --force  # 全部焼き直す
   評価させないため
 - 図は `theme: 'default'`・ライト固定で焼く（サイトが `appearance: false` なので）
 
+## d2 の図（TALA で描いて `<img>` で貼る）
+
+**構成図・流れ図は mermaid より d2 を勧める。** mermaid は横に長くなりがちで、記事の幅では文字が小さくなる。
+d2 v0.9 は TALA（d2 の自前のレイアウトエンジン）を同梱していて、枠でまとめた図が正方形に近くまとまる。
+
+記事には ` ```d2 alt="図の説明" ` と書く（`alt` は画像の代替テキスト。省くと「図」になる）。mermaid と同じく、
+**ビルドとは別に SVG へ描いてコミットする。**
+
+```bash
+yarn d2          # 足りない図だけ描く（要 d2 v0.9 以上。brew install d2）
+yarn d2 --force  # 全部描き直す
+```
+
+| ファイル | 役割 |
+|---|---|
+| `.vitepress/d2-source.mjs` | 図の在処・ハッシュの規則・d2 の引数（`--layout=tala --theme=0 --pad=24`） |
+| `scripts/render-d2.mjs` | d2 を呼んで `public/d2/<hash>.svg` を描く。記事から消えた図は消す |
+| `.vitepress/d2-static.ts` | ` ```d2 ` を `<figure class="d2-figure"><img src="/d2/<hash>.svg">` に差し替える |
+
+- **本文に SVG を直に埋めない。** d2 の SVG は埋め込みフォントと、図の外に漏れるセレクタ（`.shape`・`.md` など）を持つ。
+  `<img>` なら図の中で閉じる。`data-zoomable` を付けてあるので、押すと拡大する
+- ハッシュには d2 の引数も含めている。引数を変えると全部が描き直しの対象になる
+- レイアウトを図ごとに変えたいときは、図の中に `vars: { d2-config: { layout-engine: elk } }` と書く。
+  **d2 はコマンドラインの `--layout` を図の設定より優先する**ので、`render-d2.mjs` は `layout-engine` が書かれた図には `--layout` を渡さない
+- 描いたら `public/d2/` の SVG も一緒にコミットする。無ければビルドが「どの記事の図か」を名指しして落ちる
+
 ## 記事ファイルとURLのマッピング
 
 ```

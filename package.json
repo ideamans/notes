@@ -7,6 +7,7 @@
     "dev": "vitepress --open",
     "build": "vitepress build",
     "mermaid": "node scripts/render-mermaid.mjs",
+    "d2": "node scripts/render-d2.mjs",
     "serve": "vitepress serve",
     "lint:text": "textlint 'posts/**/*.md' index.md",
     "lint:text:fix": "textlint --fix 'posts/**/*.md' index.md",

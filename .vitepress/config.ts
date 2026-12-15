@@ -5,6 +5,7 @@ import markdownItCjkFriendly from 'markdown-it-cjk-friendly'
 import { blogThemeHead } from '@ideamans/blog-theme/config'
 import { withMachineReadability } from 'vitepress-machine-readability'
 import { mermaidStaticPlugin } from './mermaid-static.js'
+import { d2StaticPlugin } from './d2-static.js'
 // sitemap は許可リスト方式なので not-found は自動的に外れる
 import { writeNotFoundPage } from './not-found.js'
 import { defineConfig } from 'vitepress'
@@ -146,6 +147,8 @@ export default defineConfig(
       md.use(adPlugin)
       // ```mermaid を、焼いておいた SVG に差し替える（クライアントで描かない）
       md.use(mermaidStaticPlugin)
+      // ```d2 を、描いておいた SVG の <img> に差し替える（`yarn d2` で描く）
+      md.use(d2StaticPlugin)
 
       // markdown-it-mathjax3 / mathxyjax3 は数式ごとに <span><style>…</style>SVG</span> を出力する。
       // このインライン <style> は VitePress(dev) の Vue クライアントコンパイルで

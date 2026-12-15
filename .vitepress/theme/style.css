@@ -72,3 +72,15 @@
     cursor: pointer;
   }
 }
+
+/* --- d2 の図（scripts/render-d2.mjs が描き、d2-static.ts が <img> で貼る） --- */
+.d2-figure {
+  margin: 1.75rem auto;
+  text-align: center;
+}
+.d2-figure img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
