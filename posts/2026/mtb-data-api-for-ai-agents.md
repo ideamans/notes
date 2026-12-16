@@ -7,7 +7,6 @@ categories:
   - ai
   - development
   - content-management
-draft: true
 ogp: /ogp/2026/mtb-data-api-for-ai-agents.jpg
 ---
 
