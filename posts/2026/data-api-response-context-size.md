@@ -3,7 +3,6 @@ title: 詳説 mtb (2) Data APIの応答は、そのままではAIエージェン
 description: Movable Type の Data API が返す JSON を、そのまま AI エージェントに読ませたら何トークンになるのかを測った。架空のサイトの記事5件の一覧で約1万8千トークンあり、日本語が \uXXXX の形で返ることと、記事1件ごとに本文まで25項目が返ることが原因だった。記事1,000件のサイトで同じことをすると、推計で100万トークンのコンテキストに収まらないのだ。
 id: miyanaga
 date: 2026-12-19 08:00:00
-draft: true
 categories:
   - ai
   - development
