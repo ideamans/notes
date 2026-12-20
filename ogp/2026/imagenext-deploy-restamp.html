@@ -1,0 +1,12 @@
+<!-- 型: number（方眼）。値は記事の実測（vigilante の 1,138 枚。直す前はデプロイ1回で 83 秒・1,138 枚を変換、直したあとは全部に touch して 0 枚・2 秒。出典 imagenext-harness/docs/dogfooding-plan.md §9 の 6 と 0.1.1 deployed） -->
+<div class="ogp ogp-number is-paper">
+  <p class="ogp-kicker">詳説 image/next (1)</p>
+  <h1 class="ogp-title">デプロイのたびに<br>全画像を変換し直していた</h1>
+  <div class="ogp-body">
+    <div class="big"><b>2<span>秒</span></b><p>1,138 枚の時刻が変わっても<br>中身のハッシュで変換は 0 枚</p></div>
+    <div class="hbars" style="padding-bottom:20px">
+      <div class="hbar is-dim"><span style="white-space:nowrap">直す前</span><span class="track"><span class="fill" style="display:block;width:100%;background:var(--red)"></span></span><b>83 秒</b></div>
+      <div class="hbar"><span style="white-space:nowrap">直したあと</span><span class="track"><span class="fill" style="display:block;width:2.4%"></span></span><b>2 秒</b></div>
+    </div>
+  </div>
+</div>

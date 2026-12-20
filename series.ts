@@ -24,6 +24,17 @@ export interface Series {
 
 export const series: Series[] = [
   {
+    id: 'imagenext',
+    title: '連載「詳説 image/next」',
+    description: '小規模サイトの画像を、サイトはそのままでWebP・AVIFに変換して配信するオープンソース「image/next」を、作った側から解説する連載。自社のサーバーで動かして分かったことを数字つきで書く。導入の手順は、ideaman\'s Blogの連載「image/next 導入記」で書いている。',
+    posts: [
+      { url: '/posts/2026/imagenext-deploy-restamp.html', title: 'デプロイのたびに全画像を変換し直していた問題', date: '2026-12-26 08:00' },
+      { url: '/posts/2026/imagenext-accept-vary.html', title: '同じURLで画像の形式を変えるためのAcceptとVary', date: '2026-12-30 08:00' },
+      { url: '/posts/2027/imagenext-images-not-to-convert.html', title: '変換しないほうがよい画像', date: '2027-01-06 08:00' },
+      { url: '/posts/2027/imagenext-php-safe-spawn.html', title: 'PHPから変換プログラムを安全に起動する', date: '2027-01-08 08:00' }
+    ]
+  },
+  {
     id: 'mtb',
     title: '連載「詳説 mtb」',
     description: 'Movable TypeをAIエージェントに操作させるCLI「mtb」を、作った側から解説する連載。なぜData APIか、コンテキストをどう節約するか、1.0で何を約束するか。実際に動かしてみる話は、ideaman\'s Blogの連載「mtbを試す」で書いている。',
