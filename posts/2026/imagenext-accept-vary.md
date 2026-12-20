@@ -39,7 +39,7 @@ image/next は、画像の URL を変えずに中身の形式だけを変えて�
 
 URL は3つとも同じ `ideamans-cover.jpeg` で、オリジナルの JPEG は 863,470 バイトある。ブラウザで見ると、`.png` の URL に `image/avif` が返っている。
 
-<img src="/posts/2026/imagenext-accept-vary/devtools-avif.webp" alt="Chrome DevTools のネットワークパネル。vigilante.sitespeed.info の sycomcojp1-thumbnail.png へのリクエストに、Content-Type: image/avif、Content-Length: 21312、Vary: Accept の応答が返っている" width="1600" height="497" />
+<img src="/posts/2026/imagenext-accept-vary/devtools-avif.webp" alt="Chrome DevTools の応答ヘッダー。vigilante.sitespeed.info の sycomcojp1-thumbnail.png へのリクエストに、Content-Type: image/avif、Content-Length: 21312、Vary: Accept の応答が返っている" width="979" height="551" />
 
 ## Accept で数えるもの
 
