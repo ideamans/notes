@@ -15,6 +15,8 @@ image/next は、画像の URL を変えずに中身の形式だけを変えて�
 
 拡張子が `.jpg` のまま中身を WebP にしてよいのか、ブラウザが `Accept` で何を送ってくるのか、という基本は、以前に「[拡張子は.jpgのまま中身をWebPにしてよいのか](/posts/2026/lightfile-proxy-extension-vs-content-type.html)」で書いた。この記事は、image/next を作るときにその先で決めたことのメモである。数字は、自社のサーバー（web-g6）のサイトに入れたときの実測だ。
 
+<LinkCard href="https://vigilante.sitespeed.info/" title="表示速度ボトルネックの実例研究" description="実際のWebページで表示速度のボトルネックを研究するブログ。image/next はバッチ処理の形態で、WebP と AVIF を配信している" image="https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=BoztbBJMd2eX9-RSRIU-hwI5JtmwSXwEYUZX9VKdf-0&url=https%3A%2F%2Fvigilante.sitespeed.info%2F&w=1200" />
+
 <LinkCard href="https://imagenext.net/ja/" title="image/next" description="すべての小規模サイトを次世代画像に。サイトはそのままで、画像を WebP・AVIF に自動変換して配信するオープンソースのツールセット" />
 
 <SeriesNav id="imagenext" />
@@ -24,6 +26,8 @@ image/next は、画像の URL を変えずに中身の形式だけを変えて�
 ---
 
 ## 1つの URL に3つの答え
+
+![表示速度ボトルネックの実例研究（vigilante.sitespeed.info）のトップページ。記事のサムネイルはPNGで、image/next がAVIFかWebPで返している](https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=BoztbBJMd2eX9-RSRIU-hwI5JtmwSXwEYUZX9VKdf-0&url=https%3A%2F%2Fvigilante.sitespeed.info%2F&w=1200)
 
 表示速度ボトルネックの実例研究（vigilante.sitespeed.info）には、バッチ処理の形態で WebP と AVIF の両方を作っている。同じ画像を `Accept` だけ変えて取ると、こうなる。
 

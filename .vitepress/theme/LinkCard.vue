@@ -7,6 +7,8 @@ const props = defineProps<{
   href: string
   title: string
   description?: string
+  /** サイトの画面などのサムネイル（thumbnail.ideamans.com の署名済み URL など）。あればアイコンの代わりに出す */
+  image?: string
 }>()
 
 const host = computed(() => {
@@ -21,8 +23,9 @@ const isGitHub = computed(() => host.value === 'github.com')
 </script>
 
 <template>
-  <a class="link-card not-prose" :href="href" target="_blank" rel="noopener">
-    <span class="link-card-icon" aria-hidden="true">
+  <a class="link-card not-prose" :class="{ 'has-image': image }" :href="href" target="_blank" rel="noopener">
+    <img v-if="image" class="link-card-image" :src="image" alt="" loading="lazy" width="1200" height="750" />
+    <span v-else class="link-card-icon" aria-hidden="true">
       <svg v-if="isGitHub" viewBox="0 0 16 16" width="32" height="32">
         <path
           fill="currentColor"
@@ -66,6 +69,27 @@ const isGitHub = computed(() => host.value === 'github.com')
 .link-card:hover {
   border-color: #8c959f;
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+}
+
+.link-card-image {
+  flex: none;
+  width: 11rem;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid #d0d7de;
+  border-radius: 0.5rem;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .link-card.has-image {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .link-card-image {
+    width: 100%;
+  }
 }
 
 .link-card-icon {

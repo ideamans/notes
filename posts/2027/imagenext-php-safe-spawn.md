@@ -15,6 +15,8 @@ ogp: /ogp/2027/imagenext-php-safe-spawn.jpg
 
 image/next の PHP 版は、`.htaccess` と PHP が使えるレンタルサーバー向けの形態だ。自社のサイト（B2Bトップページ研究）では、レンタルサーバーに見立てた Apache 2.4 と PHP 8.3 の環境に、ファイルを置いてブラウザの設定のページを開くだけで導入した。431 枚の画像は 70.2 MB から 21.8 MB になった（-68.9%）。この記事は、そのとき PHP の中で何をしているか、なぜそうしたかのメモである。
 
+<LinkCard href="https://b2b-top.whitepapers.ideamans.com/" title="B2Bトップページ研究" description="B2B SaaS 62サイトのトップページ構成の調査。image/next は PHP の形態で、WebP を配信している" image="https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=jx_COGI4zErSmoCKNiGvrfayVdJOWnt273QwACuOA6U&url=https%3A%2F%2Fb2b-top.whitepapers.ideamans.com%2F&w=1200" />
+
 <LinkCard href="https://imagenext.net/ja/php/" title="image/next の PHP 版（imagenext-php）" description="Apache の .htaccess と PHP が使えるレンタルサーバーで、画像を WebP・AVIF で配信する形態" />
 
 <SeriesNav id="imagenext" />
@@ -24,6 +26,8 @@ image/next の PHP 版は、`.htaccess` と PHP が使えるレンタルサー�
 ---
 
 ## PHP 版の動き
+
+![B2Bトップページ研究（b2b-top.whitepapers.ideamans.com）のトップページ。調査したサイトのトップページのスクリーンショットを多く載せていて、画像は431枚ある](https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=jx_COGI4zErSmoCKNiGvrfayVdJOWnt273QwACuOA6U&url=https%3A%2F%2Fb2b-top.whitepapers.ideamans.com%2F&w=1200)
 
 画像のリクエストは、`.htaccess` の規則ですべて `imagenext.php` に渡る。`imagenext.php` はオリジナルと次世代版の更新時刻を比べる。ブラウザの受け取れる次世代版があればそれを、なければオリジナルを返す。
 

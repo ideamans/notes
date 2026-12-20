@@ -14,6 +14,8 @@ ogp: /ogp/2027/imagenext-images-not-to-convert.jpg
 
 image/next は、サイトの画像を WebP・AVIF に変換して配信するツールセットだ。作っているうちに、変換しないと決める場面のほうが多いと分かってきた。この記事は、どんな画像を変換しないことにしたか、その理由と実際の数のメモである。
 
+<LinkCard href="https://blog.ideamans.com/" title="ideaman's Blog" description="画像の軽量化とサイトスピードの実践ノート。image/next は監視サービスの形態で、WebP を配信している" image="https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=33jVKvct4PSBLIlWJgiKr6t4_E_OmVGUuL0JvgqhqAc&url=https%3A%2F%2Fblog.ideamans.com%2F&w=1200" />
+
 <LinkCard href="https://imagenext.net/ja/" title="image/next" description="すべての小規模サイトを次世代画像に。サイトはそのままで、画像を WebP・AVIF に自動変換して配信するオープンソースのツールセット" />
 
 <SeriesNav id="imagenext" />
@@ -23,6 +25,8 @@ image/next は、サイトの画像を WebP・AVIF に変換して配信する�
 ---
 
 ## blog の 7,329 枚の内訳
+
+![ideaman's Blog（blog.ideamans.com）のトップページ。記事のアイキャッチや図版の画像が7,329枚ある](https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=33jVKvct4PSBLIlWJgiKr6t4_E_OmVGUuL0JvgqhqAc&url=https%3A%2F%2Fblog.ideamans.com%2F&w=1200)
 
 blog は監視サービスの形態（`imagenext-watch`）で、WebP だけを作っている。起動した直後の棚卸しで全部の画像を確かめた結果がこれだ。
 
@@ -72,6 +76,8 @@ blog は監視サービスの形態（`imagenext-watch`）で、WebP だけを�
 色についても同じで、CMYK やグレーの ICC プロファイルは、そのまま WebP に埋め込むと不正になるので、画素を sRGB に変換してから符号化する。プロファイルが画素に合わないときは、ブラウザも無視するので削除する。どれもブラウザと比べて同じに見えることを自動テストで確かめていて、確かめられないものは変換しない。
 
 ## 壊れた画像
+
+<LinkCard href="https://vigilante.sitespeed.info/" title="表示速度ボトルネックの実例研究" description="実際のWebページで表示速度のボトルネックを研究するブログ。image/next はバッチ処理の形態で、WebP と AVIF を配信している" image="https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=BoztbBJMd2eX9-RSRIU-hwI5JtmwSXwEYUZX9VKdf-0&url=https%3A%2F%2Fvigilante.sitespeed.info%2F&w=1200" />
 
 表示速度ボトルネックの実例研究（vigilante.sitespeed.info）では、3 枚の PNG が変換に失敗した。WebP と AVIF の両方を作っているので、失敗の数は 6 になる。
 
