@@ -70,6 +70,7 @@ jobs:
         if: steps.publish.outputs.changed == 'true'
         run: |
           rsync -avz --delete \
+            --exclude=/imagenext/ \
             -e "ssh -i ~/.ssh/web-g6-deploy -o IdentitiesOnly=yes" \
             .vitepress/dist/ \
             root@66.42.39.68:
