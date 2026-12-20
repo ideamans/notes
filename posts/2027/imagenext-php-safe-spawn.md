@@ -160,4 +160,4 @@ image/next の PHP 版は、画像のリクエストに応答したあとで、�
 
 PHP 版の仕様は、マニュアルの [PHP 版](https://imagenext.net/ja/php/)と[セキュリティ](https://imagenext.net/ja/operations/security)にある。自社のサイトに入れた手順は、ideaman's Blog の連載「image/next 導入記」に書いている。
 
-- [自社のサイトを6つの形態で次世代画像にした](https://blog.ideamans.com/2026/12/imagenext-web-g6-overview.html)
+- [image/next 導入記 (1) 自社のサーバーの6つのサイトを、6つの形態で次世代画像にした](https://blog.ideamans.com/2026/12/imagenext-web-g6-overview.html)

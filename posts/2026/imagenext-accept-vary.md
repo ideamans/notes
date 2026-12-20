@@ -141,4 +141,4 @@ CDN を使う場合は、CDN が `Vary: Accept` に従うか、`Accept` をキ�
 
 自社のサイトに入れた手順は、ideaman's Blog の連載「image/next 導入記」に書いている。
 
-- [自社のサイトを6つの形態で次世代画像にした](https://blog.ideamans.com/2026/12/imagenext-web-g6-overview.html)
+- [image/next 導入記 (1) 自社のサーバーの6つのサイトを、6つの形態で次世代画像にした](https://blog.ideamans.com/2026/12/imagenext-web-g6-overview.html)
