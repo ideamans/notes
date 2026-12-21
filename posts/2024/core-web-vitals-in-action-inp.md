@@ -25,6 +25,10 @@ ads:
 
 ---
 
+### INP改善とは
+
+INPの改善とは、ユーザーの操作からブラウザの再描画までの時間（Input delay・Processing time・Presentation delayの合計）を短くすることだ。原因の多くはInput delayにあり、TBT(Total Blocking Time)を短縮する、すなわちロングタスクをsetTimeoutなどで分解してメインスレッドを解放することが有効な対策となる。
+
 ## INPはCore Web Vitalsの新たな課題
 
 主要通販サイト100サイトのうち、[Core Web Vitalsが良好と評価を受けているサイト](https://sitespeed-hikaku.com/reports/YYrRMKgS6Lq92ueU2W0g/compare-density?theMonth=202410)は以下の通りだ(2024年10月のデータ)。
