@@ -2,7 +2,7 @@
 title: 詳説 image/next (2) 同じURLで画像の形式を変えるためのAcceptとVary
 description: image/next は URL を変えずに、ブラウザが受け取れる形式で画像を返す。Accept は名前で書かれた image/avif と image/webp だけを数え、q=0 は拒否とする。AVIF と WebP は小さい方を残し、自社サイトでは AVIF のほうが大きい画像が 11 枚あった。
 id: miyanaga
-date: 2026-12-30 08:00:00
+date: 2026-12-24 08:00:00
 draft: true
 categories:
   - image-fitness

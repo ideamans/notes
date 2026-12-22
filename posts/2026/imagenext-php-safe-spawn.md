@@ -2,13 +2,13 @@
 title: 詳説 image/next (4) PHPから変換プログラムを安全に起動する
 description: image/next の PHP 版は、応答を返したあとで同梱の変換プログラムを起動する。画像のパスはリクエストから来るので、コマンドラインには載せず、乱数の名前のファイルに書いて標準入力で渡すことにした。同時に動かす数の枠と、管理画面のトークンをハッシュだけで持つ理由も書いた。
 id: miyanaga
-date: 2027-01-08 08:00:00
+date: 2026-12-26 08:00:00
 draft: true
 categories:
   - image-fitness
   - development
   - technology
-ogp: /ogp/2027/imagenext-php-safe-spawn.jpg
+ogp: /ogp/2026/imagenext-php-safe-spawn.jpg
 ---
 
 私は以前、PHP だけで画像を WebP に変換して配信する「PHPWebP」という製品を作っていた。そのときに決めたことの1つに、リクエストから来た文字列をコマンドラインに渡さない、というものがある。image/next の PHP 版でも、この決まりをそのまま守ることにした。
@@ -35,7 +35,7 @@ image/next の PHP 版は、`.htaccess` と PHP が使えるレンタルサー�
 
 設定のページは、このサーバーで PHP 版が動くかどうかを最初に確かめる。プログラムを起動できるか（`proc_open`）、応答のあとで変換を始められるか、といった項目だ。
 
-<img src="/posts/2027/imagenext-php-safe-spawn/setup-checks.webp" alt="image/next の PHP 版の設定のページ。config.php、imagenext/.htaccess、.state と cache への書き込み、PHP からプログラムを起動（proc_open）、同梱の変換プログラム、open_basedir、応答のあとの変換、配信、空き容量の10項目すべてにチェックが付いている" width="1200" height="1136" />
+<img src="/posts/2026/imagenext-php-safe-spawn/setup-checks.webp" alt="image/next の PHP 版の設定のページ。config.php、imagenext/.htaccess、.state と cache への書き込み、PHP からプログラムを起動（proc_open）、同梱の変換プログラム、open_basedir、応答のあとの変換、配信、空き容量の10項目すべてにチェックが付いている" width="1200" height="1136" />
 
 ## 変換する画像のパスはリクエストから来る
 
