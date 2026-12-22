@@ -3,7 +3,6 @@ title: 詳説 mtb (4) MTのテンプレートをpullとpushで扱い、Gitで管
 description: Movable Type のテンプレートを mtb の pull で手元のフォルダに書き出し、Git で差分と履歴を持ち、push で変わったものだけを MT に戻せるようにした。直すのは AI エージェントに任せ、人は差分を読んでから反映を決める。管理画面のテキストエリアを1つずつ開いて見比べるより、ずっと楽なのだ。
 id: miyanaga
 date: 2026-12-23 08:00:00
-draft: true
 categories:
   - ai
   - development

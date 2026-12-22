@@ -3,7 +3,6 @@ title: 詳説 image/next (1) デプロイのたびに全画像を変換し直し
 description: image/next を自社のサーバーで動かしたら、デプロイのたびに全画像を変換し直していた。CI と rsync -a が中身の同じ画像の時刻まで変えるからだ。時刻が変わってもサイズが同じなら中身の SHA-256 を記録と比べることにして、1,138 枚・83 秒の変換が 0 枚・2 秒になった。
 id: miyanaga
 date: 2026-12-23 08:00:00
-draft: true
 categories:
   - image-fitness
   - development
