@@ -3,7 +3,6 @@ title: 詳説 mtb (5) AIに使わせるCLIを1.0にするまでに決めたこ�
 description: Movable Type を AI エージェントに操作させる CLI「mtb」を 1.0 にした。総当たりテストでサイトを消してしまったので、中身ごと消える操作には対象の名前を打たせることにし、終了コードは AI が次に何をすればよいかで分けた。消すかどうかを決めるのは人で、AI はそれを守ってコマンドを打つ、という分担を仕組みにしたのだ。
 id: miyanaga
 date: 2026-12-24 08:00:00
-draft: true
 categories:
   - ai
   - development
