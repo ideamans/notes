@@ -292,9 +292,9 @@
     "@ideamans/products-branding-2026" "^0.4.0"
 
 "@ideamans/products-branding-2026@^0.4.0":
-  version "0.4.0"
-  resolved "https://registry.yarnpkg.com/@ideamans/products-branding-2026/-/products-branding-2026-0.4.0.tgz#d1046c3e4bf1956f3fc503867a88954e5c469dd0"
-  integrity sha512-mkygXNhx4t7Eoi3Uc8ctHsbS5sgE2I0jNFjds1aTAqnrky7Ywcle8DIqL5kptOnXcRbUSualqD2lQaxKmU+iOw==
+  version "0.4.1"
+  resolved "https://registry.yarnpkg.com/@ideamans/products-branding-2026/-/products-branding-2026-0.4.1.tgz#90b87629aa052a8c063611b11bcc764ac8d5cf20"
+  integrity sha512-Fg4ofczkw5gB4i9vyqgBdZxpDLsgjRwad1XDmJSteCV1u+ulea/FUX8FXOAiAvOVmjs2K+r8kEzuYaM6Z/7o0A==
 
 "@jridgewell/gen-mapping@^0.3.5":
   version "0.3.13"

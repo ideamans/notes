@@ -11,7 +11,7 @@ categories:
 ---
 
 :::info 連載「実例に学ぶサイトスピード改善」
-実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)で公開している。
+実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)で公開している。
 
 1. [LCP画像は最優先で読み込ませる](/posts/2026/lcp-image-priority-loading.html)
 2. [画像は次世代フォーマットに移行する](/posts/2026/images-webp-conversion.html)
@@ -28,7 +28,7 @@ categories:
 
 ネットワークの負荷分散という目的でパブリックCDNを使うサイトも珍しくない。狙い自体は理解できる。だが弊社の経験上、日本国内でパブリックCDNが体感できるほど速く働く場面はそう多くない。むしろ別ドメインへの接続にかかるDNS解決やTLSハンドシェイクが、最も急ぎたい初期表示のタイミングでオーバーヘッドとして上乗せされる。
 
-実際、弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)では、外部ドメインからのリソース配信がFCPやLCPを1秒以上押し上げているケースをシミュレーションで繰り返し確認している。同一ドメインへのリクエストなら既存のHTTP接続を再利用できるが、別ドメインに初めて接続するときはDNS解決・TCP接続・TLSハンドシェイクをゼロから実施しなければならない。このオーバーヘッドが状況によってはFCP・LCPに直結する遅延として表れる。
+実際、弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)では、外部ドメインからのリソース配信がFCPやLCPを1秒以上押し上げているケースをシミュレーションで繰り返し確認している。同一ドメインへのリクエストなら既存のHTTP接続を再利用できるが、別ドメインに初めて接続するときはDNS解決・TCP接続・TLSハンドシェイクをゼロから実施しなければならない。このオーバーヘッドが状況によってはFCP・LCPに直結する遅延として表れる。
 
 ただし影響の大きさはリソースによって大きく変わる。クリティカルパス上にあるCSSや同期的なJSライブラリでは接続コストがそのままFCP・LCPの遅延になりやすい。一方でクリティカルパスから外れたリソースでは、接続コストは存在しても指標への影響は小さい。この差は実例の数値にはっきり表れる。
 
@@ -58,13 +58,13 @@ HTML・CSS・JavaScriptはできるだけ早く読み込みたい最優先のリ
 
 ## 実例で確認する外部ドメイン配信の影響
 
-弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)では、まずサードパーティタグの影響を切り離した上で、サイト固有のボトルネックを一つずつシミュレーションして数値を記録している。以下の4例はいずれも、外部ドメインからのリソース配信を同一ドメインに変更した場合の結果だ。
+弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)では、まずサードパーティタグの影響を切り離した上で、サイト固有のボトルネックを一つずつシミュレーションして数値を記録している。以下の4例はいずれも、外部ドメインからのリソース配信を同一ドメインに変更した場合の結果だ。
 
 ### ダイヤモンド・オンライン：CSSの別ドメイン配信でFCP・LCPが大きく変化（シミュレーション）
 
 <img src="/posts/2026/same-domain-resource-delivery/diamond1-thumbnail.png" alt="ダイヤモンド・オンライン トップページのスクリーンショット" width="260" height="260" />
 
-[ダイヤモンド・オンライン](https://vigilante.sitespeed.info/2026/diamond1.html)では、トップページのレンダリングに必要なSwiperのCSS（`swiper-bundle.min.css`）が、HTMLの配信元 `diamond.jp` ではなく自社CDN `dol.ismcdn.jp` から読み込まれていた。別ドメインへの初回接続TTFBが939msと計測されており、この待ち時間がそのままFCPの遅延として積み上がっていた。
+[ダイヤモンド・オンライン](https://vigilante.ideamans.com/2026/diamond1.html)では、トップページのレンダリングに必要なSwiperのCSS（`swiper-bundle.min.css`）が、HTMLの配信元 `diamond.jp` ではなく自社CDN `dol.ismcdn.jp` から読み込まれていた。別ドメインへの初回接続TTFBが939msと計測されており、この待ち時間がそのままFCPの遅延として積み上がっていた。
 
 CSSはレンダリングブロックリソースだ。ダウンロードと適用が完了するまでブラウザはページの描画を開始できないため、外部ドメインへの接続コストがそのままFCPとLCPの遅延になる。変更は `<link>` タグのhref属性を `dol.ismcdn.jp` から `diamond.jp` に書き換えるだけだった。
 
@@ -85,13 +85,13 @@ CSSはレンダリングブロックリソースだ。ダウンロードと適�
 | `SI` | 2.0秒 | 1.2秒 | **-0.8秒** |
 | `総合スコア` | 97 | 100 | **+3** |
 
-1行の書き換えでLighthouseスコアが97から100に到達するというシミュレーション結果が得られた。外部ドメインへの接続コストがFCP・LCPの主要なボトルネックだったことが、この数値から明確に読み取れる。詳細は[ダイヤモンド・オンラインのボトルネック研究](https://vigilante.sitespeed.info/2026/diamond1.html)にまとめている。
+1行の書き換えでLighthouseスコアが97から100に到達するというシミュレーション結果が得られた。外部ドメインへの接続コストがFCP・LCPの主要なボトルネックだったことが、この数値から明確に読み取れる。詳細は[ダイヤモンド・オンラインのボトルネック研究](https://vigilante.ideamans.com/2026/diamond1.html)にまとめている。
 
 ### ギズモード・ジャパン：Google Fonts CSSの外部ドメイン配信がFCPを遅延
 
 <img src="/posts/2026/same-domain-resource-delivery/gizmodo1-thumbnail.jpg" alt="ギズモード・ジャパン トップページのスクリーンショット" width="260" height="260" />
 
-[ギズモード・ジャパン](https://vigilante.sitespeed.info/2026/gizmodo1.html)では、Google Fonts CSS（3ファイル）が `fonts.googleapis.com` からレンダリングブロックリソースとして読み込まれていた。外部ドメインへの接続コストの合計が約517msと計測されており、この遅延がFCPに直接影響していた。
+[ギズモード・ジャパン](https://vigilante.ideamans.com/2026/gizmodo1.html)では、Google Fonts CSS（3ファイル）が `fonts.googleapis.com` からレンダリングブロックリソースとして読み込まれていた。外部ドメインへの接続コストの合計が約517msと計測されており、この遅延がFCPに直接影響していた。
 
 Google Fonts CSSを自ドメインから配信するシミュレーションを実施した。なお、CSS内で参照されるフォントファイル（`fonts.gstatic.com`）はレンダリングブロックリソースではない。フォントファイル自体が外部ドメインのままでも、FCPへの直接的な影響はないと考えてよい。
 
@@ -101,13 +101,13 @@ Google Fonts CSSを自ドメインから配信するシミュレーションを�
 | `LCP` | 0.7秒 | 0.7秒 | 変化なし |
 | `SI` | 0.9秒 | 0.9秒 | 変化なし |
 
-シミュレーションではFCPが0.7秒から0.1秒へ約0.6秒短縮された。LCPへの変化が出なかったのは、この段階ではまだjQueryのパーサーブロッキングという別のボトルネックが残っていたためだ。詳細は[ギズモード・ジャパンのボトルネック研究](https://vigilante.sitespeed.info/2026/gizmodo1.html)を参照してほしい。
+シミュレーションではFCPが0.7秒から0.1秒へ約0.6秒短縮された。LCPへの変化が出なかったのは、この段階ではまだjQueryのパーサーブロッキングという別のボトルネックが残っていたためだ。詳細は[ギズモード・ジャパンのボトルネック研究](https://vigilante.ideamans.com/2026/gizmodo1.html)を参照してほしい。
 
 ### 弁護士ドットコム：複数のパブリックCDNがLCPを1秒押し上げ（シミュレーション）
 
 <img src="/posts/2026/same-domain-resource-delivery/bengo41-thumbnail.png" alt="弁護士ドットコム トップページのスクリーンショット" width="260" height="260" />
 
-[弁護士ドットコム](https://vigilante.sitespeed.info/2026/bengo41.html)では、`polyfill-fastly.io`・`ajax.googleapis.com`・`cdnjs.cloudflare.com` という3つの外部ドメインからJavaScriptライブラリが読み込まれていた。`polyfill.min.js` のTTFBが463ms・`jquery.min.js` のTTFBが468msと、接続確立に要する時間が計測されていた。
+[弁護士ドットコム](https://vigilante.ideamans.com/2026/bengo41.html)では、`polyfill-fastly.io`・`ajax.googleapis.com`・`cdnjs.cloudflare.com` という3つの外部ドメインからJavaScriptライブラリが読み込まれていた。`polyfill.min.js` のTTFBが463ms・`jquery.min.js` のTTFBが468msと、接続確立に要する時間が計測されていた。
 
 これらのスクリプトは `<head>` 内に `defer` 属性なしで配置されていた。同期スクリプトはHTMLパースをブロックするため、外部ドメインへの接続コストにダウンロード待ちが重なり、FCP・LCPの双方に影響が出た。
 
@@ -117,13 +117,13 @@ Google Fonts CSSを自ドメインから配信するシミュレーションを�
 | `FCP` | 1.1秒 | 0.2秒 | **-0.9秒** |
 | `SI` | 1.6秒 | 1.1秒 | **-0.5秒** |
 
-3ドメイン分のリソースをまとめて自ドメインに集約するだけで、LCPとFCPがそれぞれ約1秒短縮されるというシミュレーション結果が得られた。詳細は[弁護士ドットコムのボトルネック研究](https://vigilante.sitespeed.info/2026/bengo41.html)にまとめている。
+3ドメイン分のリソースをまとめて自ドメインに集約するだけで、LCPとFCPがそれぞれ約1秒短縮されるというシミュレーション結果が得られた。詳細は[弁護士ドットコムのボトルネック研究](https://vigilante.ideamans.com/2026/bengo41.html)にまとめている。
 
 ### タマチャンショップ：jQuery CDNの同一ドメイン化は効果が小さかった（シミュレーション）
 
 <img src="/posts/2026/same-domain-resource-delivery/tamachanshop1-thumbnail.png" alt="タマチャンショップ トップページのスクリーンショット" width="260" height="260" />
 
-[タマチャンショップ](https://vigilante.sitespeed.info/2026/tamachanshop1.html)でも、jQueryが `ajax.googleapis.com`（Google Hosted Libraries）から読み込まれていた。接続コストの理屈は前の3例と同じで、外部ドメインへのDNS解決とTLS接続が発生する。
+[タマチャンショップ](https://vigilante.ideamans.com/2026/tamachanshop1.html)でも、jQueryが `ajax.googleapis.com`（Google Hosted Libraries）から読み込まれていた。接続コストの理屈は前の3例と同じで、外部ドメインへのDNS解決とTLS接続が発生する。
 
 ただしこのシミュレーションは、LCP画像のlazyload解除やCLSの修正など主要なボトルネックをすべて解消した後の段階で実施したものだ。その時点でスコアはすでに100に達していた。
 
@@ -132,7 +132,7 @@ Google Fonts CSSを自ドメインから配信するシミュレーションを�
 | `SI` | 1.3秒 | 1.2秒 | **-0.1秒（119ms）** |
 | `総合スコア` | 100 | 100 | 変化なし |
 
-シミュレーションでの変化はSIが119ms短縮されるにとどまり、FCP・LCPへの影響は観測されなかった。ただし接続コスト自体は存在する。効果が小さかった理由は、この段階でjQueryがFCP・LCPのクリティカルパスから外れていたことにあると思われる。詳細は[タマチャンショップのボトルネック研究](https://vigilante.sitespeed.info/2026/tamachanshop1.html)を参照してほしい。
+シミュレーションでの変化はSIが119ms短縮されるにとどまり、FCP・LCPへの影響は観測されなかった。ただし接続コスト自体は存在する。効果が小さかった理由は、この段階でjQueryがFCP・LCPのクリティカルパスから外れていたことにあると思われる。詳細は[タマチャンショップのボトルネック研究](https://vigilante.ideamans.com/2026/tamachanshop1.html)を参照してほしい。
 
 ## 効果が大きいケースと小さいケース
 
@@ -183,4 +183,4 @@ Fonts APIから取得したCSSを自サーバーで配信する構成に変え�
 
 ---
 
-自社サイトのボトルネックを体系的に調べたい場合は、弊社の[表示速度ボトルネック研究 vigilante](https://vigilante.sitespeed.info/) の事例が参考になる。より詳しい調査が必要な場合はアイデアマンズまでご相談いただきたい。
+自社サイトのボトルネックを体系的に調べたい場合は、弊社の[表示速度ボトルネック研究 vigilante](https://vigilante.ideamans.com/) の事例が参考になる。より詳しい調査が必要な場合はアイデアマンズまでご相談いただきたい。

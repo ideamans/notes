@@ -10,11 +10,11 @@ categories:
 ogp: /ogp/2026/imagenext-deploy-restamp.jpg
 ---
 
-私は自社のWebサーバーで image/next を動かし始めたのだが、その日のうちに、サイトをデプロイするたびに全部の画像を変換し直していることに気づいた。表示速度ボトルネックの実例研究（vigilante.sitespeed.info）では、1回のデプロイで 1,138 枚すべて、83 秒の変換が走っていた。画像は1枚も変わっていないのに、である。
+私は自社のWebサーバーで image/next を動かし始めたのだが、その日のうちに、サイトをデプロイするたびに全部の画像を変換し直していることに気づいた。表示速度ボトルネックの実例研究（vigilante.ideamans.com）では、1回のデプロイで 1,138 枚すべて、83 秒の変換が走っていた。画像は1枚も変わっていないのに、である。
 
 image/next は、小規模サイトの画像をサイトはそのままで WebP・AVIF に変換して配信するオープンソースのツールセットで、アイデアマンズが 2026 年 12 月に公開した。この記事は、なぜ全部変換し直していたのか、どう避けたか、その代わりに何を計算することになったかのメモである。
 
-<LinkCard href="https://vigilante.sitespeed.info/" title="表示速度ボトルネックの実例研究" description="実際のWebページで表示速度のボトルネックを研究するブログ。image/next はバッチ処理の形態で、WebP と AVIF を配信している" image="https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=BoztbBJMd2eX9-RSRIU-hwI5JtmwSXwEYUZX9VKdf-0&url=https%3A%2F%2Fvigilante.sitespeed.info%2F&w=1200" />
+<LinkCard href="https://vigilante.ideamans.com/" title="表示速度ボトルネックの実例研究" description="実際のWebページで表示速度のボトルネックを研究するブログ。image/next はバッチ処理の形態で、WebP と AVIF を配信している" image="https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=BoztbBJMd2eX9-RSRIU-hwI5JtmwSXwEYUZX9VKdf-0&url=https%3A%2F%2Fvigilante.sitespeed.info%2F&w=1200" />
 
 <LinkCard href="https://imagenext.net/ja/" title="image/next" description="すべての小規模サイトを次世代画像に。サイトはそのままで、画像を WebP・AVIF に自動変換して配信するオープンソースのツールセット" />
 
@@ -54,7 +54,7 @@ image/next は、元の画像（オリジナル）を書き換えない。変換
 
 ## vigilante で起きていたこと
 
-![表示速度ボトルネックの実例研究（vigilante.sitespeed.info）のトップページ。ECサイトのトップページを1本ずつ調べた記事が並ぶ](https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=BoztbBJMd2eX9-RSRIU-hwI5JtmwSXwEYUZX9VKdf-0&url=https%3A%2F%2Fvigilante.sitespeed.info%2F&w=1200)
+![表示速度ボトルネックの実例研究（vigilante.ideamans.com）のトップページ。ECサイトのトップページを1本ずつ調べた記事が並ぶ](https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=BoztbBJMd2eX9-RSRIU-hwI5JtmwSXwEYUZX9VKdf-0&url=https%3A%2F%2Fvigilante.sitespeed.info%2F&w=1200)
 
 vigilante は、バッチ処理の形態（`imagenext-batch`）で動かしている。systemd のタイマーで15分ごとに `imagenext-batch run` を実行し、変わった画像だけを変換する。変更が無ければ1秒もかからずに終わる。
 

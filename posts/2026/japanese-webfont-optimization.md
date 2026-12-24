@@ -11,7 +11,7 @@ categories:
 ---
 
 :::info 連載「実例に学ぶサイトスピード改善」
-実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)で公開している。
+実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)で公開している。
 
 1. [LCP画像は最優先で読み込ませる](/posts/2026/lcp-image-priority-loading.html)
 2. [画像は次世代フォーマットに移行する](/posts/2026/images-webp-conversion.html)
@@ -28,7 +28,7 @@ Webフォントはデザインの道具という認識が強く、パフォー�
 
 日本語は文字種が多く、ひらがな・カタカナ・漢字を合わせると、フォントファイルが数MB単位になることがある。この転送コストがFCPやLCPのレンダリングをブロックし、ページの初期表示を遅らせる原因になりうる。
 
-弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)では、日本語Webフォントが主要なボトルネックとして観測されたサイトを複数記録している。問題のパターンは一様でない。6MB超のフォントが転送を圧迫するケース、レンダリングブロックでFCPとLCPが大きく遅れるケース、実際には使われていないフォントが読み込まれているケースなど、性質がそれぞれ違う。
+弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)では、日本語Webフォントが主要なボトルネックとして観測されたサイトを複数記録している。問題のパターンは一様でない。6MB超のフォントが転送を圧迫するケース、レンダリングブロックでFCPとLCPが大きく遅れるケース、実際には使われていないフォントが読み込まれているケースなど、性質がそれぞれ違う。
 
 この記事では4つの実例を取り上げ、日本語Webフォントがサイトスピードに与えている影響をシミュレーションの数値とともに解説する。
 
@@ -50,13 +50,13 @@ Noto Sans JPのような一般的な日本語フォントは、フルセット�
 
 ## 実例で確認する日本語Webフォントの影響
 
-弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)では、ボトルネックを一つずつ切り分けてシミュレーションし、before/afterの数値を記録している。以下の4サイトでは、日本語Webフォントが観測されたボトルネックのひとつだった。
+弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)では、ボトルネックを一つずつ切り分けてシミュレーションし、before/afterの数値を記録している。以下の4サイトでは、日本語Webフォントが観測されたボトルネックのひとつだった。
 
 ### e☆イヤホン: Noto Sans Japanese 6.05MBの転送コスト
 
 <img src="/posts/2026/japanese-webfont-optimization/e-earphone1-thumbnail.jpg" alt="e☆イヤホン トップページのスクリーンショット" width="260" height="260" />
 
-国内最大級のイヤホン・ヘッドホン専門店[e☆イヤホン](https://vigilante.sitespeed.info/2026/e-earphone1.html)のトップページでは、Noto Sans Japaneseの3ウェイト（Regular / Semi-Bold / Bold）が読み込まれており、フォントファイルの合計サイズは6.05MBに達していた。
+国内最大級のイヤホン・ヘッドホン専門店[e☆イヤホン](https://vigilante.ideamans.com/2026/e-earphone1.html)のトップページでは、Noto Sans Japaneseの3ウェイト（Regular / Semi-Bold / Bold）が読み込まれており、フォントファイルの合計サイズは6.05MBに達していた。
 
 日本語Webフォントは文字種の多さからデータ量が非常に大きくなる。このシミュレーションでは `@font-face` 定義を削除し、CSSのフォント指定をシステムフォントスタック（`-apple-system`、`BlinkMacSystemFont`、`Hiragino Kaku Gothic ProN` など）にフォールバックする変更を加えた。サイトの見た目がシステムフォントに変わることを前提としたシミュレーションだ。
 
@@ -69,13 +69,13 @@ Noto Sans JPのような一般的な日本語フォントは、フルセット�
 
 LCP要素が画像だったため、フォント削除がLCPの数値を動かさなかったのは自然な結果だ。とはいえ転送サイズへの影響とSIの改善数値から、日本語Webフォントがページ全体の読み込み体感に与えていた影響の大きさは読み取れる。
 
-詳細は[e☆イヤホンのボトルネック研究](https://vigilante.sitespeed.info/2026/e-earphone1.html)にまとめている。
+詳細は[e☆イヤホンのボトルネック研究](https://vigilante.ideamans.com/2026/e-earphone1.html)にまとめている。
 
 ### ルタオ: 933msのレンダリングブロックとFCP・LCPへの影響
 
 <img src="/posts/2026/japanese-webfont-optimization/letao1-thumbnail.png" alt="ルタオ（LeTAO）トップページのスクリーンショット" width="260" height="260" />
 
-北海道・小樽の洋菓子舗ルタオ（LeTAO）の[公式オンラインショップ](https://vigilante.sitespeed.info/2026/letao1.html)では、Google FontsからNoto Serif JPを読み込んでいた。このフォントに関連するリソースが描画プロセスの主要なボトルネックになっていたことが観察されている。
+北海道・小樽の洋菓子舗ルタオ（LeTAO）の[公式オンラインショップ](https://vigilante.ideamans.com/2026/letao1.html)では、Google FontsからNoto Serif JPを読み込んでいた。このフォントに関連するリソースが描画プロセスの主要なボトルネックになっていたことが観察されている。
 
 | 観察項目 | 詳細 |
 |---------|------|
@@ -95,13 +95,13 @@ LCP要素が画像だったため、フォント削除がLCPの数値を動か�
 
 シミュレーションではLCPが2.8秒から0.2秒へと93%短縮された。この数値は、Noto Serif JPのレンダリングブロックとフォントファイルの転送コストがLCP全体の大部分を押し上げていたことを示している。FCPも1.4秒から0.2秒へと86%改善されており、フォントの読み込みが描画開始そのものを遅らせていたことが読み取れる。
 
-詳細は[ルタオのボトルネック研究](https://vigilante.sitespeed.info/2026/letao1.html)にまとめている。
+詳細は[ルタオのボトルネック研究](https://vigilante.ideamans.com/2026/letao1.html)にまとめている。
 
 ### ロコンド: アイコンフォントとして全文字セット3.88MBを読み込む
 
 <img src="/posts/2026/japanese-webfont-optimization/locondo1-thumbnail.png" alt="ロコンド トップページのスクリーンショット" width="260" height="260" />
 
-靴・ファッションの通販サイト[ロコンド](https://vigilante.sitespeed.info/2026/locondo1.html)では、Google FontsからMaterial Symbols Outlined（3.88MB）とLato（欧文フォント、3ウェイト、42KB）が読み込まれていた。日本語フォントではなく、アイコン用途のフォントが問題だった。
+靴・ファッションの通販サイト[ロコンド](https://vigilante.ideamans.com/2026/locondo1.html)では、Google FontsからMaterial Symbols Outlined（3.88MB）とLato（欧文フォント、3ウェイト、42KB）が読み込まれていた。日本語フォントではなく、アイコン用途のフォントが問題だった。
 
 アイコンフォントは文字コードにアイコン画像を対応付ける仕組みだ。使うアイコンが数十種類でも、全文字セットのフォントファイルをそのまま配信する構成になっていると、フォントトラフィックが数MBに達する。実際に使うアイコンはほんの一部でも、ファイル全体がダウンロードされる点に問題がある。
 
@@ -118,13 +118,13 @@ LCP要素が画像だったため、フォント削除がLCPの数値を動か�
 
 アイコンフォントをそのまま使い続けたい場合でも、実際に使用するアイコンだけを含んだサブセットを自社ドメインから配信することで、本シミュレーションに近い大幅な削減効果を得られる可能性がある。
 
-詳細は[ロコンドのボトルネック研究](https://vigilante.sitespeed.info/2026/locondo1.html)にまとめている。
+詳細は[ロコンドのボトルネック研究](https://vigilante.ideamans.com/2026/locondo1.html)にまとめている。
 
 ### Hamee本店: 使われていないNoto Sans JPがレンダリングをブロック
 
 <img src="/posts/2026/japanese-webfont-optimization/strapya1-thumbnail.png" alt="Hamee本店 トップページのスクリーンショット" width="260" height="260" />
 
-スマートフォンケース・アクセサリーの専門店[Hamee本店](https://vigilante.sitespeed.info/2026/strapya1.html)では、Google FontsからNoto Sans JP（ウェイト400/700）が読み込まれていた。しかしCSS内にNoto Sans JPの `font-family` 参照が一切存在しなかった。229KBのCSSが読み込まれ、外部ドメイン（`fonts.googleapis.com`）へのリクエストも発生していたにもかかわらず、実際のレンダリングには使用されていなかったと思われる状況だ。
+スマートフォンケース・アクセサリーの専門店[Hamee本店](https://vigilante.ideamans.com/2026/strapya1.html)では、Google FontsからNoto Sans JP（ウェイト400/700）が読み込まれていた。しかしCSS内にNoto Sans JPの `font-family` 参照が一切存在しなかった。229KBのCSSが読み込まれ、外部ドメイン（`fonts.googleapis.com`）へのリクエストも発生していたにもかかわらず、実際のレンダリングには使用されていなかったと思われる状況だ。
 
 対処はシンプルで、使われていないGoogle Fontsの `<link>` 要素を削除するだけだ。CSSで参照されていないフォントのため、ページの見た目に変化はない。この削除を適用したシミュレーションの結果が以下だ。
 
@@ -136,7 +136,7 @@ LCP要素が画像だったため、フォント削除がLCPの数値を動か�
 
 この229KBのCSSはレンダリングブロックリソースとして検出されていたため、削除によってレンダリング開始を前倒しでき、シミュレーションではFCPが0.4秒短縮された。使われていないにもかかわらずレンダリングをブロックしていた点が、このケースで注目すべき特徴だ。
 
-詳細は[Hamee本店のボトルネック研究](https://vigilante.sitespeed.info/2026/strapya1.html)にまとめている。
+詳細は[Hamee本店のボトルネック研究](https://vigilante.ideamans.com/2026/strapya1.html)にまとめている。
 
 ## そもそもWebフォントを使うべきか
 
@@ -218,4 +218,4 @@ Webフォントの最適化はサイトのデザイン方針と密接に関わ�
 
 ---
 
-自社サイトのWebフォント設定や他のボトルネックを体系的に調べたい場合は、弊社の[表示速度ボトルネック研究 vigilante](https://vigilante.sitespeed.info/)の事例が参考になる。より詳しい調査が必要な場合はアイデアマンズまでご相談いただきたい。
+自社サイトのWebフォント設定や他のボトルネックを体系的に調べたい場合は、弊社の[表示速度ボトルネック研究 vigilante](https://vigilante.ideamans.com/)の事例が参考になる。より詳しい調査が必要な場合はアイデアマンズまでご相談いただきたい。
