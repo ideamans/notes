@@ -146,7 +146,7 @@ async function main() {
   }
 
   // Prepare the request
-  const model = 'gemini-3-pro-image-preview'
+  const model = 'gemini-3-pro-image'
   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`
 
   const requestBody = {
