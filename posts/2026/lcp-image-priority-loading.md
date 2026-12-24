@@ -12,7 +12,7 @@ draft: false
 ---
 
 :::info 連載「実例に学ぶサイトスピード改善」
-実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)で公開している。
+実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)で公開している。
 
 1. **LCP画像は最優先で読み込ませる**（本記事）
 2. [画像は次世代フォーマットに移行する](/posts/2026/images-webp-conversion.html)
@@ -27,7 +27,7 @@ draft: false
 
 「LCPが遅い」と聞いて、画像の圧縮や次世代フォーマットへの変換を考える人は多い。もちろんそれは有効な場合もあるが、**そもそもブラウザがその画像を「あとで読んでいい」と判断して後回し**にしていたとしたら、軽量化だけでは問題を根本から解決できない。
 
-弊社の[表示速度ボトルネックの実例研究](https://vigilante.sitespeed.info/)では、ファーストビューの最大画像、つまりLCP要素に遅延読み込みが適用されているケースを何度も観測している。LCP 3秒超という値が、HTML属性を数文字変えるだけで0.2秒台まで下がるというシミュレーション結果もある。
+弊社の[表示速度ボトルネックの実例研究](https://vigilante.ideamans.com/)では、ファーストビューの最大画像、つまりLCP要素に遅延読み込みが適用されているケースを何度も観測している。LCP 3秒超という値が、HTML属性を数文字変えるだけで0.2秒台まで下がるというシミュレーション結果もある。
 
 この記事では、なぜLCP画像が「あとで読む」扱いになってしまうのか、そしてどう直せばよいのかを、実在サイトのデータとともに解説する。
 
@@ -67,13 +67,13 @@ LCP（Largest Contentful Paint）は、ビューポート内で最も大きな�
 
 ## 実例で確認するLCP画像lazyloadの影響
 
-弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)では、サイトごとに個別のボトルネックを一つずつ解消するシミュレーションを実施し、before/afterの数値を記録している。LCP画像へのlazyload適用という問題は、ECサイト・メディアサイトを問わず繰り返し出てきたパターンだ。
+弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)では、サイトごとに個別のボトルネックを一つずつ解消するシミュレーションを実施し、before/afterの数値を記録している。LCP画像へのlazyload適用という問題は、ECサイト・メディアサイトを問わず繰り返し出てきたパターンだ。
 
 ### タマチャンショップ：LCPが3.1秒から0.2秒へ（92.5%短縮のシミュレーション）
 
 <img src="/posts/2026/lcp-image-priority-loading/tamachanshop1-thumbnail.png" alt="タマチャンショップ トップページのスクリーンショット" width="260" height="260" />
 
-宮崎県の自然食品ECサイト[タマチャンショップ](https://vigilante.sitespeed.info/2026/tamachanshop1.html)では、ファーストビューのFlickityスライダー第1画像がlazysizesによるlazyloadの対象になっていた。`src` 属性にはSVGプレースホルダーが設定され、実際の画像URLは `data-src` 属性に格納された状態だった。
+宮崎県の自然食品ECサイト[タマチャンショップ](https://vigilante.ideamans.com/2026/tamachanshop1.html)では、ファーストビューのFlickityスライダー第1画像がlazysizesによるlazyloadの対象になっていた。`src` 属性にはSVGプレースホルダーが設定され、実際の画像URLは `data-src` 属性に格納された状態だった。
 
 JavaScriptが実行されるまで画像ダウンロードが始まらないため、この遅延は約1,425msにのぼっていた。解消の方法はシンプルだ。`src` 属性に実際の画像URLを直接設定し、`loading="eager"` と `fetchpriority="high"` を付与するだけだ。
 
@@ -83,13 +83,13 @@ JavaScriptが実行されるまで画像ダウンロードが始まらないた�
 | `SI` | 1.8秒 | 1.3秒 | **-0.5秒** |
 | `総合スコア` | 94 | 100 | **+6** |
 
-HTML属性の変更だけで `LCP` が92.5%短縮できるシミュレーション結果が得られた。詳細は[タマチャンショップのボトルネック研究](https://vigilante.sitespeed.info/2026/tamachanshop1.html)にまとめている。
+HTML属性の変更だけで `LCP` が92.5%短縮できるシミュレーション結果が得られた。詳細は[タマチャンショップのボトルネック研究](https://vigilante.ideamans.com/2026/tamachanshop1.html)にまとめている。
 
 ### FABIUS：Load Delayが全体の33%を占めていた
 
 <img src="/posts/2026/lcp-image-priority-loading/myfabius1-thumbnail.png" alt="FABIUS トップページのスクリーンショット" width="260" height="260" />
 
-美容・健康食品EC[FABIUS](https://vigilante.sitespeed.info/2026/myfabius1.html)でも、メインビジュアルのカルーセル1枚目（`kv_cellplus_sp.jpg`、72.9KB）に `loading="lazy"` が設定されていた。
+美容・健康食品EC[FABIUS](https://vigilante.ideamans.com/2026/myfabius1.html)でも、メインビジュアルのカルーセル1枚目（`kv_cellplus_sp.jpg`、72.9KB）に `loading="lazy"` が設定されていた。
 
 Lighthouseの `LCP` 内訳分析を確認すると、**Load Delay（リクエスト開始までの遅延）が999msでLCP全体の33%** を占めていた。画像そのものは72.9KBと決して重くない。ところがLCPの3分の1は「リクエストを開始するまでの待ち時間」に費やされていた。
 
@@ -100,13 +100,13 @@ Lighthouseの `LCP` 内訳分析を確認すると、**Load Delay（リクエス
 | `LCP` | 3.0秒 | 1.2秒 | **-1.8秒（60%）** |
 | `総合スコア` | 94 | 100 | **+6** |
 
-詳細は[FABIUSのボトルネック研究](https://vigilante.sitespeed.info/2026/myfabius1.html)にまとめている。
+詳細は[FABIUSのボトルネック研究](https://vigilante.ideamans.com/2026/myfabius1.html)にまとめている。
 
 ### ワコールウェブストア：非LCP画像との帯域の奪い合い
 
 <img src="/posts/2026/lcp-image-priority-loading/storewacoal1-thumbnail.png" alt="ワコールウェブストア トップページのスクリーンショット" width="260" height="260" />
 
-[ワコールウェブストア](https://vigilante.sitespeed.info/2026/storewacoal1.html)のケースは、「LCP画像を優先する」原則を別の角度から示す例だ。
+[ワコールウェブストア](https://vigilante.ideamans.com/2026/storewacoal1.html)のケースは、「LCP画像を優先する」原則を別の角度から示す例だ。
 
 LCP要素のバナー画像はアニメーションGIF（180フレーム、約1.4MB）で配信されていた。CloudflareのPolish機能でWebPへの自動変換が行われていたが、アニメーション情報を保持したままの変換のため、ファイルサイズはほぼ変わっていなかった。この画像を静止画WebP（30KB）に変換するだけでLCPが半分以下に縮むというシミュレーション結果が得られた。
 
@@ -122,7 +122,7 @@ LCP要素のバナー画像はアニメーションGIF（180フレーム、約1.
 |------|:---:|:---:|:---:|
 | `LCP` | 1.2秒 | 1.0秒 | **-0.2秒（16.0%）** |
 
-**LCP画像を速くするためには、lazyloadを付けるべき画像と外すべき画像を正しく使い分けることが重要だ**。詳細は[ワコールウェブストアのボトルネック研究](https://vigilante.sitespeed.info/2026/storewacoal1.html)を参照してほしい。
+**LCP画像を速くするためには、lazyloadを付けるべき画像と外すべき画像を正しく使い分けることが重要だ**。詳細は[ワコールウェブストアのボトルネック研究](https://vigilante.ideamans.com/2026/storewacoal1.html)を参照してほしい。
 
 ## 自分のサイトで対処するには
 
@@ -203,4 +203,4 @@ LCPを改善しようとしてフレームワークや配信インフラに手�
 
 ---
 
-自社サイトのLCP画像や他のボトルネックを体系的に調べたい場合は、弊社の[表示速度ボトルネック研究 vigilante](https://vigilante.sitespeed.info/) の事例が参考になる。より詳しい調査が必要な場合はアイデアマンズまでご相談いただきたい。
+自社サイトのLCP画像や他のボトルネックを体系的に調べたい場合は、弊社の[表示速度ボトルネック研究 vigilante](https://vigilante.ideamans.com/) の事例が参考になる。より詳しい調査が必要な場合はアイデアマンズまでご相談いただきたい。

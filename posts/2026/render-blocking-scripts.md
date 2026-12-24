@@ -11,7 +11,7 @@ categories:
 ---
 
 :::info 連載「実例に学ぶサイトスピード改善」
-実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)で公開している。
+実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)で公開している。
 
 1. [LCP画像は最優先で読み込ませる](/posts/2026/lcp-image-priority-loading.html)
 2. [画像は次世代フォーマットに移行する](/posts/2026/images-webp-conversion.html)
@@ -28,7 +28,7 @@ categories:
 
 外部ドメインからスクリプトを読み込んでいる場合は、DNSの解決とTLS接続の確立にかかる時間が上乗せされる。その間もHTMLのパースは止まったままになる。
 
-弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)では、この問題を国内サイトで繰り返し観測している。影響の形はさまざまで、FCP（First Contentful Paint）への直接的な遅延から、HTML本体の肥大化、ページ全体の安定性低下まで幅がある。以下、4つの事例で確認する。
+弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)では、この問題を国内サイトで繰り返し観測している。影響の形はさまざまで、FCP（First Contentful Paint）への直接的な遅延から、HTML本体の肥大化、ページ全体の安定性低下まで幅がある。以下、4つの事例で確認する。
 
 [[toc]]
 
@@ -57,7 +57,7 @@ categories:
 
 <img src="/posts/2026/render-blocking-scripts/jalan1-thumbnail.png" alt="じゃらんニュース トップページのスクリーンショット" width="260" height="260" />
 
-リクルートが運営する旅行・おでかけ情報メディア[じゃらんニュース](https://vigilante.sitespeed.info/2026/jalan1.html)では、`<head>` 内の最初の `<script>` タグで `ajax.googleapis.com` からjQuery 1.8.3が同期読み込みされていた。外部ドメインへのリクエストではDNS解決とTLS接続の確立が必要で、この待機は約300〜500msにのぼる。その間、HTMLのパースは止まったままだ。同じく `maxcdn.bootstrapcdn.com` からFont Awesome CSSもレンダリングブロックリソースとして読み込まれていた。
+リクルートが運営する旅行・おでかけ情報メディア[じゃらんニュース](https://vigilante.ideamans.com/2026/jalan1.html)では、`<head>` 内の最初の `<script>` タグで `ajax.googleapis.com` からjQuery 1.8.3が同期読み込みされていた。外部ドメインへのリクエストではDNS解決とTLS接続の確立が必要で、この待機は約300〜500msにのぼる。その間、HTMLのパースは止まったままだ。同じく `maxcdn.bootstrapcdn.com` からFont Awesome CSSもレンダリングブロックリソースとして読み込まれていた。
 
 解消シミュレーションではこれらの外部CDNリソースを同一ドメイン（`www.jalan.net`）からの配信に切り替えた。外部ドメインへの接続コストが排除され、既存のHTTP接続が再利用される形になる。
 
@@ -72,13 +72,13 @@ categories:
 
 同サイトにはさらにhead内に15個の同期スクリプトが残っていた。これらをbody末尾に移動したシミュレーションでは、`FCP` がさらに0.1秒短縮されている。複数の同期スクリプトが積み重なるほど遅延が累積するパターンだ。
 
-詳細は[じゃらんニュースのボトルネック研究](https://vigilante.sitespeed.info/2026/jalan1.html)で確認できる。
+詳細は[じゃらんニュースのボトルネック研究](https://vigilante.ideamans.com/2026/jalan1.html)で確認できる。
 
 ### 朝日新聞デジタル：head内3件の同期スクリプトがレンダリングをブロック
 
 <img src="/posts/2026/render-blocking-scripts/asahi1-thumbnail.png" alt="朝日新聞デジタル トップページのスクリーンショット" width="260" height="260" />
 
-[朝日新聞デジタル](https://vigilante.sitespeed.info/2026/asahi1.html)は観測時点で `総合スコア` 96、`LCP` 0.3秒と、基礎的なパフォーマンスが高水準にある。それでもhead内に `async` / `defer` 属性のない同期スクリプトが3件存在していた（`jquery-1.9.0.min.js`、`sp_top.js`、`ad/js/sp/top.js`）。CSSのパース完了後にこれらが直列で実行され、合計約23msのレンダリングブロックが発生していた。
+[朝日新聞デジタル](https://vigilante.ideamans.com/2026/asahi1.html)は観測時点で `総合スコア` 96、`LCP` 0.3秒と、基礎的なパフォーマンスが高水準にある。それでもhead内に `async` / `defer` 属性のない同期スクリプトが3件存在していた（`jquery-1.9.0.min.js`、`sp_top.js`、`ad/js/sp/top.js`）。CSSのパース完了後にこれらが直列で実行され、合計約23msのレンダリングブロックが発生していた。
 
 解消シミュレーションでは3件のスクリプトをbody末尾に移動した。
 
@@ -89,7 +89,7 @@ categories:
 
 シミュレーションでは `FCP` が0.3秒から0.2秒へ短縮された。元の値がすでに小さいため変化幅は0.1秒にとどまるが、レンダリングブロックの排除によってHTML解析が先行できるようになった効果が確認できる。
 
-この結果が示すのは、フロントエンドの実装品質が高い状態でも、同期スクリプトのレンダリングブロックは残りうるという点だ。特別なサイトの話ではなく、広く見られるパターンだろう。詳細は[朝日新聞デジタルのボトルネック研究](https://vigilante.sitespeed.info/2026/asahi1.html)を参照してほしい。
+この結果が示すのは、フロントエンドの実装品質が高い状態でも、同期スクリプトのレンダリングブロックは残りうるという点だ。特別なサイトの話ではなく、広く見られるパターンだろう。詳細は[朝日新聞デジタルのボトルネック研究](https://vigilante.ideamans.com/2026/asahi1.html)を参照してほしい。
 
 ### Hamee本店：1MBの巨大インラインスクリプトでHTMLが肥大化
 
@@ -97,7 +97,7 @@ categories:
 
 同期スクリプトの問題は外部ファイルだけではない。HTMLに直接書き込まれたインラインスクリプトも、パース負荷の観点でボトルネックになりうる。
 
-スマートフォンケース・アクセサリーを扱う[Hamee本店（strapya.com）](https://vigilante.sitespeed.info/2026/strapya1.html)では、インラインスクリプトとして、サイト内検索用の全商品データJSON（約703KB）とフォームビルダー定義データJSON（約303KB）がHTMLに埋め込まれていた。合計約1MBのデータがHTMLの一部として配信される構成で、HTMLサイズは約1.94MBに達していた。
+スマートフォンケース・アクセサリーを扱う[Hamee本店（strapya.com）](https://vigilante.ideamans.com/2026/strapya1.html)では、インラインスクリプトとして、サイト内検索用の全商品データJSON（約703KB）とフォームビルダー定義データJSON（約303KB）がHTMLに埋め込まれていた。合計約1MBのデータがHTMLの一部として配信される構成で、HTMLサイズは約1.94MBに達していた。
 
 いずれも初期表示には不要なデータだ。ページを表示する前にHTMLをまるごとダウンロードしパースするコストが、そのまま表示速度に乗る。
 
@@ -109,13 +109,13 @@ categories:
 
 シミュレーションでは `LCP` が0.2秒短縮された。HTMLの転送量が削減されたことで、ドキュメントのダウンロード完了が早まり、後続リソースの取得開始が前倒しになった効果だと考えられる。FCP自体への影響はこのシミュレーションでは観測されなかったが、HTMLの肥大化がLCPに対してボトルネックになっていたことは数値から確認できる。
 
-詳細は[Hamee本店のボトルネック研究](https://vigilante.sitespeed.info/2026/strapya1.html)を参照してほしい。
+詳細は[Hamee本店のボトルネック研究](https://vigilante.ideamans.com/2026/strapya1.html)を参照してほしい。
 
 ### 高島屋オンラインストア：未依存スクリプトのasync化がページ安定性を改善（シミュレーション）
 
 <img src="/posts/2026/render-blocking-scripts/takashimaya1-thumbnail.png" alt="高島屋オンラインストア トップページのスクリーンショット" width="260" height="260" />
 
-[高島屋オンラインストア](https://vigilante.sitespeed.info/2026/takashimaya1.html)では、body末尾に配置された3つのスクリプト（`footerFixed.js`、`Chart.min.js`、`smartphoto.js`）が `async` 属性なしで同期的に読み込まれていた。いずれも他のスクリプトから依存されていないことを静的解析で確かめ、`async` 属性を付与するシミュレーションを実施した。
+[高島屋オンラインストア](https://vigilante.ideamans.com/2026/takashimaya1.html)では、body末尾に配置された3つのスクリプト（`footerFixed.js`、`Chart.min.js`、`smartphoto.js`）が `async` 属性なしで同期的に読み込まれていた。いずれも他のスクリプトから依存されていないことを静的解析で確かめ、`async` 属性を付与するシミュレーションを実施した。
 
 ```html
 <!-- 変更後 -->
@@ -131,7 +131,7 @@ categories:
 
 シミュレーションではFCP・LCPへの直接的な影響は観測されなかったが、`CLS`（Cumulative Layout Shift = レイアウトのずれ）が0.383から0.209へ大きく変化し、`総合スコア` が7ポイント向上した。`async` 属性によってスクリプトの実行順序が変わり、レイアウトシフトのタイミングに影響を与えたと考えられる。
 
-同期スクリプトの非同期化がFCPだけでなく、ページの安定性にも波及しうることを示す例だ。詳細は[高島屋オンラインストアのボトルネック研究](https://vigilante.sitespeed.info/2026/takashimaya1.html)にまとめている。
+同期スクリプトの非同期化がFCPだけでなく、ページの安定性にも波及しうることを示す例だ。詳細は[高島屋オンラインストアのボトルネック研究](https://vigilante.ideamans.com/2026/takashimaya1.html)にまとめている。
 
 ## 同期スクリプトを非同期化する対処法
 
@@ -220,4 +220,4 @@ Hamee本店の例のように、全商品データや設定データをHTMLに�
 
 ---
 
-自社サイトの同期スクリプトや他のボトルネックを体系的に調べたい場合は、弊社の[表示速度ボトルネック研究 vigilante](https://vigilante.sitespeed.info/) の事例が参考になる。より詳しい調査が必要な場合はアイデアマンズまでご相談いただきたい。
+自社サイトの同期スクリプトや他のボトルネックを体系的に調べたい場合は、弊社の[表示速度ボトルネック研究 vigilante](https://vigilante.ideamans.com/) の事例が参考になる。より詳しい調査が必要な場合はアイデアマンズまでご相談いただきたい。

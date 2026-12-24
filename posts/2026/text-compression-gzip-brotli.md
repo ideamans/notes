@@ -11,7 +11,7 @@ categories:
 ---
 
 :::info 連載「実例に学ぶサイトスピード改善」
-実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)で公開している。
+実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)で公開している。
 
 1. [LCP画像は最優先で読み込ませる](/posts/2026/lcp-image-priority-loading.html)
 2. [画像は次世代フォーマットに移行する](/posts/2026/images-webp-conversion.html)
@@ -26,7 +26,7 @@ categories:
 
 今回はテキストリソースの圧縮配信を取り上げる。[前回のサードパーティタグ](https://notes.ideamans.com/posts/2026/third-party-tags-and-sitespeed.html) は「見えない敵」という意外性があったが、今回はさらに地味だ。コードを一行も書かず、サーバーの設定を変えるだけで改善できる。しかし実在サイトを調べてみると、この設定が漏れたままのサイトは意外と多い。その多くは単なる設定忘れ、つまりケアレスミスであると思われる。
 
-弊社では [表示速度ボトルネックの実例研究](https://vigilante.sitespeed.info/) というブログで、実際のWebページの表示速度のボトルネックを研究している。研究を通して見えてきたのは、GZIP圧縮の有効でないサイトが意外に多いという事実だ。そして圧縮を適用するだけで `LCP` が1秒以上改善するというシミュレーション結果も珍しくなかった。
+弊社では [表示速度ボトルネックの実例研究](https://vigilante.ideamans.com/) というブログで、実際のWebページの表示速度のボトルネックを研究している。研究を通して見えてきたのは、GZIP圧縮の有効でないサイトが意外に多いという事実だ。そして圧縮を適用するだけで `LCP` が1秒以上改善するというシミュレーション結果も珍しくなかった。
 
 [[toc]]
 
@@ -72,7 +72,7 @@ HTML・CSS・JavaScriptのデータ量は、画像や動画に比べれば小さ
 
 <img src="/posts/2026/text-compression-gzip-brotli/kimonoichiba1-thumbnail.png" alt="京都きもの市場 トップページのスクリーンショット" width="260" height="260" />
 
-着物専門ECサイト [京都きもの市場](https://vigilante.sitespeed.info/2026/kimonoichiba1.html) のトップページでは、HTML 2件、CSS 28件、JavaScript 5件の合計 **35件のテキストリソースがGZIP圧縮なしで配信されている**状態が観測された。テキストリソースは一般に60〜80%の圧縮率が得られるため、未圧縮のままでは転送データ量が本来の3〜5倍となり、ダウンロード時間に直接影響する。
+着物専門ECサイト [京都きもの市場](https://vigilante.ideamans.com/2026/kimonoichiba1.html) のトップページでは、HTML 2件、CSS 28件、JavaScript 5件の合計 **35件のテキストリソースがGZIP圧縮なしで配信されている**状態が観測された。テキストリソースは一般に60〜80%の圧縮率が得られるため、未圧縮のままでは転送データ量が本来の3〜5倍となり、ダウンロード時間に直接影響する。
 
 サードパーティタグの除去や外部CDN依存の解消を経たあとで、このGZIP圧縮を個別に計測した結果が下記だ。
 
@@ -85,13 +85,13 @@ HTML・CSS・JavaScriptのデータ量は、画像や動画に比べれば小さ
 
 GZIP圧縮を適用しただけで `LCP` が1.8秒短縮され、`総合スコア` が91から100に到達するというシミュレーション結果が得られた。CSS 28件が未圧縮という状況は、スタイルシートが細かく分割されているサイトで起きやすい。サーバー設定の漏れがどれほど大きな影響を与えていたかが、この数値から読み取れる。
 
-詳しいシミュレーション手順は [京都きもの市場のボトルネック研究](https://vigilante.sitespeed.info/2026/kimonoichiba1.html) にまとめている。
+詳しいシミュレーション手順は [京都きもの市場のボトルネック研究](https://vigilante.ideamans.com/2026/kimonoichiba1.html) にまとめている。
 
 ### エトヴォス：わずか11件でLCPが1.9秒遅れていた（シミュレーション）
 
 <img src="/posts/2026/text-compression-gzip-brotli/etvos1-thumbnail.png" alt="ETVOS（エトヴォス） トップページのスクリーンショット" width="260" height="260" />
 
-コスメブランド [ETVOS（エトヴォス）](https://vigilante.sitespeed.info/2026/etvos1.html) の公式オンラインショップでは、CSS 2件、JavaScript 6件、HTML 2件の合計 **11件のテキストリソースが未圧縮**だった。件数こそ少ないが、他のボトルネックを取り除いた状態のシミュレーションで計測すると、その影響は小さくなかった。
+コスメブランド [ETVOS（エトヴォス）](https://vigilante.ideamans.com/2026/etvos1.html) の公式オンラインショップでは、CSS 2件、JavaScript 6件、HTML 2件の合計 **11件のテキストリソースが未圧縮**だった。件数こそ少ないが、他のボトルネックを取り除いた状態のシミュレーションで計測すると、その影響は小さくなかった。
 
 | 指標 | 解消前 | 解消後（シミュレーション） | 変化量 |
 |------|:---:|:---:|:---:|
@@ -102,13 +102,13 @@ GZIP圧縮を適用しただけで `LCP` が1.8秒短縮され、`総合スコ�
 
 シミュレーションでは、11件という少ない数でも `LCP` が1.9秒短縮され、`総合スコア` は11ポイント上がった。**件数の少なさと影響の大きさは比例しない**。重要なリソースが未圧縮なだけで、そのダウンロード遅延がクリティカルパスに乗れば指標に直結する。
 
-詳細は [エトヴォスのボトルネック研究](https://vigilante.sitespeed.info/2026/etvos1.html) を参照してほしい。
+詳細は [エトヴォスのボトルネック研究](https://vigilante.ideamans.com/2026/etvos1.html) を参照してほしい。
 
 ### RUNWAY channel：44件が未圧縮でFCP・LCP各0.6秒遅れ（シミュレーション）
 
 <img src="/posts/2026/text-compression-gzip-brotli/runwaywebstore1-thumbnail.png" alt="RUNWAY channel（ランウェイチャンネル） トップページのスクリーンショット" width="260" height="260" />
 
-複数のレディースファッションブランドを扱うEC [RUNWAY channel（ランウェイチャンネル）](https://vigilante.sitespeed.info/2026/runwaywebstore1.html) では、HTML・CSS・JavaScript・JSONを合わせた **44件のテキストリソースがGZIP未圧縮**だった。JSON 13件が含まれている点が特徴的で、APIレスポンスや設定データのJSONに圧縮が適用されていないケースは珍しくない。
+複数のレディースファッションブランドを扱うEC [RUNWAY channel（ランウェイチャンネル）](https://vigilante.ideamans.com/2026/runwaywebstore1.html) では、HTML・CSS・JavaScript・JSONを合わせた **44件のテキストリソースがGZIP未圧縮**だった。JSON 13件が含まれている点が特徴的で、APIレスポンスや設定データのJSONに圧縮が適用されていないケースは珍しくない。
 
 | 指標 | 解消前 | 解消後（シミュレーション） | 変化量 |
 |------|:---:|:---:|:---:|
@@ -119,13 +119,13 @@ GZIP圧縮を適用しただけで `LCP` が1.8秒短縮され、`総合スコ�
 
 シミュレーションでは `FCP` と `LCP` がそれぞれ0.6秒短縮された。このサイトはサードパーティタグ除去後もいくつかのボトルネックが残っていたが、圧縮の適用はサーバー設定のみで解消できるため、改修コストとして最も低い対処法のひとつだ。
 
-詳細は [RUNWAY channelのボトルネック研究](https://vigilante.sitespeed.info/2026/runwaywebstore1.html) で確認できる。
+詳細は [RUNWAY channelのボトルネック研究](https://vigilante.ideamans.com/2026/runwaywebstore1.html) で確認できる。
 
 ### Billboard Japan：HTMLは圧縮済みでCSS・JSだけ漏れていた
 
 <img src="/posts/2026/text-compression-gzip-brotli/billboard1-thumbnail.png" alt="Billboard Japan トップページのスクリーンショット" width="260" height="260" />
 
-音楽チャート・ニュースサイト [Billboard Japan](https://vigilante.sitespeed.info/2026/billboard1.html) は「圧縮の設定漏れ」の典型例だ。HTMLはすでにGZIP圧縮済みだったが、**CSS 12ファイル・JS 22ファイルを含む計35ファイルが未圧縮のまま**配信されていた。「圧縮は設定している」という認識のまま、特定のファイルタイプが対象から抜け落ちているパターンだ。
+音楽チャート・ニュースサイト [Billboard Japan](https://vigilante.ideamans.com/2026/billboard1.html) は「圧縮の設定漏れ」の典型例だ。HTMLはすでにGZIP圧縮済みだったが、**CSS 12ファイル・JS 22ファイルを含む計35ファイルが未圧縮のまま**配信されていた。「圧縮は設定している」という認識のまま、特定のファイルタイプが対象から抜け落ちているパターンだ。
 
 圧縮を適用したシミュレーションでは、ファイルサイズの変化が顕著だった。CSSは合計215.2KBから35.4KBへ**84%削減**、JSは425.8KBから107.1KBへ**75%削減**という結果になった。
 
@@ -137,7 +137,7 @@ GZIP圧縮を適用しただけで `LCP` が1.8秒短縮され、`総合スコ�
 
 このサイトはすでに他の最適化が進んでいた状態での計測のため、指標の変化幅は小さかった。しかしCSSとJSのサイズを7〜8割も削減できるというシミュレーション結果は大きい。ユーザーの転送量という観点でも無視できない改善だ。**「HTMLは圧縮しているからOK」ではなく、CSS・JavaScript・JSONもすべて対象になっているかを確認すること**が重要だとわかる。
 
-詳細は [Billboard Japanのボトルネック研究](https://vigilante.sitespeed.info/2026/billboard1.html) に掲載している。
+詳細は [Billboard Japanのボトルネック研究](https://vigilante.ideamans.com/2026/billboard1.html) に掲載している。
 
 ## 確認方法と対処法
 

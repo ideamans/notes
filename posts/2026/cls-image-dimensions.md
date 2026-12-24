@@ -11,7 +11,7 @@ categories:
 ---
 
 :::info 連載「実例に学ぶサイトスピード改善」
-実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)で公開している。
+実在サイトの表示速度ボトルネックを取り上げるシリーズ。原因と対処法をシミュレーションの数値で示しながら解説する。事例の詳細は弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)で公開している。
 
 1. [LCP画像は最優先で読み込ませる](/posts/2026/lcp-image-priority-loading.html)
 2. [画像は次世代フォーマットに移行する](/posts/2026/images-webp-conversion.html)
@@ -30,7 +30,7 @@ LCPやFCPが「コンテンツが表示されるまでの時間」を問うの�
 
 もっとも、CLSは比較的対処しやすい指標でもある。Core Web VitalsがSEOの文脈で注目され始めた2021〜2022年ごろには、すでにCLS対策を終えていたサイトも多かった。HTMLとCSSを丁寧に書けば防げる確率が高いからだ。とはいえ丁寧に書いたつもりでも抜け落ちる箇所はある。
 
-弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.sitespeed.info/)では、CLSを大きく押し上げる原因として2つのパターンを繰り返し観測している。ひとつは画像に `width`/`height` 属性が指定されていないこと。もうひとつはカルーセル（スライダー）の高さがJavaScript初期化前に確保されていないことだ。どちらもHTML/CSSの数行の変更で対処できる。
+弊社の[表示速度ボトルネック実例研究（vigilante）](https://vigilante.ideamans.com/)では、CLSを大きく押し上げる原因として2つのパターンを繰り返し観測している。ひとつは画像に `width`/`height` 属性が指定されていないこと。もうひとつはカルーセル（スライダー）の高さがJavaScript初期化前に確保されていないことだ。どちらもHTML/CSSの数行の変更で対処できる。
 
 [[toc]]
 
@@ -101,7 +101,7 @@ CSSで `aspect-ratio` を指定する方法でも同じ効果が得られる。�
 
 <img src="/posts/2026/cls-image-dimensions/tamachanshop1-thumbnail.png" alt="タマチャンショップ トップページのスクリーンショット" width="260" height="260" />
 
-宮崎県の自然食品EC[タマチャンショップ](https://vigilante.sitespeed.info/2026/tamachanshop1.html)では、lazysizesでlazyloadされる複数の画像（バナー、ナビアイコン、ロゴ等）の `src` 属性が空（`src=""`）で `width`/`height` 属性も未指定の状態が観測された。Flickityスライダーについても、JavaScript初期化前にCSSで高さが確保されていなかった。これらが複合的に作用して、画像読み込み完了時に大きなレイアウトシフトが発生していた。
+宮崎県の自然食品EC[タマチャンショップ](https://vigilante.ideamans.com/2026/tamachanshop1.html)では、lazysizesでlazyloadされる複数の画像（バナー、ナビアイコン、ロゴ等）の `src` 属性が空（`src=""`）で `width`/`height` 属性も未指定の状態が観測された。Flickityスライダーについても、JavaScript初期化前にCSSで高さが確保されていなかった。これらが複合的に作用して、画像読み込み完了時に大きなレイアウトシフトが発生していた。
 
 解消のシミュレーションは2段階で実施した。lazyload画像の `src` 属性にSVGプレースホルダーを設定し、正確な `width`/`height` 属性を付与してアスペクト比をブラウザに伝えた。あわせてFlickityスライダーにCSSで初期高さを確保した。
 
@@ -110,13 +110,13 @@ CSSで `aspect-ratio` を指定する方法でも同じ効果が得られる。�
 | `CLS` | 0.447 | 0.047 | **-0.400（89%）** |
 | `総合スコア` | 74 | 92 | **+18** |
 
-シミュレーションではCLSが0.447から0.047へ89%変化し、「良好」の基準値0.1を大きく下回る値に達した。詳細は[タマチャンショップのボトルネック研究](https://vigilante.sitespeed.info/2026/tamachanshop1.html)を参照してほしい。
+シミュレーションではCLSが0.447から0.047へ89%変化し、「良好」の基準値0.1を大きく下回る値に達した。詳細は[タマチャンショップのボトルネック研究](https://vigilante.ideamans.com/2026/tamachanshop1.html)を参照してほしい。
 
 ### 富澤商店（TOMIZ）：CLS 0.323 → 0.061（シミュレーション）
 
 <img src="/posts/2026/cls-image-dimensions/tomiz1-thumbnail.png" alt="富澤商店オンラインショップ トップページのスクリーンショット" width="260" height="260" />
 
-製菓・製パン材料のEC[富澤商店オンラインショップ](https://vigilante.sitespeed.info/2026/tomiz1.html)では、ページ内131個の `<img>` 要素のうち92個に `width`/`height` 属性が指定されていない状態が観測された。ブラウザが画像のアスペクト比を事前計算できないため、読み込み完了のたびに周囲のコンテンツがずれていた。
+製菓・製パン材料のEC[富澤商店オンラインショップ](https://vigilante.ideamans.com/2026/tomiz1.html)では、ページ内131個の `<img>` 要素のうち92個に `width`/`height` 属性が指定されていない状態が観測された。ブラウザが画像のアスペクト比を事前計算できないため、読み込み完了のたびに周囲のコンテンツがずれていた。
 
 解消の方法はシンプルで、92個の `<img>` 要素に各画像の実寸に基づいた `width`/`height` 属性を追加するシミュレーションを実施した。
 
@@ -125,13 +125,13 @@ CSSで `aspect-ratio` を指定する方法でも同じ効果が得られる。�
 | `CLS` | 0.323 | 0.061 | **-0.262** |
 | `総合スコア` | 82 | 98 | **+16** |
 
-`width`/`height` 属性の追加だけでCLSが81%変化し、総合スコアも16ポイント上昇するというシミュレーション結果になった。基本的なHTML属性の有無がこれほど大きな影響を持っていたことを示す例だ。詳細は[富澤商店のボトルネック研究](https://vigilante.sitespeed.info/2026/tomiz1.html)にまとめている。
+`width`/`height` 属性の追加だけでCLSが81%変化し、総合スコアも16ポイント上昇するというシミュレーション結果になった。基本的なHTML属性の有無がこれほど大きな影響を持っていたことを示す例だ。詳細は[富澤商店のボトルネック研究](https://vigilante.ideamans.com/2026/tomiz1.html)にまとめている。
 
 ### Billboard Japan：CLS 0.721 → 0.002（シミュレーション）
 
 <img src="/posts/2026/cls-image-dimensions/billboard1-thumbnail.png" alt="Billboard Japan トップページのスクリーンショット" width="260" height="260" />
 
-音楽メディアの[Billboard Japan](https://vigilante.sitespeed.info/2026/billboard1.html)では、HTMLの74箇所すべての `<img>` 要素に `width`/`height` 属性が指定されていない状態が観測された。サードパーティタグ除去後の状態でCLSが0.721という極めて高い値を示しており、`width`/`height` 未指定が主因として特定された。
+音楽メディアの[Billboard Japan](https://vigilante.ideamans.com/2026/billboard1.html)では、HTMLの74箇所すべての `<img>` 要素に `width`/`height` 属性が指定されていない状態が観測された。サードパーティタグ除去後の状態でCLSが0.721という極めて高い値を示しており、`width`/`height` 未指定が主因として特定された。
 
 解消のシミュレーションでは、全74箇所の `<img>` 要素に `width`/`height` 属性を追加し、CSSで `img { max-width: 100%; height: auto; }` を併用することでレスポンシブデザインとの互換性を維持した。あわせてGoogle Fontsに `font-display: swap` を追加し、フォント由来のシフトの軽減も図った。
 
@@ -149,13 +149,13 @@ CSSで `aspect-ratio` を指定する方法でも同じ効果が得られる。�
 | `総合スコア` | 76 | 100 | **+24** |
 | `LCP` | 2.1秒 | 1.4秒 | **-0.7秒** |
 
-シミュレーションではCLSが0.721から0.002へと事実上ゼロに近い値まで変化し、総合スコアは24ポイント上昇した。なお、`LCP` も副次的に0.7秒短縮されている。これは画像サイズの確保によって早期にレイアウトが安定し、レンダリングが効率化された結果だと思われる。詳細は[Billboard Japanのボトルネック研究](https://vigilante.sitespeed.info/2026/billboard1.html)を参照してほしい。
+シミュレーションではCLSが0.721から0.002へと事実上ゼロに近い値まで変化し、総合スコアは24ポイント上昇した。なお、`LCP` も副次的に0.7秒短縮されている。これは画像サイズの確保によって早期にレイアウトが安定し、レンダリングが効率化された結果だと思われる。詳細は[Billboard Japanのボトルネック研究](https://vigilante.ideamans.com/2026/billboard1.html)を参照してほしい。
 
 ### ABAHOUSE ONLINE STORE：CLS 0.527 → 0.037（シミュレーション）
 
 <img src="/posts/2026/cls-image-dimensions/abahouse1-thumbnail.png" alt="ABAHOUSE ONLINE STORE トップページのスクリーンショット" width="260" height="260" />
 
-ファッション通販の[ABAHOUSE ONLINE STORE](https://vigilante.sitespeed.info/2026/abahouse1.html)では、CLSを押し上げる要因が2つ重なっていた。
+ファッション通販の[ABAHOUSE ONLINE STORE](https://vigilante.ideamans.com/2026/abahouse1.html)では、CLSを押し上げる要因が2つ重なっていた。
 
 ひとつはメインカルーセル（slick.js）のレイアウトシフトだ。JavaScript初期化前に全15スライドが縦に展開された状態で表示され、初期化後に1枚表示へ切り替わる際に大きなシフトが発生していた。CSSでカルーセルの初期状態の高さを制限し、slickが付与する `.slick-initialized` クラスの追加後に制限を解除することで対処した。
 
@@ -166,7 +166,7 @@ CSSで `aspect-ratio` を指定する方法でも同じ効果が得られる。�
 | カルーセルの高さ未確保 | 0.527 | 0.107 | **-0.420** |
 | width/height属性未指定 | 0.107 | 0.037 | **-0.070** |
 
-2段階の対処を加えたシミュレーションで、CLSは0.527から0.037へと93%変化した。カルーセルのシフトが支配的で、画像属性はその残差を取り除いた形だ。総合スコアはカルーセル対処だけで79から97へ18ポイント上昇し、画像属性の追加でさらに100に到達した。詳細は[ABAHOUSE ONLINE STOREのボトルネック研究](https://vigilante.sitespeed.info/2026/abahouse1.html)にまとめている。
+2段階の対処を加えたシミュレーションで、CLSは0.527から0.037へと93%変化した。カルーセルのシフトが支配的で、画像属性はその残差を取り除いた形だ。総合スコアはカルーセル対処だけで79から97へ18ポイント上昇し、画像属性の追加でさらに100に到達した。詳細は[ABAHOUSE ONLINE STOREのボトルネック研究](https://vigilante.ideamans.com/2026/abahouse1.html)にまとめている。
 
 ## 自分のサイトで対処するには
 
@@ -200,4 +200,4 @@ CSSで `width: 100%; height: auto;` を適用するレスポンシブ対応と `
 
 ---
 
-自社サイトのCLSや他のボトルネックを体系的に調べたい場合は、弊社の[表示速度ボトルネック研究 vigilante](https://vigilante.sitespeed.info/) の事例が参考になる。より詳しい調査が必要な場合はアイデアマンズまでご相談いただきたい。
+自社サイトのCLSや他のボトルネックを体系的に調べたい場合は、弊社の[表示速度ボトルネック研究 vigilante](https://vigilante.ideamans.com/) の事例が参考になる。より詳しい調査が必要な場合はアイデアマンズまでご相談いただきたい。

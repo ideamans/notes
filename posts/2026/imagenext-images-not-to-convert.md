@@ -77,9 +77,9 @@ blog は監視サービスの形態（`imagenext-watch`）で、WebP だけを�
 
 ## 壊れた画像
 
-<LinkCard href="https://vigilante.sitespeed.info/" title="表示速度ボトルネックの実例研究" description="実際のWebページで表示速度のボトルネックを研究するブログ。image/next はバッチ処理の形態で、WebP と AVIF を配信している" image="https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=BoztbBJMd2eX9-RSRIU-hwI5JtmwSXwEYUZX9VKdf-0&url=https%3A%2F%2Fvigilante.sitespeed.info%2F&w=1200" />
+<LinkCard href="https://vigilante.ideamans.com/" title="表示速度ボトルネックの実例研究" description="実際のWebページで表示速度のボトルネックを研究するブログ。image/next はバッチ処理の形態で、WebP と AVIF を配信している" image="https://thumbnail.ideamans.com/v1/shot?h=750&k=ideamans&sig=BoztbBJMd2eX9-RSRIU-hwI5JtmwSXwEYUZX9VKdf-0&url=https%3A%2F%2Fvigilante.sitespeed.info%2F&w=1200" />
 
-表示速度ボトルネックの実例研究（vigilante.sitespeed.info）では、3 枚の PNG が変換に失敗した。WebP と AVIF の両方を作っているので、失敗の数は 6 になる。
+表示速度ボトルネックの実例研究（vigilante.ideamans.com）では、3 枚の PNG が変換に失敗した。WebP と AVIF の両方を作っているので、失敗の数は 6 になる。
 
 ```text
 convert.failed 2026/toranote1/toranote1-css-merge-before.png avif=failed "decode failed: PNG: unexpected end of file"
