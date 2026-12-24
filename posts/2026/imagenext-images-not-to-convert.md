@@ -3,7 +3,6 @@ title: 詳説 image/next (3) 変換しないほうがよい画像
 description: ideaman's Blog の 7,329 枚に image/next を入れたら、WebP にしたのは 3,104 枚だった。残りは 5KB 以下の小さな画像、軽くならなかった画像、正しく変換できる保証のない画像、壊れた画像だ。画質を比べる記事の画像は、名前の決まりと一覧で除外した。
 id: miyanaga
 date: 2026-12-25 08:00:00
-draft: true
 categories:
   - image-fitness
   - technology
