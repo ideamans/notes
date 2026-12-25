@@ -3,7 +3,6 @@ title: 詳説 image/next (4) PHPから変換プログラムを安全に起動す
 description: image/next の PHP 版は、応答を返したあとで同梱の変換プログラムを起動する。画像のパスはリクエストから来るので、コマンドラインには載せず、乱数の名前のファイルに書いて標準入力で渡すことにした。同時に動かす数の枠と、管理画面のトークンをハッシュだけで持つ理由も書いた。
 id: miyanaga
 date: 2026-12-26 08:00:00
-draft: true
 categories:
   - image-fitness
   - development
