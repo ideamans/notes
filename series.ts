@@ -43,7 +43,8 @@ export const series: Series[] = [
       { url: '/posts/2026/data-api-response-context-size.html', title: 'Data APIの応答は、そのままではAIエージェントのコンテキストを使い切る', date: '2026-12-19 08:00' },
       { url: '/posts/2026/mtb-cli-context-saving.html', title: 'AIエージェントのコンテキストを節約するCLIの作り方', date: '2026-12-21 08:00' },
       { url: '/posts/2026/mt-templates-pull-push-git.html', title: 'MTのテンプレートをpullとpushで扱い、Gitで管理する', date: '2026-12-23 08:00' },
-      { url: '/posts/2026/ai-cli-design-decisions-mtb-1-0.html', title: 'AIに使わせるCLIを1.0にするまでに決めたこと', date: '2026-12-24 08:00' }
+      { url: '/posts/2026/ai-cli-design-decisions-mtb-1-0.html', title: 'AIに使わせるCLIを1.0にするまでに決めたこと', date: '2026-12-24 08:00' },
+      { url: '/posts/2026/mtb-connect-auth-design.html', title: 'Webサービスパスワードを使わずにMTへサインインさせる', date: '2026-12-30 08:00' }
     ]
   },
   {
