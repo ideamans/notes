@@ -30,7 +30,7 @@ FaCにはかねてから関心があった。IaC（Infrastructure as Code）を�
 
 最初に触れたのはGraphVizだった。その後[Mermaid](https://mermaid.js.org/)を試し、最近は[D2](https://d2lang.com/)を本格的に使っている。D2については[以前このブログにも書いた](/posts/2026/d2-and-freepik-agent-concept)。コンテナのネストやSVGアイコンの埋め込みができ、AIエージェントとの連携にも使いやすいツールだ。
 
-画像生成系では[Nano Banana](https://nanobanana.ideamans.com/?utm_source=notes.ideamans.com&utm_medium=owned_media&utm_campaign=regular&utm_content=gridgram-concept)も活用している。Gemini 3から日本語テキストの扱いが安定したため、このnotesブログのOGP画像もNano Bananaで生成している。
+画像生成系ではNano Bananaも活用している。Gemini 3から日本語テキストの扱いが安定したため、このnotesブログのOGP画像もNano Bananaで生成している。
 
 ### 既存ツールの課題
 

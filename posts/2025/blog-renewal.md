@@ -168,7 +168,7 @@ VitePressはSSG(Static Site Generator)だが、画面遷移はSPA的な機能も
 
 ### RSSフィードの生成
 
-VitePress自体にはRSSフィードの生成機能はない。そこで簡易的なスクリプトを`.vitepress/genFeed.ts`を用意し、設定ファイル(`config.ts`)の`buildEnd`でそれを起動する設定を行う。
+VitePress自体にはRSSフィードの生成機能はない。そこで簡易的なスクリプト`.vitepress/genFeed.ts`を用意し、設定ファイル(`config.ts`)の`buildEnd`でそれを起動する設定を行う。
 
 - [blog-v3/.vitepress/genFeed.ts at main · ideamans/blog-v3](https://github.com/ideamans/blog-v3/blob/main/.vitepress/genFeed.ts)
 
