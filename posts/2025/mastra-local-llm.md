@@ -70,7 +70,7 @@ const lmStudio = createOpenAICompatible({
 })
 
 // LM Studioでは複数のモデルも同時に提供できるのでIDを揃える
-const model = llmStudio('qwen3-30b-a3b')
+const model = lmStudio('qwen3-30b-a3b')
 ```
 
 これだけでOpenAIに課金して使っていたLLMをローカルで動作するQwen3に差し替えられる。

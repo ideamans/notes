@@ -36,7 +36,6 @@ export const site: BlogSite = {
   nav: [
     ...headerCategories.map((c) => ({ text: c.name, href: categoryHref(c.basename) })),
     { text: '目次・索引', href: '/categories.html' },
-    { text: 'タグ一覧', href: '/tags.html' },
   ],
   menu: visibleCategories
     .filter((c) => !headerCategories.some((h) => h.basename === c.basename))
@@ -63,7 +62,6 @@ export const site: BlogSite = {
       title: 'アーカイブ',
       links: [
         { text: '目次・索引', href: '/categories.html' },
-        { text: 'タグ一覧', href: '/tags.html' },
         { text: 'RSS', href: '/feed.rss' },
       ],
     },

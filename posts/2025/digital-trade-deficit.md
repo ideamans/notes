@@ -80,7 +80,7 @@ Web 画像は通常、JPEG、PNG、GIF のいずれかで配信されるが、�
 
 現実的には、従来の画像フォーマットから WebP への変換を自動で行い、問題を解決する仕組みを設けるのがよい。しかしそれにはさまざまな方法や製品があり、ここでは解説しきれない。
 
-宣伝になり恐縮だが、弊社では [LightFile Proxy](https://www.lightfile-proxy.com/) というサービスを提供している。
+宣伝になり恐縮だが、弊社では [LightFile Proxy](https://www.lightfile-proxy.net/) というサービスを提供している。
 
 これは画像データの提供元である Web サーバーや Amazon S3 バケットと CloudFront の間に立ち、従来フォーマットの画像を適切に WebP へ変換する仕組みだ。
 
