@@ -1,14 +1,14 @@
 ---
 id: miyanaga
 title: WebP変換の適切なタイミングについて
-description: 次世代画像フォーマット変換を「事前変換」と「オンデマンド変換」で比較し、ECサイトのように画像数が多い場合はオンデマンド変換が現実的であることを解説。さらに初回アクセスの遅延とサーバー過負荷を回避する「オンデマンド遅延変換」の設計思想とその優位性を論じる。
+description: '画像の多いサイトをWebPに対応させるとき、いつ変換するかを選べるようになる。初回は元の画像を返し、裏で順番に変換すれば、表示の遅れとサーバーへの負荷集中を避けられる。事前変換と都度変換の長所と短所も表で比べた。'
 date: 2025-02-14 19:38:00
 categories:
   - image-fitness
   - sitespeed
   - technology
   - development
-ogp: /ogp/2025/lazy-conversion.jpg
+ogp: /ogp/2025/lazy-conversion-2.jpg
 ads:
   - id: lightfile-proxy
 ---

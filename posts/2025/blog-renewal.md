@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: 広報ブログをリニューアル・VitePressカスタマイズのコツ
-description: Movable TypeのブログをVitePressで再構築し、ビルド時間を1分41秒から5.66秒に短縮した実例を紹介。Layout.vueでのテンプレート切り替え、データローダー、ダイナミックルート、RSSフィード生成など本格ブログ構築のノウハウを解説する。
+description: 'Movable Typeからの移行先を探している人が、VitePressで本格的なブログを組めるようになる。再構築の時間は1分41秒から5.66秒に縮んだ。カテゴリー別や年月別の一覧、RSS、URL構造を引き継ぐための設定がわかる。'
 date: 2025-05-06 10:43:00
 categories:
   - development
   - content-management
   - technology
-ogp: /ogp/2025/blog-renewal.jpg
+ogp: /ogp/2025/blog-renewal-2.jpg
 ---
 
 この技術ブログと別に、以前から運用している広報ブログがある。

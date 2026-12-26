@@ -1,13 +1,13 @@
 ---
 title: 詳説 image/next (2) 同じURLで画像の形式を変えるためのAcceptとVary
-description: image/next は URL を変えずに、ブラウザが受け取れる形式で画像を返す。Accept は名前で書かれた image/avif と image/webp だけを数え、q=0 は拒否とする。AVIF と WebP は小さい方を残し、自社サイトでは AVIF のほうが大きい画像が 11 枚あった。
+description: 'HTML も画像の URL も変えずに、対応ブラウザにだけ WebP や AVIF を返せるようになる。実測では 863 KB の JPEG が 95 KB の AVIF で届いた。Accept の判定、Vary の付け方、CDN を前に置くときの注意点もわかる。'
 id: miyanaga
 date: 2026-12-24 08:00:00
 categories:
   - image-fitness
   - technology
   - infrastructure
-ogp: /ogp/2026/imagenext-accept-vary.jpg
+ogp: /ogp/2026/imagenext-accept-vary-2.jpg
 ---
 
 image/next は、画像の URL を変えずに中身の形式だけを変えて返す。`photo.jpg` へのリクエストに、AVIF を表示できるブラウザには AVIF を、WebP までのブラウザには WebP を、どちらも受け取れない相手には JPEG を返す。このため、HTML とテンプレートは直さなくてよい。

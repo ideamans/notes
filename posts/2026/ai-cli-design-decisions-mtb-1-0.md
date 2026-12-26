@@ -1,13 +1,13 @@
 ---
 title: 詳説 mtb (5) AIに使わせるCLIを1.0にするまでに決めたこと
-description: Movable Type を AI エージェントに操作させる CLI「mtb」を 1.0 にした。総当たりテストでサイトを消してしまったので、中身ごと消える操作には対象の名前を打たせることにし、終了コードは AI が次に何をすればよいかで分けた。消すかどうかを決めるのは人で、AI はそれを守ってコマンドを打つ、という分担を仕組みにしたのだ。
+description: 'AI エージェントが ID を取り違えても、サイトの削除のような取り返しのつかない操作は実行されない CLI にできる。対象の名前を打たせる確認、送る中身を先に見せる --dry-run、AI が次の手を選べる終了コードの分け方がわかる。'
 id: miyanaga
 date: 2026-12-24 08:00:00
 categories:
   - ai
   - development
   - content-management
-ogp: /ogp/2026/ai-cli-design-decisions-mtb-1-0.jpg
+ogp: /ogp/2026/ai-cli-design-decisions-mtb-1-0-2.jpg
 ---
 
 私は mtb の総当たりテストを回していたのだが、ある日 Movable Type のサイトが丸ごと消えた。原因は ID の取り違えだった。

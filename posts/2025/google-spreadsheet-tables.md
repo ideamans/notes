@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: Googleスプレッドシートを簡易データベースにするNPMモジュールを公開
-description: TypeScript + ZodでGoogleスプレッドシートをドキュメントデータベースとして扱えるNPMモジュール「google-spreadsheet-tables」を公開。RDBMSを用意するほどでもない小規模データ管理に最適で、GUIでのデータ総覧や前後工程との連携がしやすい利点を解説する。
+description: 'データベースを立てるほどでもない小さなプログラムで、保存先に悩まなくて済む。Zodで型を決めれば、Googleスプレッドシートに追加・取得・更新ができる。データは画面で見渡して直せる。性能は低いため、小規模な用途に向く。'
 date: 2025-04-25 15:15:00
 categories:
   - development
   - automation
   - technology
-ogp: /ogp/2025/google-spreadsheet-tables.jpg
+ogp: /ogp/2025/google-spreadsheet-tables-2.jpg
 ---
 
 TypeScriptによるプログラムで、Zodで型を規定しつつ、Googleスプレッドシートを簡易的なデータベースとして利用できるモジュールを開発した。

@@ -1,9 +1,9 @@
 ---
 id: miyanaga
 title: '実例に学ぶサイトスピード改善(7) head内の同期スクリプトが描画を止める'
-description: 'HTMLのhead内に置かれた同期スクリプトは、ダウンロードと実行が完了するまでHTMLのパースを止める。外部CDNから読み込む場合はDNS解決とTLS接続の分だけ遅延が上乗せされる。'
+description: '白い画面が続く原因がhead内のscriptタグにあるなら、deferやasyncを付けるか、置く場所を変えれば短くできる。どちらの属性を選ぶか、DevToolsのどこを見るかもわかる。外部のjQueryなどを自社ドメインに移した試算では、描画の開始が1.3秒早まった。'
 date: 2026-07-22 06:30:00
-ogp: /ogp/2026/render-blocking-scripts.jpg
+ogp: /ogp/2026/render-blocking-scripts-2.jpg
 excerpt: HTMLのhead内に置かれた同期スクリプトは、ダウンロードと実行が完了するまでHTMLのパースを止める。外部CDNから読み込む場合はDNS解決とTLS接続の分だけ遅延が上乗せされる。実在する国内サイト4例のシミュレーション値をもとに、defer/asyncによる非同期化と読み込み位置の見直しを解説する。
 categories:
   - sitespeed

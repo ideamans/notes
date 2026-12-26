@@ -1,13 +1,13 @@
 ---
 title: image/next が小規模サイト向けの理由
-description: image/next は MIT ライセンスなので、どんなサイトで使っても違反にはならない。それでも対象を、画像の総量が比較的少なく1台のサーバーで動くサイトに絞っている。変換を同じサーバーで行う、次世代版をローカルのディスクに置く、URL を変えずに Accept で出し分ける、という3つの前提が理由だ。
+description: '画像を WebP や AVIF に自動変換するオープンソース image/next が、自分のサイトに向くか導入前に判断できる。小さな VPS 1台で 7,329 枚の最初の変換は 6 分 23 秒だった。複数台での配信や数十万枚の画像には、別の仕組みが向いている。'
 id: miyanaga
 date: 2026-12-22 14:30:00
 categories:
   - image-fitness
   - technology
   - infrastructure
-ogp: /ogp/2026/imagenext-why-small-sites.jpg
+ogp: /ogp/2026/imagenext-why-small-sites-2.jpg
 ---
 
 image/next は「すべての小規模サイトを次世代画像に」を掲げている。では、小規模サイトにしか使えないのか。ライセンスの上では、そうではない。image/next は MIT ライセンスのオープンソースなので、大きな通販サイトでも、アクセスの多いメディアでも、使うこと自体はライセンス違反にならない。

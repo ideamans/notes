@@ -1,10 +1,10 @@
 ---
 title: WebPやAVIFに対応していない旧ブラウザのふりをするChrome拡張機能
-description: 次世代画像フォーマットの出し分けをデバッグするため、HTTP Acceptヘッダを書き換えてWebP/AVIF非対応ブラウザをシミュレートするChrome拡張機能を開発・公開。旧ブラウザの実機調達が困難な現在の代替検証手法として活用できる。
+description: 'WebPやAVIFに対応していないブラウザでの表示を、いつものChromeで確かめられる。拡張機能で対応形式を選ぶと、旧ブラウザのふりをして画像を要求する。古い実機を探す手間が省ける。picture要素による出し分けは対象外。'
 id: miyanaga
 date: 2025-07-02 09:53:00
 categories: ['development', 'image-fitness']
-ogp: /ogp/2025/next-gen-image-accept-controller.jpg
+ogp: /ogp/2025/next-gen-image-accept-controller-2.jpg
 ads:
   - id: lightfile-proxy
 ---

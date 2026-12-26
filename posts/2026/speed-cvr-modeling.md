@@ -1,10 +1,10 @@
 ---
 title: サイトスピードとCVRの関係を数式で記述する - 指数減衰モデル
-description: 14の通販サイトのデータから、LCPとCVRの関係を指数減衰モデルで定量化。ポテンシャルCVR・減衰率・ロイヤルティCVRという3パラメータが持つビジネス的意味を解説する。
+description: 'LCPが悪化するとCVRがどう下がるかを、1つの式で見積もる手がかりが得られる。通販14サイトのデータに4つのモデルを当てはめ、最も安定した指数減衰モデルを選んだ。3つの係数からは、速度の影響を除いたサイト自体の魅力も読み取れる。'
 id: miyanaga
 date: 2026-02-10 07:30:00
 categories: [sitespeed, research]
-ogp: /ogp/2026/speed-cvr-modeling.jpg
+ogp: /ogp/2026/speed-cvr-modeling-2.jpg
 ads:
   - id: speedismoney
 ---

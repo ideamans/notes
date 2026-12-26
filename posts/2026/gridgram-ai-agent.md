@@ -1,13 +1,13 @@
 ---
 title: GridgramをAIエージェントフレンドリーにする
-description: 'CLIツール Gridgram を AI エージェントから使いやすくするための取り組みを解説する。llms.txt・Context7・gg llm のドキュメント系と、Skills・gg icons のコマンド系の2軸で整理した記録。'
+description: '自作のCLIをAIエージェントに使わせたい開発者が、何を用意すればよいか見通せる。llms.txt・Context7・Skillsなどの配布経路と、1つの原本から全部を自動生成する構成を、図解ツールGridgramでの実装をもとに整理した。'
 id: miyanaga
 date: 2026-04-23 13:00:00
 categories:
   - development
   - ai
   - automation
-ogp: /ogp/2026/gridgram-ai-agent.jpg
+ogp: /ogp/2026/gridgram-ai-agent-2.jpg
 ---
 
 [前回の記事](/posts/2026/gridgram-concept)でGridgramのコンセプトと基本的な使い方を紹介した。今回はこのCLIツールを「AIエージェントから使いやすい状態」へ整えるために取り組んだことを記録する。

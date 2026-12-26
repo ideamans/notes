@@ -1,14 +1,14 @@
 ---
 id: miyanaga
 title: Webページのほぼ完全なコピー環境を作る http-playback-proxy
-description: Webページ表示に必要な全通信を記録・再生するRust製オープンソースツールhttp-playback-proxyの仕組みを解説。本番環境に触れずにサイトスピード改善施策をシミュレーションできる。
+description: '施策の効果を、本番サイトを変更する前に確かめられる。ページの通信を遅延ごと記録して手元で再生し、CSSや画像を書き換えてLighthouseで測り直す。データベースや開発環境の再現はいらない。Rust製のオープンソースで、社外の専門家とも共有しやすい。'
 date: 2026-01-26 09:52:00
 categories:
   - sitespeed
   - development
   - technology
 qiita_id: dce8714bf245531d3367
-ogp: /ogp/2026/http-playback-proxy.jpg
+ogp: /ogp/2026/http-playback-proxy-2.jpg
 ads:
   - id: pagespeed-rehearsal
 ---

@@ -1,13 +1,13 @@
 ---
 title: Google Playへのアプリ公開をAIエージェントに任せるためのOSS CLI google-play-developer-publishing-cli
-description: 日本領収書スキャンのAndroid版をGoogle Playに出すにあたり、App Store Connect用のCLIと同じ考え方でGoogle Play Developer Publishing APIを操作するCLIを作った。editという単位で変更をまとめて反映する仕組みや、リリースの操作を紹介する。
+description: 'Play Consoleへの入力をAIエージェントに任せ、管理画面を開く回数を減らせる。原稿はMarkdownで持ち、掲載情報の更新からビルドの段階的リリースまでコマンドで進む。文字数や画像寸法の誤りは、送信前に見つかる。'
 id: miyanaga
 date: 2026-09-20 09:00:00
 categories:
   - ai
   - automation
   - development
-ogp: /ogp/2026/google-play-developer-publishing-cli.jpg
+ogp: /ogp/2026/google-play-developer-publishing-cli-2.jpg
 ---
 
 弊社の「日本領収書スキャン」はまずiOS版をApp Storeで公開した。そのあとAndroid版もGoogle Playで公開した。

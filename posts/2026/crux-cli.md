@@ -1,13 +1,13 @@
 ---
 title: BigQueryとAPIに分かれたCrUXのデータをAIエージェントから引くためのOSS CLI crux-cli
-description: 計測タグなしで、世界中のサイトの過去の実測値が分かるChrome UX Report（CrUX）。長期の傾向や競合比較をすぐ示せるが、使うにはBigQueryかAPIの操作が要る。AIエージェントが少ないコンテキストでそのデータに手が届くよう、両方を1つのCLIにまとめた。
+description: '自社と競合の表示速度を、計測タグを入れずに過去の実測値で比べられる。知りたいことを伝えれば、AIエージェントがBigQueryとCrUX APIを使い分けて調べる。結果はキャッシュされ、クエリ料金も抑えられる。無料のOSS CLIである。'
 id: miyanaga
 date: 2026-09-23 09:00:00
 categories:
   - sitespeed
   - ai
   - development
-ogp: /ogp/2026/crux-cli.jpg
+ogp: /ogp/2026/crux-cli-2.jpg
 ---
 
 弊社ではページスピード改善について、主にフロントエンドの改善提案を行っている。そのなかで重宝しているのが、Chromeの実ユーザーの表示速度を集計した Chrome UX Report（CrUX）のデータである。

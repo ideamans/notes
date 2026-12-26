@@ -1,11 +1,11 @@
 ---
 id: miyanaga
 title: 画像軽量化コストの妥当性「いくらまで適切？」を考える
-description: Web画像軽量化の費用対効果を「海外クラウドコスト削減・表示スピード改善・CSR・チーム摩擦解消」の4つの価値軸で分析。月1000万PVの通販サイトで35万円/月の削減実績も交え、妥当な投資額の判断基準を具体的に示す。
+description: '画像軽量化の見積もりを受け取った担当者が、払いすぎかどうかを判断できる。海外クラウドなら通信費の削減見込みが上限の目安になる。月1000万PVの通販サイトは、月12万円の費用で送信料金を月35万円減らした。'
 date: 2025-05-12 12:27:00
 categories:
   - image-fitness
-ogp: /ogp/2025/image-fitness-cost.jpg
+ogp: /ogp/2025/image-fitness-cost-2.jpg
 ads:
   - id: lightfile-simulator
 ---

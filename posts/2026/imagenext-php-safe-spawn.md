@@ -1,13 +1,13 @@
 ---
 title: 詳説 image/next (4) PHPから変換プログラムを安全に起動する
-description: image/next の PHP 版は、応答を返したあとで同梱の変換プログラムを起動する。画像のパスはリクエストから来るので、コマンドラインには載せず、乱数の名前のファイルに書いて標準入力で渡すことにした。同時に動かす数の枠と、管理画面のトークンをハッシュだけで持つ理由も書いた。
+description: 'リクエストの文字列でコマンドを差し込まれないように、PHP から外部プログラムを起動できる。文字列はコマンドラインに載せず、ファイルに書いて標準入力で渡す。応答を返したあとの実行や、同時に動かす数の制限も実際のコードで確かめられる。'
 id: miyanaga
 date: 2026-12-26 08:00:00
 categories:
   - image-fitness
   - development
   - technology
-ogp: /ogp/2026/imagenext-php-safe-spawn.jpg
+ogp: /ogp/2026/imagenext-php-safe-spawn-2.jpg
 ---
 
 私は以前、PHP だけで画像を WebP に変換して配信する「PHPWebP」という製品を作っていた。そのときに決めたことの1つに、リクエストから来た文字列をコマンドラインに渡さない、というものがある。image/next の PHP 版でも、この決まりをそのまま守ることにした。

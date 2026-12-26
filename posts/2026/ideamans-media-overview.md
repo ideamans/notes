@@ -1,14 +1,14 @@
 ---
 id: miyanaga
 title: AIエージェントによる自社メディア運営の統合プラットフォーム - セカンドフェーズ完成
-description: AIエージェント（Claude Code）とモノレポを組み合わせた自社メディア運営の自動化プラットフォーム。SNS投稿・HTMLメール配信の99%を自動化したセカンドフェーズの全容を公開する。
+description: 'マメに更新できない会社でも、SNSとメール配信を続けられる体制の作り方がわかる。弊社では計画・原稿・投稿をAIエージェントが担い、人間は方針決めとフィードバックに回った。全サイトを1つに集約した構成と、10人のライター人格の使い方を公開する。'
 date: 2026-02-06 14:32:00
 categories:
   - ai
   - claude-code
   - automation
   - content-management
-ogp: /ogp/2026/ideamans-media-overview.jpg
+ogp: /ogp/2026/ideamans-media-overview-2.jpg
 ---
 
 **AIエージェントによる自社メディア運営プロジェクトのセカンドフェーズが完成し、安定稼働を始めた**。

@@ -1,10 +1,10 @@
 ---
 title: JPEGのEXIFサムネイルを削除するGo言語パッケージを公開
-description: JPEGのメタデータを無闇に削除するとICCプロファイルや向き情報が失われるが、EXIFサムネイルだけは積極的に削除すべき理由とそのGo言語製OSSツールを紹介。画像軽量化における副作用リスクとサムネイルデータの存在を解説する。
+description: 'JPEGのメタデータをまとめて消すと、色味や縦横の向きが変わることがある。他のEXIF情報を残し、サイズの大きいサムネイルだけを取り除けば、その副作用を避けて軽くできる。処理に組み込めるGo言語のパッケージを公開した。'
 id: miyanaga
 date: 2025-06-03 09:40:00
 categories: ['image-fitness', 'development']
-ogp: /ogp/2025/go-exif-remove-thumbnai.jpg
+ogp: /ogp/2025/go-exif-remove-thumbnai-2.jpg
 ads:
   - id: lightfile-next
 ---

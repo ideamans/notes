@@ -1,12 +1,12 @@
 ---
 title: Tailscaleという新しいネットワーク体験
-description: オフィスに自前PCサーバーを持つ弊社がヤマハRTXによるVPNからTailscaleに移行して半年。Tailscaleは単なるVPNの代替に留まらず、AIエージェント時代の新しいネットワーク体験を提供するサービスである。
+description: '外出先から社内のサーバーやNASを使うたびにVPNへつなぐ、という手間がなくなる。ヤマハのルーターで運用していたVPNをTailscaleに移して半年の記録である。Macはほぼ常時接続になり、Linuxもコマンド1行で参加できた。費用は1人月額8ドルだった。'
 id: miyanaga
 date: 2026-06-27 15:18:00
 categories:
   - infrastructure
   - development
-ogp: /ogp/2026/tailscale.jpg
+ogp: /ogp/2026/tailscale-2.jpg
 ---
 
 今更ながらTailscaleを紹介したい。半年ほど前、オンプレVPNをTailscaleへ刷新したのだが、UXが抜群にいいうえ、ひとり月額$8と安い。すぐに手放せない必須ツールとなってしまった。

@@ -1,13 +1,13 @@
 ---
 title: SEOの素人がAIエージェントとキーワード調査をするためのラッコキーワード用OSS CLI rakkokeyword-cli
-description: SEOに詳しくないと、キーワード調査ツールの画面を見ても何をどう調べればいいかわからない。ラッコキーワードのAPIをCLIで包み、知りたいことを伝えればAIエージェントが機能を選んで調べ、レポートや計画にまとめるようにした。
+description: 'キーワード調査ツールの使い方がわからなくても、「こんな記事を書きたい」と伝えれば調べ始められる。AIエージェントがラッコキーワードの機能を選び、構成案やレポートにまとめる。消費クレジットは実行前に確認できる。APIはSTANDARDプラン以上で使える。'
 id: miyanaga
 date: 2026-09-24 09:00:00
 categories:
   - ai
   - business
   - automation
-ogp: /ogp/2026/rakkokeyword-cli.jpg
+ogp: /ogp/2026/rakkokeyword-cli-2.jpg
 ---
 
 ラッコキーワードはSEOや広告のためのキーワード調査ツールである。

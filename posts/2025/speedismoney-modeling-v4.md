@@ -1,12 +1,12 @@
 ---
 id: miyanaga
 title: サイトスピードと収益性の定量的な関係 - 最小LCPによる新モデル
-description: 通販サイト14サイトのデータ分析から、セッションのLCP代表値として「最小値」を採用することでサイトスピードとCVRの相関が明瞭になることを発見。平均LCPの因果逆転問題を解消した新モデルで「10%のLCP改善で約8〜9%のCVR改善」という定量的な収益予測が可能になった。
+description: '表示の高速化にいくら投資してよいか、通販サイトの担当者が事前に見積もれるようになる。14サイトの分析では、LCPを10%改善するごとにCVRが約8〜9%上がる見込みとなった。サイトによる差と、予測の前提も確かめられる。'
 date: 2025-12-15 13:00:00
 categories:
   - sitespeed
   - business
-ogp: /ogp/2025/speedismoney-modeling-v4.jpg
+ogp: /ogp/2025/speedismoney-modeling-v4-2.jpg
 ads:
   - id: speedismoney
 ---

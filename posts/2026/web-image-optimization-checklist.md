@@ -1,9 +1,9 @@
 ---
 id: miyanaga
 title: WebP/AVIFだけじゃないWeb画像最適化チェックリスト
-description: 画像最適化は「AVIF/WebPへの変換」だけで完結しない。適切な解像度・画像形式・データ最適化・画像配信・遅延読み込みの5本柱で、画像そのものと届ける仕組みの両面を点検するチェックリストを用意した。
+description: 'WebPやAVIFに変換しても画像が遅いとき、残りの見直し箇所を17項目で点検できる。解像度・形式・データ・配信・読み込みの5分類で、srcsetの使い方からCDNのキャッシュ、LCP画像の優先読み込みまで、各項目に理由と直し方を付けた。'
 date: 2026-07-05 15:00:00
-ogp: /ogp/2026/web-image-optimization-checklist.jpg
+ogp: /ogp/2026/web-image-optimization-checklist-2.jpg
 categories:
   - image-fitness
   - sitespeed

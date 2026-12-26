@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: Mastra + ローカルLLM経由でMCPする
-description: LM StudioでQwen3をOpenAI互換APIとして起動し、MastraのAI SDKからローカルLLMに差し替えてPlaywright MCPサーバーでブラウザを操作する実験を紹介。クラウドLLMとの精度差の現実と、手元のMacBook Proでオフラインにアクティブなモデルが動く意義を考察する。
+description: 'OpenAI向けに書いたAIエージェントを、手元のMacで動くLLMに差し替えられる。LM StudioでQwen3を起動し、接続先を変えるだけでブラウザ操作まで動いた。速さと精度はクラウドのLLMに及ばず、実用の見極めにも役立つ。'
 date: 2025-05-01 19:30:00
 categories:
   - ai
   - development
   - technology
-ogp: /ogp/2025/mastra-local-llm.jpg
+ogp: /ogp/2025/mastra-local-llm-2.jpg
 ---
 
 最近、Macbook ProをM1 ProからM4 Proにアップグレードしたので、[LM Studio](https://lmstudio.ai/) でローカルLLMを動かしてみたらさすがに早い。

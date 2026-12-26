@@ -1,12 +1,12 @@
 ---
 title: 詳説 LightFile Proxy (2) 拡張子は.jpgのまま中身をWebPにしてよいのか
-description: URLが.jpgのままで中身だけWebPになる配信が仕様のうえで問題ないことを、MIME Sniffing Standardに当たって確かめる。HTTPで取得したリソースの型判定に拡張子は使われず、画像は宣言されたContent-Typeよりも実際のバイト列が優先される。あわせてWebP非対応ブラウザへの振り分けも説明する。
+description: 'URLが.jpgのまま中身だけWebPを返す配信を、仕様の根拠を持って採用できる。HTTPで届いた画像の形式を、ブラウザは拡張子では決めない。古いブラウザに元のJPEGを返す方法と、保存したファイル名が.jpgのままになるなどの副作用もわかる。'
 id: miyanaga
 date: 2026-09-26 08:00:00
 categories:
   - image-fitness
   - technology
-ogp: /ogp/2026/lightfile-proxy-extension-vs-content-type.jpg
+ogp: /ogp/2026/lightfile-proxy-extension-vs-content-type-2.jpg
 ---
 
 LightFile ProxyではURLの拡張子を`.jpg`や`.png`としたまま、データの中身を軽量な次世代画像フォーマットのWebPに変換して配信する。このアプローチによって、従来のHTMLに変更を加えずに画像だけを最適化できるのだが、人によっては「気持ち悪い」と感じるかもしれない。

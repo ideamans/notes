@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: メディアサイトのアクセスランキング採用率は？ 平均 74%
-description: ニュース系メディアサイト220サイトを対象にアクセスランキングの採用率を調査。全体平均74%で、地方紙・IT専業メディアは90%超、一方で専門性の高いメディアは平均以下という実態とジャンル別の傾向を公開データで解説する。
+description: 'アクセスランキングを置くか迷っているメディア運営者が、同業の採用率を判断材料にできる。ニュース系220サイトの平均は約74%。地方紙95%、専門業界メディア63%など、ジャンル別の差とよく使われる名称もわかる。'
 date: 2025-04-16 16:41:00
 categories:
   - research
   - business
   - technology
-ogp: /ogp/2025/access-ranking-adoption.jpg
+ogp: /ogp/2025/access-ranking-adoption-2.jpg
 ads:
   - id: ranklet4
 ---

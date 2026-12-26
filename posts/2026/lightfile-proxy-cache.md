@@ -1,12 +1,12 @@
 ---
 title: 詳説 LightFile Proxy (7) 無駄な変換を避け高速に画像を配信するためのキャッシュ戦略
-description: LightFile Proxyは変換したWebPをCloudFrontとは別に持ち続ける。複数のエッジやリージョンからリクエストが届いても変換結果を使い回せるうえ、期限が切れてstaleになってもHEADひとつで再検証して延命するので、同じ画像を二度変換しない。ひとつの操作で両方のキャッシュを消すクリア、キャッシュクリアだけをサイト運用者に任せる画面、1日1回の自動パージまで説明する。
+description: '画像が何万枚あっても、更新のない画像のWebP変換を1回で済ませるキャッシュの持ち方がわかる。CloudFrontとは別に変換結果を保存し、期限が切れたら変更の有無だけを確かめる。差し替えた画像をすぐ反映させる手順もつかめる。'
 id: miyanaga
 date: 2026-10-01 08:00:00
 categories:
   - image-fitness
   - infrastructure
-ogp: /ogp/2026/lightfile-proxy-cache.jpg
+ogp: /ogp/2026/lightfile-proxy-cache-2.jpg
 ---
 
 WebPへの変換は1ファイルずつ見れば高速に終わる。それでも画像のフォーマット変換は軽い処理ではないし、何万・何十万ファイルとなれば相応の負荷になる。エンドユーザーには一瞬でも早く軽量化された画像を届けたい。

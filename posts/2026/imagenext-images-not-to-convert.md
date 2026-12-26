@@ -1,12 +1,12 @@
 ---
 title: 詳説 image/next (3) 変換しないほうがよい画像
-description: ideaman's Blog の 7,329 枚に image/next を入れたら、WebP にしたのは 3,104 枚だった。残りは 5KB 以下の小さな画像、軽くならなかった画像、正しく変換できる保証のない画像、壊れた画像だ。画質を比べる記事の画像は、名前の決まりと一覧で除外した。
+description: 'サイトの画像を WebP にするとき、どれを変換から外すか判断できる。小さな画像、軽くならない画像、色が変わるおそれのある画像などだ。7,329 枚のブログでは 4,225 枚を元のまま残し、それでも合計の容量は 46.6% 減った。'
 id: miyanaga
 date: 2026-12-25 08:00:00
 categories:
   - image-fitness
   - technology
-ogp: /ogp/2026/imagenext-images-not-to-convert.jpg
+ogp: /ogp/2026/imagenext-images-not-to-convert-2.jpg
 ---
 
 私は ideaman's Blog（blog.ideamans.com）に image/next を入れたのだが、7,329 枚の画像のうち WebP にしたのは 3,104 枚だった。半分以上の画像は、わざと変換していない。

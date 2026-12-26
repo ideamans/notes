@@ -1,9 +1,9 @@
 ---
 id: miyanaga
 title: CrUXはどのくらいあてになるか - Chrome限定の実測値を全ブラウザRUMと突き合わせてみた
-description: 'CrUXはChromeのオプトインユーザーだけの実測値で、iPhoneのSafariもEdgeも対象外だ。全ブラウザRUMの Speed is Money と通販14サイトで突き合わせ、どこまで信用できるかを用途ごとに線引きした。'
+description: 'CrUXの数字をどこまで判断材料にしてよいか、用途ごとに線引きできる。通販14サイトの全ブラウザ実測と比べると、競合との順位やスマホのLCPはよく一致した。一方でデスクトップのLCPは、実測のほうが中央値で46%遅かった。'
 date: 2026-07-19 15:00:00
-ogp: /ogp/2026/crux-vs-rum.jpg
+ogp: /ogp/2026/crux-vs-rum-2.jpg
 categories:
   - sitespeed
   - research

@@ -1,13 +1,13 @@
 ---
 title: 詳説 image/next (1) デプロイのたびに全画像を変換し直していた問題
-description: image/next を自社のサーバーで動かしたら、デプロイのたびに全画像を変換し直していた。CI と rsync -a が中身の同じ画像の時刻まで変えるからだ。時刻が変わってもサイズが同じなら中身の SHA-256 を記録と比べることにして、1,138 枚・83 秒の変換が 0 枚・2 秒になった。
+description: 'デプロイのたびに全画像の変換が走り、サーバーの CPU を使ってしまう問題を避けられる。原因は、CI と rsync が中身の同じ画像の更新時刻まで変えることだった。中身のハッシュで見分けると、83 秒の変換が 2 秒の確認で済んだ。'
 id: miyanaga
 date: 2026-12-23 08:00:00
 categories:
   - image-fitness
   - development
   - infrastructure
-ogp: /ogp/2026/imagenext-deploy-restamp.jpg
+ogp: /ogp/2026/imagenext-deploy-restamp-2.jpg
 ---
 
 私は自社のWebサーバーで image/next を動かし始めたのだが、その日のうちに、サイトをデプロイするたびに全部の画像を変換し直していることに気づいた。表示速度ボトルネックの実例研究（vigilante.ideamans.com）では、1回のデプロイで 1,138 枚すべて、83 秒の変換が走っていた。画像は1枚も変わっていないのに、である。

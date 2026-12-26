@@ -1,13 +1,13 @@
 ---
 title: Mermaid風のテキストから図解を生成するGridgram
-description: テキストDSL（.ggファイル）から関係図・概念図をSVG/PNGで生成するCLIツール「Gridgram」を開発した。グリッド配置による決定論的な出力と6000種類以上のTabler Iconsを組み合わせ、業務資料に馴染む図解をコードで管理できるオープンソースツールの概要を紹介する。
+description: '提案書やスライドの図を、マウスで並べずにテキストから作れる。先に列と行を決めるので、図が横や縦に伸びて枠からはみ出すことがない。6,000種類以上のアイコンが使え、SVGとPNGで書き出せる。オープンソースのCLIツールである。'
 id: miyanaga
 date: 2026-04-23 12:00:00
 categories:
   - development
   - ai
   - ideas
-ogp: /ogp/2026/gridgram-concept.jpg
+ogp: /ogp/2026/gridgram-concept-2.jpg
 ---
 
 業務では、物事の関係図や概念図（いわゆるポンチ絵）を作る場面がよくある。PowerPointやKeynote上でマウス操作によりチクチク作ると、案外手間と時間がかかる。構造は数分で頭に浮かんでいても、それを絵にする作業だけで30分、1時間とかかってしまうことは珍しくない。

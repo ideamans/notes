@@ -2,11 +2,11 @@
 title: Chart.jsのグラフをCLIで画像化するOSSツール「chartjs2img」を公開
 id: miyanaga
 date: 2026-04-07 11:00:00
-description: Chart.jsの設定JSONをコマンド一発で画像化するCLIツール「chartjs2img」をOSSとして公開。AIエージェントによるレポート自動生成で役立つ、Chart.js 4.4と12プラグイン内蔵・セットアップ不要のグラフ画像生成ツール。
+description: 'レポートに載せるグラフを、サーバーを立てずにコマンド1つで画像にできる。Chart.jsの設定をJSONで渡せばよく、データラベルや注釈などのプラグインも12種類入っている。AIに書き方を渡せるため、グラフづくりごと任せられる。'
 categories:
   - ai
   - development
-ogp: /ogp/2026/chartjs2img.jpg
+ogp: /ogp/2026/chartjs2img-2.jpg
 qiita_id: 4738d833aa00e23dd884
 ---
 

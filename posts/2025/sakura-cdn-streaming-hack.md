@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: さくらのCDN料金体系の裏をかいた激安AWS Firehoseとして使う「ずるい使い方」
-description: さくらインターネットのウェブアクセラレータは「アウトバウンドのみ課金・リクエスト数は無料」という料金体系を持つ。GETパラメータでユーザー行動データを送信しログに記録する手法でAmazon Data Firehose相当のストリーミングデータ収集を月額数百円で実現する方法を紹介する。
+description: 'アクセスが増えるほどかさむログ収集の費用を、月額数百円に抑えられる。さくらのCDNは送信量だけに課金するため、データをURLに載せて小さな画像を返せばよい。最大1時間の遅れや約2KBの上限など、向かない用途もわかる。'
 date: 2025-12-28 19:30:00
 categories:
   - infrastructure
   - development
   - ideas
-ogp: /ogp/2025/sakura-cdn-streaming-hack.jpg
+ogp: /ogp/2025/sakura-cdn-streaming-hack-2.jpg
 ---
 
 CDNといえば、大量のアクセスを高速・安定的にさばくためのインフラである。しかし、さくらインターネットのCDNサービス「[ウェブアクセラレータ](https://cdn.sakura.ad.jp/)」には、料金体系の特性を活かした「ずるい使い方」がある。

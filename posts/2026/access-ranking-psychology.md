@@ -1,12 +1,12 @@
 ---
 id: miyanaga
 title: アクセスランキングの心理学
-description: なぜアクセスランキングはクリックされやすいのか。Googleディスプレイ広告の何倍ものクリック率を生む背景を、「社会的証明」と「選択肢を減らす効果」という2つの心理学的仮説と学術研究から考察する。
+description: '回遊の施策を選ぶとき、アクセスランキングを置く理由を心理学の研究から説明できるようになる。平均クリック率は約2.7%で、ディスプレイ広告の約6倍。人気が安心につながることと、選択肢が少ないことの2つの仮説から考えた。'
 date: 2026-06-17 14:18:55
 categories:
   - research
   - business
-ogp: /ogp/2026/access-ranking-psychology.jpg
+ogp: /ogp/2026/access-ranking-psychology-2.jpg
 ads:
   - id: ranklet4
 ---

@@ -1,12 +1,12 @@
 ---
 title: 詳説 LightFile Proxy (10) 料金体系
-description: LightFile Proxyの料金体系は大きく2つある。現行のクラスタ提供は基本料金・ノード数・キャッシュ容量・外部通信実費の積み上げで決まる。もうひとつは今後検討している成果報酬型で、CloudFrontの削減額の一部をいただく方式になる。具体的な単価は非公開だが、どのように料金を計算しているのか、体系を解説する。
+description: 'CloudFrontの画像を自動でWebPにするLightFile Proxyの月額が、いくらから始まり、何で増えるのかをつかめる。最小構成で月15万円からが目安で、アクセス数と画像の量で変わる。キャッシュ期間を1日以上にすると費用を抑えやすい。'
 id: miyanaga
 date: 2026-10-04 08:00:00
 categories:
   - image-fitness
   - business
-ogp: /ogp/2026/lightfile-proxy-pricing.jpg
+ogp: /ogp/2026/lightfile-proxy-pricing-2.jpg
 ---
 
 LightFile Proxyの料金体系は大きく2つある。現行の**クラスタ提供**と、今後検討している**成果報酬型**だ。

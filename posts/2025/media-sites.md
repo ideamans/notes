@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: AIで300件ほどのメディアサイトを挙げてみた
-description: ChatGPTでジャンル分類を得た後、GensparkとGemini Deep Researchのディープリサーチを活用して日本国内のメディアサイト約300件をURLつきでリスト化する手順を紹介。AIによる大規模リサーチの実力と限界、収集データをGoogleスプレッドシートで公開。
+description: '国内のメディアサイトを調べたい人が、約300件の一覧をURLつきで使える。AIのディープリサーチで集めた結果を、Googleスプレッドシートで公開した。同じ方法で別のリストを作るための手順とプロンプトもある。品質の保証はない。'
 date: 2025-04-10 10:25:00
 categories:
   - research
   - technology
   - content-management
-ogp: /ogp/2025/media-sites.jpg
+ogp: /ogp/2025/media-sites-2.jpg
 ---
 
 メディアサイトについて横断的な調査をしたいと思い、AIでリストを作ってみた。ディープリサーチによるリスト作成がどのくらいの分量まで行ってくれるのかも確かめたかった。

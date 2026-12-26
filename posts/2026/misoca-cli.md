@@ -1,13 +1,13 @@
 ---
 title: 見積書と請求書の作成をAIエージェントに任せるためのMisoca用OSS CLI misoca-cli
-description: 見積書や請求書の多くは過去の実例の焼き増しで、AIエージェントにうってつけの雑用である。Misoca APIをラップしたCLIを作った。見本を探して帳票を作り、PDFを書き出してGmailの下書きに添付するまでをAIエージェントが行う。
+description: '毎月ほぼ同じ見積書や請求書を作る作業から手が離れる。見本にする帳票を伝えると、AIエージェントが日付や内訳を差し替えて作成し、PDFを付けたGmailの下書きまで用意する。人は送る前に中身を確認すればよい。'
 id: miyanaga
 date: 2026-09-21 09:00:00
 categories:
   - business
   - automation
   - ai
-ogp: /ogp/2026/misoca-cli.jpg
+ogp: /ogp/2026/misoca-cli-2.jpg
 ---
 
 見積書や請求書は、かつてはExcelでコツコツ作るか、基幹システムの一機能として用意されたものを使うかのどちらかだった。Excelは柔軟だが、とにかく面倒くさい。基幹システムは簡単な反面、融通がきかない。

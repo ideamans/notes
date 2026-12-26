@@ -1,12 +1,12 @@
 ---
 title: AIと一緒に書いたMarkdownを旧来のBacklog記法に変換するOSS CLI md2biki
-description: AIエージェントと書く文章はMarkdownが基本だが、Backlogのワークスペースによっては旧来のBacklog記法での入力を求められる。Markdownで原稿を練り、Backlogに入れるときだけ機械的に変換するためのシンプルなCLIを作った。
+description: 'Backlog記法を覚えなくても、AIと書いたMarkdownをそのまま課題やWikiに使える。原稿をコピーして md2biki = を実行すると、変換結果がクリップボードに入る。見出し・表・リンク・コードに対応し、npmから無料で入れられる。'
 id: miyanaga
 date: 2026-09-25 09:00:00
 categories:
   - content-management
   - development
-ogp: /ogp/2026/md2biki.jpg
+ogp: /ogp/2026/md2biki-2.jpg
 ---
 
 案件によって、プロジェクト管理のBacklogに参加することがある。

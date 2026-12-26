@@ -1,9 +1,9 @@
 ---
 id: miyanaga
 title: '実例に学ぶサイトスピード改善(3) テキストはGZIP/Brotliで圧縮する'
-description: 'テキストリソースのGZIP/Brotli圧縮は、サーバー設定を変えるだけで転送量を60〜80%削減できる。実在サイトでは設定漏れが意外と多く、有効にするだけでLCPが1秒以上改善した例もある。確認方法と設定方法を解説する。'
+description: 'コードを書かず、サーバーの設定だけでHTML・CSS・JavaScriptの転送量を6〜8割減らせる。HTMLは圧縮済みでもCSSやJSが漏れているサイトは多い。DevToolsでの確かめ方と、Apache・nginx・CDNの設定がわかる。LCPが1.8秒縮んだ試算もある。'
 date: 2026-07-08 06:30:00
-ogp: /ogp/2026/text-compression-gzip-brotli.jpg
+ogp: /ogp/2026/text-compression-gzip-brotli-2.jpg
 excerpt: テキストリソース（HTML・CSS・JavaScript）のGZIP/Brotli圧縮は、サーバー設定を変えるだけで転送量を60〜80%削減できる。実在サイトを調べると設定が漏れているケースは意外と多く、有効にするだけでLCPが1秒以上改善するというシミュレーション結果が得られた例もある。
 categories:
   - sitespeed

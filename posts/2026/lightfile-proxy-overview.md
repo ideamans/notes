@@ -1,12 +1,12 @@
 ---
 title: 詳説 LightFile Proxy (1) サイトに手を加えず画像をWebPで配信する仕組み
-description: AWS CloudFrontの料金は送信データ量で決まり、ページの転送量で最も大きいのは画像である。次世代フォーマットへの移行は転送量の削減幅が大きいが、CMSやECなどのシステム改修とデータ作成手順の変更が必要になるため、取り組んでいるサイトはまだ少ない。弊社のLightFile ProxyはCloudFrontとオリジンの間に入り、運営者が気づかないうちに配信画像だけをWebPにする。
+description: 'サイトの改修も画像の作り直しもせずに、CloudFrontの転送料金を下げる方法がわかる。配信の途中で画像だけをWebPに変える。月10TBのうち7割が画像で、それが70%軽くなる試算では、月額$1,167が$595になる（変換サービスの費用は別）。'
 id: miyanaga
 date: 2026-09-25 08:00:00
 categories:
   - image-fitness
   - sitespeed
-ogp: /ogp/2026/lightfile-proxy-overview.jpg
+ogp: /ogp/2026/lightfile-proxy-overview-2.jpg
 ---
 
 一般的にWebサイトは転送量の多くを画像が占める。この画像を従来フォーマットのJPEG/PNG/GIFから次世代フォーマットのWebPに変えるだけで転送量が減り、CloudFrontの料金も下がる。しかし既存のサイトをWebPに対応させるには、システムの改修やデザイナーの画像ファイル出力作業の変更が必要になる。

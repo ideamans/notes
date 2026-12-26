@@ -1,13 +1,13 @@
 ---
 title: 詳説 mtb (2) Data APIの応答は、そのままではAIエージェントのコンテキストを使い切る
-description: Movable Type の Data API が返す JSON を、そのまま AI エージェントに読ませたら何トークンになるのかを測った。架空のサイトの記事5件の一覧で約1万8千トークンあり、日本語が \uXXXX の形で返ることと、記事1件ごとに本文まで25項目が返ることが原因だった。記事1,000件のサイトで同じことをすると、推計で100万トークンのコンテキストに収まらないのだ。
+description: 'Movable Type を操作する AI エージェントのコンテキストが、すぐ埋まる原因がわかる。Data API の応答をそのまま読ませると、記事5件の一覧だけで約1万8千トークンになる。ID・タイトル・日付に絞れば 240 トークンで済んだ。'
 id: miyanaga
 date: 2026-12-19 08:00:00
 categories:
   - ai
   - development
   - content-management
-ogp: /ogp/2026/data-api-response-context-size.jpg
+ogp: /ogp/2026/data-api-response-context-size-2.jpg
 ---
 
 私は Movable Type（以下 MT）の操作を AI エージェントにやってもらうために mtb という CLI を作っているのだが、MT とのやり取りには公式の Data API を使っている。応答は JSON なので、AI エージェントにそのまま渡せば読んでくれそうに見える。

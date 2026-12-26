@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: デジタル赤字縮小のためのWeb画像軽量化
-description: AWSなど海外クラウドのデータ送信料金を削減し、デジタル赤字縮小にも貢献するWeb画像軽量化の経済的メリットを解説。月100万PVのサイトで30〜40%のコスト削減効果が見込め、次世代画像フォーマットWebP/AVIFへの移行が「三方よし」の施策になる理由を論じる。
+description: 'AWSの請求額を下げたいサイト運営者は、画像の軽量化でデータ送信料金を減らせる。月100万PVの試算では、メディアサイトで約2.6万円、ECサイトで約6.8万円の節約になる。料金の仕組みから、経営層への説明にも使える。'
 date: 2025-01-25 15:51:00
 categories:
   - image-fitness
   - cloud-cost
   - business
-ogp: /ogp/2025/digital-trade-deficit.jpg
+ogp: /ogp/2025/digital-trade-deficit-2.jpg
 ads:
   - id: lightfile-simulator
 ---

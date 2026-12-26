@@ -1,10 +1,10 @@
 ---
 title: 通販サイトのスピードを遅くする悪魔のA/Bテスト - CVRに19倍の差
-description: 服飾系ECサイトで実施した自然実験により、LCP 1.5秒の壁でCVRが19倍・再訪問率が4.5倍異なることを実証。サイトスピードが短期収益と長期LTVの両方に与える影響をデータで示す。
+description: '表示速度に投資する理由を、購入率と再訪問率の実測で説明できる。服飾系の通販サイトでは、LCPが1.5秒を切る体験をした人としなかった人で、CVRに約19倍、再訪問率に約4.5倍の差があった。自然なばらつきを使うので、サイトをわざと遅くする必要はない。'
 id: miyanaga
 date: 2026-01-21
 categories: [sitespeed, business]
-ogp: /ogp/2026/ec-site-speed-ab-test.jpg
+ogp: /ogp/2026/ec-site-speed-ab-test-2.jpg
 ads:
   - id: speedismoney
 ---

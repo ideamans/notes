@@ -1,9 +1,9 @@
 ---
 id: miyanaga
 title: '実例に学ぶサイトスピード改善(5) 外部CDNは速いとは限らない'
-description: '外部CDNからの配信はドメインごとに DNS・TCP・TLS の接続コストを足す。クリティカルパス上のCSSや同期JSなら、接続1回分で FCP・LCP が1秒以上悪化していた実例がある。効果が大きいケースと小さいケースを分ける。'
+description: 'jQueryやCSSを外部のCDNから読み込んでいるサイトは、自社ドメインに置き直すと描画の開始が早まることがある。CSSのURLを1行書き換えた試算では、FCPが1.5秒から0.1秒になった。移して差が出るファイルと、出にくいファイルの見分け方もわかる。'
 date: 2026-07-14 06:30:00
-ogp: /ogp/2026/same-domain-resource-delivery.jpg
+ogp: /ogp/2026/same-domain-resource-delivery-2.jpg
 excerpt: 外部CDNやパブリックCDNからリソースを配信すると、ドメインごとにDNS・TCP・TLS接続コストが追加で発生する。クリティカルパス上のCSSや同期的なJSライブラリが対象なら、接続コスト1回分でFCP・LCPが1秒以上悪化していたことがシミュレーションで示された実例がある。
 categories:
   - sitespeed

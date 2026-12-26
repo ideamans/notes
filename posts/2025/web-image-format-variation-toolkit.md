@@ -1,12 +1,12 @@
 ---
 title: Web画像フォーマットの細かなバリエーションを網羅するデータセットとツールキットを公開
-description: JPEG・PNG・GIFの内部フォーマットバリエーション（Exifの有無・圧縮方式・サブサンプリング等）を包括的に網羅したデータセットとPython製生成ツールをOSSとして公開。画像変換ツールの品質評価や予期せぬトラブルの事前検知に活用できる実用的なテストリソースを紹介する。
+description: '珍しい形式の画像で変換が失敗する、といった運用後のトラブルを事前に見つけやすくなる。Exifの有無や圧縮方式などを変えたJPEG・PNG・GIFのテスト画像をOSSで公開した。画像はそのまま使え、変換前後の差も数値で比べられる。'
 id: miyanaga
 date: 2025-05-31 08:43:00
 categories:
   - image-fitness
   - technology
-ogp: /ogp/2025/web-image-format-variation-toolkit.jpg
+ogp: /ogp/2025/web-image-format-variation-toolkit-2.jpg
 ads:
   - id: lightfile-next
 ---

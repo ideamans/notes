@@ -1,9 +1,9 @@
 ---
 id: miyanaga
 title: '実例に学ぶサイトスピード改善(4) 重い日本語Webフォントが表示を遅らせる'
-description: '日本語Webフォントは文字種が多くファイルサイズが英語フォントと桁違いになる。実在EC4例の数値を引きながら、未使用フォントの削除・font-display・サブセット化・preconnect を解説する。'
+description: '日本語Webフォントで表示が遅いサイトの、手を付ける順番がわかる。使っていないフォントの削除とfont-displayの指定は、デザインを変えずに始められる。Webフォントを外した試算では、LCPが2.8秒から0.2秒になった例もある。'
 date: 2026-07-13 06:30:00
-ogp: /ogp/2026/japanese-webfont-optimization.jpg
+ogp: /ogp/2026/japanese-webfont-optimization-2.jpg
 excerpt: 日本語Webフォントは文字種の多さからファイルサイズが英語フォントと桁違いになりやすく、レンダリングブロックと転送コストを通じてFCPとLCPを大きく遅らせることがある。実在ECサイト4例のシミュレーション数値を引きながら、未使用フォントの削除・font-display指定・サブセット化・preconnectを中心に対処を解説する。
 categories:
   - sitespeed

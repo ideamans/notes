@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: AIとGitHub Actionsで定期的に記事の宣伝をXに投稿する
-description: 過去のブログ記事をランダムに抽出し、GeminiがSNS投稿文を自動生成してGitHub ActionsのCronワークフローで1日2回Xに投稿する仕組みを構築。文面パターン23種類のプロンプト設計からX APIの認証設定まで実装の全体像を紹介する。
+description: 'SNSの文面を考えるのが苦手でも、過去記事の宣伝を無人で続けられる。GitHub Actionsが1日2回記事を選び、AIが書いた文面をXに投稿する。文面の型を並べたプロンプトとソースコードがあり、自分のブログにも応用できる。'
 date: 2025-05-02 15:00:00
 categories:
   - automation
   - ai
   - development
-ogp: /ogp/2025/x-ai-posting.jpg
+ogp: /ogp/2025/x-ai-posting-2.jpg
 ---
 
 研究ノートと銘打ったこのブログもだいぶ記事が溜まってきた。以前に投稿した記事もXなどで露出を図るとよいのだが、文面を考えるのが面倒でつい放置してしまっていた。
