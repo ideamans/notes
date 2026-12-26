@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: アイデアマンズのミッションは「Webフィットネス」
-description: 画像軽量化・ページ表示速度改善・アクセスランキング効率化という3つの事業に共通する「WebにおけるムダをなくしたいI」という思想を解説。デジタル赤字・クラウドコスト・ユーザー体験の観点から、アイデアマンズが目指す「Webフィットネス」のミッションを語る。
+description: 'アイデアマンズがどんな課題を解く会社なのか、3つの事業を通してわかる。画像の軽量化、表示速度の改善、アクセスランキングに共通するのは、Webのムダを減らすこと。クラウド料金や遅い表示をムダと捉える理由も書いた。'
 date: 2025-04-30 12:20:00
 categories:
   - business
   - sitespeed
   - image-fitness
-ogp: /ogp/2025/mission-web-fitness.jpg
+ogp: /ogp/2025/mission-web-fitness-2.jpg
 ads:
   - id: lightfile-simulator
 ---

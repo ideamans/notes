@@ -1,12 +1,12 @@
 ---
 title: 詳説 LightFile Proxy (4) 次世代画像フォーマットの採用でどのくらい画像が軽くなるか
-description: GoogleはWebPについてJPEG比25〜34%、PNG比26%小さくなると説明しているが、実際の削減率は画像によってもサイトによっても大きくぶれる。弊社が無料で公開している診断を使えば自分のサイトで測れる。あわせてECサイト284サイトの実測から、次世代フォーマットを導入していないサイトでは削減率の中央値が51.9%だったことを示す。
+description: '画像をWebPにすると自分のサイトで何%軽くなるかを、導入前に数字で確かめられる。URLを入れて1分ほど待つ無料診断で、登録も設置も要らない。WebPをほとんど使っていないECサイト134件の試算では、削減率の中央値が51.9%だった。'
 id: miyanaga
 date: 2026-09-28 08:00:00
 categories:
   - image-fitness
   - business
-ogp: /ogp/2026/lightfile-proxy-measure-before.jpg
+ogp: /ogp/2026/lightfile-proxy-measure-before-2.jpg
 ---
 
 画像をWebPにするとどのくらい軽くなるのか。導入を決める前にいちばん知りたいのはここだと思う。

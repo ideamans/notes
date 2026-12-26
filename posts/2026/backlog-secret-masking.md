@@ -1,9 +1,9 @@
 ---
 title: Backlogの機密情報を手元のLLMで伏せてClaude Codeに読ませる仕組み
-description: Backlogにはパスワードが平文で書かれていることがあり、Claude Codeが読むと会話に載ってしまう。古いGPU（GTX 1080 Ti）で動かすローカルLLMで機密情報を伏せてから読ませ、伏せた値は1Passwordへ直送で登録する仕組みを作った。
+description: '課題やWikiにパスワードが混じっていても、AIに見せる前に伏せられる。古いGPUで動くローカルLLMが機密情報を伏せ字に替え、値は1Passwordへ直接登録する。作り物の文での見落としは0件だった。珍しい書き方や画像には限界がある。'
 id: miyanaga
 date: 2026-12-15 16:00:00
-ogp: /ogp/2026/backlog-secret-masking.jpg
+ogp: /ogp/2026/backlog-secret-masking-2.jpg
 categories:
   - ai
   - claude-code

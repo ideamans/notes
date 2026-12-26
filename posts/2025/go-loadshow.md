@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: ページ読み込みプロセスを動画化するCLIツール「Loadshow」をGo言語でリニューアル
-description: Webページの読み込みプロセスをMP4動画に録画し、最適化前後を横並び比較できるCLIツール「Loadshow」をGo言語で全面リニューアル。単一バイナリ配布、OS標準H.264エンコーダ活用、Playwright自動ブラウザ調達など技術的な課題の解決方法も解説する。
+description: 'スコアやLCPの数値だけでは伝わりにくい表示の速さを、動画で見せられるようになる。ページの読み込みをMP4に録画し、改善前後や競合サイトを横に並べて再生できる。WindowsとmacOSなら、ほぼ追加の準備なしで動く。'
 date: 2025-12-27 14:26:00
 categories:
   - sitespeed
   - development
   - technology
-ogp: /ogp/2025/go-loadshow.jpg
+ogp: /ogp/2025/go-loadshow-2.jpg
 ads:
   - id: pagespeed-rehearsal
 ---

@@ -1,10 +1,10 @@
 ---
 title: Feedlyの「あとで読む」を一括で抜き出す方法
-description: FeedlyのAPIがPro版で使えない問題を回避し、ChromeデベロッパーツールのJavaScriptコンソールから「あとで読む」記事の公開日時・URL・タイトルをタブ区切りでスプレッドシートに抽出するスクリプトを紹介する。データの自己所有権についても考察。
+description: 'Feedlyにためた「あとで読む」を、APIなしで手元に残せる。Chromeの開発者ツールにスクリプトを貼り付けるだけで、公開日時・URL・タイトルが表計算ソフトに貼れる形になる。他のRSSリーダーへの移行や、AIでの活用に使える。'
 id: miyanaga
 date: 2025-08-26 13:56:00
 categories: ['automation', 'technology']
-ogp: /ogp/2025/feedly-read-later.jpg
+ogp: /ogp/2025/feedly-read-later-2.jpg
 ---
 
 RSS リーダーの[Feedly](https://feedly.com)には長い間お世話になってきたし、有償の Pro プランを使っている。今でも UI は最高に使いやすいのだが、API が Enterprise プランしか対応しておらず使えない。

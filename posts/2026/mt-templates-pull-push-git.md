@@ -1,13 +1,13 @@
 ---
 title: 詳説 mtb (4) MTのテンプレートをpullとpushで扱い、Gitで管理する
-description: Movable Type のテンプレートを mtb の pull で手元のフォルダに書き出し、Git で差分と履歴を持ち、push で変わったものだけを MT に戻せるようにした。直すのは AI エージェントに任せ、人は差分を読んでから反映を決める。管理画面のテキストエリアを1つずつ開いて見比べるより、ずっと楽なのだ。
+description: 'AI エージェントに Movable Type のテンプレートを直させても、変更点を人が読んでから反映できる。手元に書き出して Git で差分を見て、直したものだけを戻す流れだ。サーバーのファイルに触れない環境でも、履歴を残しながら進められる。'
 id: miyanaga
 date: 2026-12-23 08:00:00
 categories:
   - ai
   - development
   - content-management
-ogp: /ogp/2026/mt-templates-pull-push-git.jpg
+ogp: /ogp/2026/mt-templates-pull-push-git-2.jpg
 ---
 
 私は Movable Type のテンプレートを管理画面のテキストエリアで直してきたのだが、AI エージェントが直すようになって困ったことがある。何がどう変わったのかを確かめるのが面倒なのだ。MT にも更新の履歴はあるものの、テンプレートを1つずつ開いて見比べることになり、複数のテンプレートにまたがる変更をまとめて読めない。

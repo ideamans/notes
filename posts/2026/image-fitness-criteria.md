@@ -1,12 +1,12 @@
 ---
 id: miyanaga
 title: 「画像を軽くして」と言われたときの定量的な基準
-description: 約300サイトのECサイト調査から導き出した「画像配信効率（KB/Mpx）」と5段階評価基準を紹介。「画像を軽くして」という要望に統計的根拠をもって定量的に答えるための指標を解説。
+description: 'どこまで軽くすれば十分かを、デザイナーやクライアントと同じ数字で話せるようになる。100万画素あたりのデータ量を測り、通販約300サイトから作った5段階の基準に当てはめるだけでよい。同じ写真をJPEG・WebP・AVIFで比べた例も載せた。'
 date: 2026-02-25 09:00:00
 categories:
   - image-fitness
   - sitespeed
-ogp: /ogp/2026/image-fitness-criteria.jpg
+ogp: /ogp/2026/image-fitness-criteria-2.jpg
 ads:
   - id: lightfile-proxy
 ---

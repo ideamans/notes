@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: D2 + Freepik APIでポンチ絵を自動生成するAIエージェントを作ってシビれた
-description: 図版記述言語D2とFreepik APIを組み合わせ、自然言語から高品質なポンチ絵を自動生成するAIエージェントのコンセプトを公開。パワポやKeynoteから解放される未来がすぐそこにある。
+description: 'PowerPointで四角と矢印を並べる作業から離れられる。「AWSの構成図を描いて」と頼むと、AIエージェントがアイコン選びから画像の書き出しまで行う。線画や手描き風など4テーマの出力例と、試作のコードを公開している。'
 date: 2026-04-07 16:47:00
 categories:
   - ai
   - claude-code
   - development
-ogp: /ogp/2026/d2-and-freepik-agent-concept.jpg
+ogp: /ogp/2026/d2-and-freepik-agent-concept-2.jpg
 ---
 
 ポンチ絵、つまり概念図やアーキテクチャ図を描くのは、ずっと面倒な作業だった。PowerPointやKeynoteで四角や矢印を並べ、位置を微調整し、画像として書き出す。たったひとつの図に30分、1時間とかかることもざらである。

@@ -1,10 +1,10 @@
 ---
 id: miyanaga
 title: Web技術で作るグラフィックツールの拡張機能
-description: Figma・Canva・PhotoshopのプラグインはすべてHTML/CSS/JavaScriptで開発できる。各ツールのプラグインSDKと開発環境の概要を紹介し、AIのビジネス統合に向けてプラグイン・エンジニアというキャリアが今後注目される理由を考察する。
+description: 'Webのフロントエンドの経験があれば、Figma・Canva・Photoshopの拡張機能づくりに踏み出せる。3つともHTML・CSS・JavaScriptが土台になる。開発環境の用意のしかた、APIの癖の違い、参考になる資料を1本で見比べられる。'
 date: 2025-01-14 10:54:00
 categories: ['development', 'technology']
-ogp: /ogp/2025/graphic-tool-plugins.jpg
+ogp: /ogp/2025/graphic-tool-plugins-2.jpg
 ---
 
 次のグラフィックツールの拡張機能(プラグイン、アドオン、アプリなどの呼称)について軽く調査した。

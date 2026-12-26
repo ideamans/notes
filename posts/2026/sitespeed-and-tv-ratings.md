@@ -1,12 +1,12 @@
 ---
 id: miyanaga
 title: サイトスピードとテレビの視聴率の不思議な関係
-description: サイトスピードとテレビ視聴率は確率的に同一の構造を持つ。「良い体験が新規行動を生む」のではなく「離脱を防ぐことで本来あり得た成果を取り戻す」という因果メカニズムを解説する。
+description: '「速くするとなぜ売上が増えるのか」と聞かれたときに、筋の通った説明ができるようになる。速さが購買意欲を高めるわけではなく、黙って帰っていた人が留まることで成果が戻る。テレビの視聴率に置き換えると、社内でも伝わりやすい。'
 date: 2026-01-30 15:00:00
 categories:
   - sitespeed
   - business
-ogp: /ogp/2026/sitespeed-and-tv-ratings.jpg
+ogp: /ogp/2026/sitespeed-and-tv-ratings-2.jpg
 ads:
   - id: sitespeed-chronicle
 ---

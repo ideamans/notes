@@ -1,10 +1,10 @@
 ---
 title: Vibe Codingでライブラリ選定のための簡易ベンチマークを頼む
-description: Go言語でKVSライブラリ（LevelDB・BBolt・Badger・Pebble・SQLite）を比較するベンチマークプログラムをClaude Codeに丸投げし、30分のプロンプト作成で一日がかりの作業を完了した体験を紹介。Vibe Codingが使い捨てツールやPoC開発で威力を発揮する実例を示す。
+description: 'ライブラリの選定で手が止まっている開発者は、比較用のプログラムをAIに書かせると前に進める。1日がかりと見ていた作業が、30分ほどの指示づくりで済んだ。使ったプロンプトと、GoのKVS5種を10万件で測った結果も載せた。'
 id: miyanaga
 date: 2025-05-27 13:56:00
 categories: ['ai', 'development']
-ogp: /ogp/2025/vibe-coding-benchmark.jpg
+ogp: /ogp/2025/vibe-coding-benchmark-2.jpg
 ---
 
 Vibe Coding (ヴァイブコーディング)が賑わっている。生成AIを積極的に利用し、自然言語によるVibe(雰囲気)でコーディングを進行する潮流だ。

@@ -1,10 +1,10 @@
 ---
 id: miyanaga
 title: Gemini CLIで寝ている間に仕事してくれる「小人のくつ屋さん」を手軽に実現する
-description: Gemini CLIとPlaywright・Brave Search MCPサーバーを組み合わせ、TSVファイルの空欄をAIが自動で埋めるバッチ処理を構築する方法を解説。プログラミング不要で単純な繰り返し調査作業をAI自動化できる「テキスト等価仮説」の考え方とシェルスクリプトによる自動再実行も紹介する。
+description: '同じ手順で調べて表を埋める作業を、日本語の指示書1枚でAIに任せられる。新聞系16サイトの調査は20分ほどで終わった。Gemini CLIの設定、指示書の全文、途中で止まっても再開するスクリプトがそろっている。'
 date: 2025-09-01 06:33:00
 categories: ['ai', 'automation', 'technology', 'business']
-ogp: /ogp/2025/gemini-cli-common-work.jpg
+ogp: /ogp/2025/gemini-cli-common-work-2.jpg
 ---
 
 AI に退屈な作業をまかせ、自分の時間を確保する自動化は個人的に大きなテーマだ。以前、こちらの記事に多くの反響をいただいた。

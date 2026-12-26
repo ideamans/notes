@@ -1,12 +1,12 @@
 ---
 title: AIにWebフロントエンドの見た目に関する回帰テストの目を与えるOSS page-regression-tester
-description: フロントエンド改変の副作用を機械的に検出するビジュアルリグレッションテストツール page-regression-tester の紹介。動的な変化を抑制したキャプチャとSSIMによる比較で、AIエージェントの試行錯誤に気まぐれにならない検査の目を持たせる。
+description: 'AIに任せたフロントエンド改修を、1枚ずつ目で見比べなくて済む。アニメーションを止めて前後の画面を撮り、わずかな描画の揺らぎは見逃しつつ、大きな崩れを数値で見つける。LLMの判断に任せて見落とした経験から作った、npmで使えるOSSである。'
 id: miyanaga
 date: 2026-09-17 06:52:00
 categories:
   - development
   - technology
-ogp: /ogp/2026/page-regression-tester.jpg
+ogp: /ogp/2026/page-regression-tester-2.jpg
 ads:
   - id: pagespeed-rehearsal
 ---

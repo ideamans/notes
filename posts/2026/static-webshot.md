@@ -1,13 +1,13 @@
 ---
 id: miyanaga
 title: アニメーションを抑制したWebスクリーンショットを撮るCLIツール static-webshot
-description: CSSアニメーション・カルーセルスライダー・乱数を徹底的に制御し、再現性のある決定論的スクリーンショットを撮影するCLIツール static-webshot の設計と実装を解説する。
+description: 'カルーセルやフェードインのせいで差分テストが毎回失敗する、という悩みを減らせる。アニメーション・乱数・時刻を固定して撮影するので、本当に変わった箇所を見つけやすい。結果はJSONでも出力でき、CIに組み込める。MITライセンスのCLIである。'
 date: 2026-02-04 08:07:00
 categories:
   - sitespeed
   - development
   - technology
-ogp: /ogp/2026/static-webshot.jpg
+ogp: /ogp/2026/static-webshot-2.jpg
 ads:
   - id: pagespeed-rehearsal
 ---

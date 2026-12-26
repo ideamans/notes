@@ -1,12 +1,12 @@
 ---
 title: 詳説 LightFile Proxy (9) AWS純正のDITで代替できるか
-description: 画像をWebPで配信するだけなら、AWSが公式に提供しているDynamic Image Transformation for Amazon CloudFrontでもできる。LightFile Proxyを検討するときの代替案になる製品だ。ただし既存のサイトへ後付けする使い方では、オリジンの種類・初期設定・失敗したときの挙動・運用の手間で苦労することになる。LightFile Proxyがそれぞれに用意している工夫と、DITのほうがよい場面も並べる。
+description: 'AWS純正の画像変換（DIT）を自前で運用するか、LightFile Proxyのようなサービスを使うかを判断できる。リサイズや切り抜きが要るなら前者、既存サイトへの後付けなら後者が合う。初期設定、失敗時の挙動、運用の手間の違いがわかる。'
 id: miyanaga
 date: 2026-10-03 08:00:00
 categories:
   - image-fitness
   - technology
-ogp: /ogp/2026/lightfile-proxy-vs-dit.jpg
+ogp: /ogp/2026/lightfile-proxy-vs-dit-2.jpg
 ---
 
 LightFile Proxyは**CloudFrontにおける画像最適化オプションの標準的な地位**を目指している。一方でAWSも公式に[Dynamic Image Transformation for Amazon CloudFront](https://aws.amazon.com/solutions/implementations/dynamic-image-transformation-for-amazon-cloudfront/)（以下DIT）を提供していて、画像をWebPに変換してCloudFrontから配信するという一点では同じことができる。CloudFormationのテンプレートが公開されていて、自分のAWSアカウントに建てられる。ソフトウェア自体は無料だ。

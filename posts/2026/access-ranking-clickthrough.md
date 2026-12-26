@@ -1,12 +1,12 @@
 ---
 id: miyanaga
 title: アクセスランキングは何%クリックされるのか
-description: 弊社 Ranklet4 の累計約11.5億表示の実測データから、アクセスランキングのクリック率を分析。全体平均2.7%・典型値3.5%という代表値、設置場所による違い、対数正規分布というかたち、そして通年で1〜10%という安定した目安まで、設置を検討するときの数値的な根拠を示す。
+description: 'アクセスランキングを置くとどのくらいクリックされるか、社内で説明できる数字が手に入る。累計約11.5億表示の実測では、おおむね1〜10%、典型値は3.5%前後だった。設置場所による差と、年ごとの変化も確かめられる。'
 date: 2026-06-24 11:30:00
 categories:
   - research
   - business
-ogp: /ogp/2026/access-ranking-clickthrough.jpg
+ogp: /ogp/2026/access-ranking-clickthrough-2.jpg
 ads:
   - id: ranklet4
 ---

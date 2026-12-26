@@ -1,12 +1,12 @@
 ---
 title: 詳説 LightFile Proxy (8) その他の細かな特徴
-description: ひとつのLightFile Proxyクラスタで複数のサイトをカバーする仕組み、プライベートなS3バケットをオリジンにする場合の認証、そして稼働状況と使用量が見えるレポート機能をまとめて解説する。x-routingヘッダによる振り分け、オリジンの評価順、Hostの付け替え、クロスアカウントアクセスによるS3の読み取りまで。
+description: '複数のサイトを預かる代理店やシステムベンダーが、画像のWebP配信を1つの環境にまとめられる。LightFile Proxyでは1クラスタに48サイトを載せた実績がある。非公開のS3バケットの画像も扱え、サイトごとの使用量は月次で見られる。'
 id: miyanaga
 date: 2026-10-02 08:00:00
 categories:
   - image-fitness
   - infrastructure
-ogp: /ogp/2026/lightfile-proxy-multisite.jpg
+ogp: /ogp/2026/lightfile-proxy-multisite-2.jpg
 ---
 
 この連載ではここまで、LightFile Proxyの主要な機能を説明してきた。この記事ではそれ以外の細かな特徴として、ひとつのLightFile Proxyクラスタで複数のサイトをカバーする仕組み、プライベートなS3バケットをオリジンにする場合の認証、レポート機能をまとめて解説する。

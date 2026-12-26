@@ -1,13 +1,13 @@
 ---
 title: App Store Connectへのアプリ申請をAIエージェントに任せるためのOSS CLI apple-app-store-connect-cli
-description: 初めてのiOSアプリ「日本領収書スキャン」をApp Storeに出すにあたり、申請作業の前にApp Store Connect APIを操作するCLIを作った。入稿原稿をMarkdownで持ち、AIエージェントがCLIでApp Store Connectへ反映する流れを紹介する。
+description: 'App Storeへの申請で、管理画面の欄を1つずつ埋める作業を減らせる。説明文や価格をMarkdownの原稿に書き、AIに反映を頼めばよい。審査で指摘されたときも、直すのは原稿で済む。初めてのiOSアプリの公開で使ったOSSのCLIだ。'
 id: miyanaga
 date: 2026-09-20 09:01:00
 categories:
   - ai
   - automation
   - development
-ogp: /ogp/2026/apple-app-store-connect-cli.jpg
+ogp: /ogp/2026/apple-app-store-connect-cli-2.jpg
 ---
 
 弊社では最近、「日本領収書スキャン」という初めてのiOSアプリを作った。領収書やレシートを撮影すると、AIが解析してExcelの一覧にまとめてくれるアプリである。

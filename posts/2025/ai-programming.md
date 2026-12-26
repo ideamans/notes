@@ -1,10 +1,10 @@
 ---
 title: AIコーディングと新時代の開発スタイル
-description: Claude CodeによるAIコーディング（Vibe Coding）を実践し、テストコードやドキュメント生成を含むGoパッケージを3時間で完成させた体験から、AIをOSSとして信頼する意識転換やマイクロサービス的設計思想など新時代のプログラミング観を考察する。
+description: 'AIが書いたコードを把握しきれない不安は、「自分用に誰かが作ってくれたOSS」と考えると軽くなる。自分で書けば数日から1週間と見たGoパッケージが、テストとREADMEも含めて3時間でできた。設計の相談から公開までの進め方もわかる。'
 id: miyanaga
 date: 2025-05-27 13:56:00
 categories: ['ai', 'development']
-ogp: /ogp/2025/ai-programming.jpg
+ogp: /ogp/2025/ai-programming-2.jpg
 ---
 
 [Claude](https://claude.ai/)と[Claude Code](https://docs.anthropic.com/ja/docs/claude-code/overview)を使ったAIコーディング(Vibe Coding)に夢中だ。止められない時代の変化を感じた。

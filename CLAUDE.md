@@ -326,10 +326,15 @@ import { data as posts } from './posts.data.js'
 
 ### OGP画像の生成
 
+**主役は記事の題ではなく「誰に・何が得られるか」（2026-12-26〜。宮永さんの指示）。** SNS で初めて見る人には、連載名やサブタイトルでは
+誰のための何の話か伝わらない。型は `ogp-benefit` を使い、対象の読者 → 得られること（大きく）→ 証拠（記事の実測・画面）→ 記事の題（小さく）の順に置く。
+**description も同じ観点**で「誰が・何をできるようになるか・何が解消するか」から書く。「〜を紹介」「〜を解説」で終わる記事の説明にしない（60〜160字）。
+2025年以降の公開済みの記事は 2026-12-26 に作り直した（ファイル名の末尾が `-2`）。
+
 **2026-11-30 から、OGP は HTML の版下を書いて画像にする**（`ogp/<年>/<slug>.html` → `yarn ogp` → `public/ogp/<年>/<slug>.jpg`）。
-仕組み（型10・地4・CSS・書き出しの `blog-theme-ogp`）は `@ideamans/blog-theme` の `ogp/` にあり、notes は色とマークだけを `ogp.config.json` で決める。
+仕組み（型11・地4・CSS・書き出しの `blog-theme-ogp`）は `@ideamans/blog-theme` の `ogp/` にあり、notes は色とマークだけを `ogp.config.json` で決める。
 手順は private マーケットプレイスのスキル **`blog-ogp`**（`/plugin install blog-ogp@ideamans-private`）、型と決まりはテーマの README の「OGP」。
-数字は記事にある実測だけ。型と地は直近の記事と続けない。書き出した JPEG もコミットし、frontmatter の `ogp:` でそのパスを指定する。
+数字は記事にある実測だけ。地と証拠の種類は直近の記事と続けない。書き出した JPEG もコミットし、frontmatter の `ogp:` でそのパスを指定する。
 
 それより前の記事の OGP は `/ogp-image` スキル（Gemini API によるマルチモーダル生成）で作ったもの。
 

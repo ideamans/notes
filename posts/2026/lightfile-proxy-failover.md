@@ -1,12 +1,12 @@
 ---
 title: 詳説 LightFile Proxy (6) 画像のリンク切れを起こさない二重の障害対応
-description: 配信経路に画像変換を後付けする以上、そこが不調になったときに画像が消えては困る。LightFile Proxyは瞬発的な不調をその場でよける仕組みと、長く続く障害に自動で縮退・復旧する仕組みを持ち、どちらもCloudFrontのオリジングループで本来のオリジンへ経路を戻す。深夜に落ちても運用担当者が緊急対応に呼び出されない作りを図で説明する。
+description: '画像変換の仕組みを後付けしても、その障害で画像が消える事態を避けられる。CloudFrontに本来の配信元を予備として登録しておけば、変換が止まってもJPEGやPNGがそのまま届く。監視から切り戻し、復旧まで自動で進む設計を図で追える。'
 id: miyanaga
 date: 2026-09-30 08:00:00
 categories:
   - image-fitness
   - infrastructure
-ogp: /ogp/2026/lightfile-proxy-failover.jpg
+ogp: /ogp/2026/lightfile-proxy-failover-2.jpg
 ---
 
 LightFile Proxyは既存システムに後付けで導入される手軽さの一方、**画像配信の単一障害点にもなる**。仮にLightFile Proxyが落ちると、CloudFrontにキャッシュされていない画像がまったく表示されないという重大事故を引き起こす。

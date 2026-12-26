@@ -1,12 +1,12 @@
 ---
 title: 詳説 LightFile Proxy (5) WebP化によるデータ削減で見た目は劣化するか
-description: LightFile Proxyの変換はオリジナルのフォーマットで変わる。JPEGはquality 80の非可逆、PNGとGIFは可逆で、PNGは往復させても1画素も違わない。実際に問題が起きやすいのは画質ではなくメタデータのほうで、ICCプロファイルを落とすと色がくすみ、EXIFの回転情報はWebPでは無視される。実際の画像で確かめた。
+description: 'WebPにして見た目が落ちないか、変換前後の写真を並べて自分の目で確かめられる。82.6KBのJPEGは20.5KBになり、PNGは1画素も変わらない。色がくすむ、スマホの縦写真が横に倒れるといった、画質以外の失敗の防ぎ方もわかる。'
 id: miyanaga
 date: 2026-09-29 08:00:00
 categories:
   - image-fitness
   - technology
-ogp: /ogp/2026/lightfile-proxy-image-quality.jpg
+ogp: /ogp/2026/lightfile-proxy-image-quality-2.jpg
 ---
 
 LightFile ProxyはCloudFrontの後ろに入り、画像をWebPに変換して配信する。システムと運用に手を入れずに導入できるが、勝手に変換されるのだから画質がどうなるかは気になるところだと思う。

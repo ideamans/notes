@@ -1,9 +1,9 @@
 ---
 id: miyanaga
 title: '実例に学ぶサイトスピード改善(1) LCP画像は最優先で読み込ませる'
-description: 'ファーストビューの最大画像に lazyload が残っていると、JavaScriptが動くまでダウンロードが始まらず LCP が数秒単位で悪化する。実在サイトの数値とともに、lazy を外す対処法と preload の要否を整理する。'
+description: '最初に見えるメイン画像の表示が遅いなら、HTMLの属性を数文字直すだけで秒単位で縮むことがある。よくある原因は、付けたままの遅延読み込み（lazyload）だ。実在サイトの試算ではLCPが3.1秒から0.2秒になった。'
 date: 2026-07-01 06:30:00
-ogp: /ogp/2026/lcp-image-priority-loading.jpg
+ogp: /ogp/2026/lcp-image-priority-loading-2.jpg
 excerpt: ファーストビューの最大画像にlazyloadが残っていると、JavaScriptが動くまで画像のダウンロードが始まらず、LCPが数秒単位で悪化する。多くはJS lazyloadの名残や設定の見落としによるものだろう。実在サイトの数値とともに、lazyを外して遅延を取り除く対処法を解説する。
 categories:
   - sitespeed

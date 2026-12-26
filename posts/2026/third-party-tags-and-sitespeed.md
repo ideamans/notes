@@ -1,9 +1,9 @@
 ---
 id: miyanaga
 title: 'サイトスピードが遅いなら、まず疑うべきはサードパーティタグ'
-description: '広告・解析・タグマネージャーは思っている以上にサイトスピードを奪う。ページ本体は軽いのにタグだけで LCP が10秒以上遅い例も珍しくない。大規模改修の前にタグを見直す意義を解説する。'
+description: '大規模な改修に踏み切る前に、広告や解析のタグを整理するだけで速くなる余地があるかを考えられる。4サイトの試算では、タグを外すとLCPが1.7〜15.7秒縮んだ。使っていないタグの削除と、GTMで読み込みを遅らせる手順がわかる。'
 date: 2026-06-22 06:30:00
-ogp: /ogp/2026/third-party-tags-and-sitespeed.jpg
+ogp: /ogp/2026/third-party-tags-and-sitespeed-2.jpg
 categories:
   - sitespeed
   - technology
