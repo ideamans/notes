@@ -1,6 +1,6 @@
 ---
 title: Bun 1.5のAOTコンパイラでシングルバイナリはどう変わるか
-description: 'Bun 1.5 の AOT コンパイラを使うと何がどれだけ変わるのかを、実測の数字で判断できる。13万行の tsc の起動は 48.5ms から 11.5ms に縮んだ。Claude Code も採用したこの実験的な機能を、従来方式や Deno・Node.js と比べた。'
+description: 'Bun 1.5 の AOT コンパイラで何がどれだけ変わるのかを実測した。13万行の tsc の起動は 48.5ms から 11.5ms に縮んだ。Claude Code も採用したこの実験的な機能を、従来方式や Deno・Node.js と比べる。'
 id: miyanaga
 date: 2026-12-30 15:30:00
 categories:
