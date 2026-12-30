@@ -24,6 +24,17 @@ export interface Series {
 
 export const series: Series[] = [
   {
+    // 連載ではなく、相互にリンクするだけの2本。<SeriesNav> は置かず、
+    // 2本目が公開されるまで <SeriesRef> をリンクにしないためだけに登録している。
+    id: 'bun-aot',
+    title: 'Bun の AOT',
+    description: '',
+    posts: [
+      { url: '/posts/2026/bun-aot-single-binary.html', title: 'Bun 1.5のAOTコンパイラでシングルバイナリはどう変わるか', date: '2026-12-30 15:30' },
+      { url: '/posts/2026/bun-aot-own-tools.html', title: 'gridgramとchartjs2imgをBunのAOTで高速化する', date: '2026-12-31 08:00' }
+    ]
+  },
+  {
     id: 'imagenext',
     title: '連載「詳説 image/next」',
     description: '小規模サイトの画像を、サイトはそのままでWebP・AVIFに変換して配信するオープンソース「image/next」を、作った側から解説する連載。自社のサーバーで動かして分かったことを数字つきで書く。導入の手順は、ideaman\'s Blogの連載「image/next 導入記」で書いている。',

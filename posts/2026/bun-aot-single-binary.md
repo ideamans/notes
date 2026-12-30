@@ -212,4 +212,4 @@ console.log(rust.symbols.rust_add(2, 3), go.symbols.go_mul(6, 7)) // 5 42
 
 長く動くプログラムの例としては、Claude Code がある。発表記事によると、AOT に切り替えてメモリと CPU の使用量が 40% 減ったという。これは公式の数字で、手元では確かめていない。それでも、これだけ広く使われている道具が本番で使っている事実は心強い。
 
-AOT は、JavaScript のシングルバイナリの弱点だった起動の重さをかなり軽くしてくれる。実験的な機能ではあるが、gridgram や chartjs2img のように AI エージェントが何度も呼び出す CLI には、試す価値が十分にある。実際に2つのツールで挑戦しているところなので、結果は別の記事に書く。
+AOT は、JavaScript のシングルバイナリの弱点だった起動の重さをかなり軽くしてくれる。実験的な機能ではあるが、gridgram や chartjs2img のように AI エージェントが何度も呼び出す CLI には、試す価値が十分にある。この2つを AOT に切り替えた結果は、<SeriesRef url="/posts/2026/bun-aot-own-tools.html">gridgramとchartjs2imgをBunのAOTで高速化する</SeriesRef>に書く。

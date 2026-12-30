@@ -3,7 +3,7 @@
 import json, subprocess, sys, pathlib
 CJ = sys.argv[1] if len(sys.argv) > 1 else 'chartjs2img'
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-P1, P2 = 'posts/2026/bun-aot-single-binary', 'posts/2027/bun-aot-own-tools'
+P1, P2 = 'posts/2026/bun-aot-single-binary', 'posts/2026/bun-aot-own-tools'
 RED, GRAY, INK, SUB, GRID = '#c5392c', '#94a0b2', '#15233f', '#5b6678', '#e6eaf0'
 FONT = 'Hiragino Sans, Noto Sans JP, sans-serif'
 def f(size, w='normal'): return {'size': size, 'family': FONT, 'weight': w}
