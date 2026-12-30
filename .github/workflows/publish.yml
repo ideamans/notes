@@ -37,7 +37,7 @@ jobs:
           echo "${{ secrets.WEB_G6_DEPLOY_KEY }}" > ~/.ssh/web-g6-deploy
           chmod 600 ~/.ssh/web-g6-deploy
           # web-g6 のホスト鍵を固定する（ssh-keyscan で取ると、なりすましたサーバーにも繋いでしまう）
-          echo "66.42.39.68 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO/AE8mcqA55qtO8MaQyAaSaWWF7355fPCEtuEzOQSmX" > ~/.ssh/known_hosts
+          echo "web-g6.ideamans.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIGLCxaKqmrmqj+co4nRE/b6DowWRirD0+CIv2potrL8" > ~/.ssh/known_hosts
 
       # 鍵は web-g6 側で rrsync に縛ってあり、このサイトの html/ にしか書けない。宛先はその中からの相対
       - name: Deploy via rsync
@@ -46,12 +46,12 @@ jobs:
             --exclude=/imagenext/ \
             -e "ssh -i ~/.ssh/web-g6-deploy -o IdentitiesOnly=yes" \
             .vitepress/dist/ \
-            root@66.42.39.68:
+            root@web-g6.ideamans.com:
 
       # ナレッジの zip（検索・LLM向け）。同じ鍵で送る。web-g6 の門番（/root/web/bin/deploy-gate）が
       # knowledge の incoming/notes.zip だけを置き換える（他のセットの zip には書けない）
       - name: Send knowledge zip
-        run: ssh -i ~/.ssh/web-g6-deploy -o IdentitiesOnly=yes root@66.42.39.68 knowledge-zip < knowledge/notes.zip
+        run: ssh -i ~/.ssh/web-g6-deploy -o IdentitiesOnly=yes root@web-g6.ideamans.com knowledge-zip < knowledge/notes.zip
 
       - name: Remove SSH key
         if: always()
