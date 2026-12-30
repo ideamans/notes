@@ -3,7 +3,6 @@ title: gridgramとchartjs2imgをBunのAOTで高速化する
 description: 'Bun で作った CLI を AOT に切り替えた効果と、つまずいた点をまとめた。グラフ1枚の描画は 503ms から 116ms、図1枚は 90ms から 13ms に縮んだ。全例の出力を1バイト単位で比べて確かめた手順も書く。'
 id: miyanaga
 date: 2026-12-31 08:00:00
-draft: true
 categories:
   - development
   - technology
