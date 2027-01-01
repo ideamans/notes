@@ -11,6 +11,7 @@ import { writeNotFoundPage } from './not-found.js'
 import { defineConfig } from 'vitepress'
 import { genLLMs } from './genLLMs.js'
 import { crosslinkPlugin } from './crosslink-plugin.js'
+import { insertVigilanteBanner } from './vigilante-banner.js'
 import { adPlugin } from './ad-plugin.js'
 import { categories as categoryList } from '../categories.js'
 import { getCategoryLabel } from '../categories.js'
@@ -343,6 +344,10 @@ export default defineConfig(
       }
     }
   },
+
+  // 記事の中間の h2 の上に、vigilante の記事バナーを差し込む
+  transformHtml: (html, _id, { pageData }) =>
+    insertVigilanteBanner(html, pageData, (path) => /^posts\//.test(path)),
 
   transformHead: ({ head, pageData }) => {
     const ogpBgUrl = 'https://notes.ideamans.com/ogp-background.jpg'
