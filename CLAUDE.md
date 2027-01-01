@@ -229,6 +229,17 @@ ogp: /ogp/2025/slug.jpg
 | technology | 技術解説 |
 | research | 研究 |
 
+## 記事の途中の誘導バナー（2027-01-02〜）
+
+本文の中間にいちばん近い h2 の上に、「表示速度ボトルネックの実例研究」（vigilante）の記事バナーを `[PR]` 付きで自動で差し込む。
+`.vitepress/vigilante-banner.ts`（**blog と notes に同じ内容を置いた配布物**。直すときは両方に入れる）を `transformHtml` から呼ぶ。
+
+- **出したくない記事は frontmatter に `banner: false`**
+- ファーストビューに入れないため、手前の本文が600字未満の見出しや、本文の25〜80%の外にある見出しには置かない。合う h2 が無い記事には出ない
+- 開発サーバーには出ない。`yarn build` して確かめる
+- 記事の選択・文言・見た目は `ideamans/sitespeed-vigilante-blog` の `.vitepress/banner/`。こちらの `min-height` はずれ防止の確保分
+- UTM は `utm_campaign=article_banner&utm_content=<vigilante の記事のスラッグ>`
+
 ## 文体・執筆スタイル
 
 ### トーンと読者層
